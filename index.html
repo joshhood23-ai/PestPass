@@ -15739,6 +15739,25 @@ function renderStudyGuide(){
 
 var _sgCurrentBook = null;
 
+// Printable cram-sheet counterpart for a book, shown once at the end of the book.
+// Only books whose Gumroad product is LIVE belong here.
+var BOOK_SHOP = {
+  garules: { name: 'Georgia Rules Cram Sheet', url: 'https://pestpass.gumroad.com/l/georgia-rules-cram-sheet' },
+  flguide: { name: 'Florida Rules Cram Sheet', url: 'https://pestpass.gumroad.com/l/florida-rules-cram-sheet' },
+  flturf: { name: 'Florida L&O Cram Sheet', url: 'https://pestpass.gumroad.com/l/florida-lno-cram-sheet' },
+  txguide: { name: 'Texas Regulations Cram Sheet', url: 'https://pestpass.gumroad.com/l/texas-regulations-cram-sheet' },
+  txfum: { name: 'Texas Fumigation Cram Sheet', url: 'https://pestpass.gumroad.com/l/texas-fumigation-cram-sheet' },
+  txlno: { name: 'Texas L&O Cram Sheet', url: 'https://pestpass.gumroad.com/l/texas-lno-cram-sheet' },
+  txweed: { name: 'Texas Weed Control Cram Sheet', url: 'https://pestpass.gumroad.com/l/texas-weed-control-cram-sheet' }
+};
+function sgShopFooter(book){
+  var s = BOOK_SHOP[book.id];
+  if(!s) return '';
+  return '<a href="'+s.url+'" target="_blank" rel="noopener" style="display:block;margin:14px 2px 4px;padding:14px 16px;border:1px solid '+book.bg.replace('0.12','0.35')+';border-radius:14px;background:'+book.bg+';color:inherit;text-decoration:none;">'
+    + '<div style="font-weight:700;font-size:15px;color:'+book.color+';">Prefer paper? Get the '+s.name+' — $5</div>'
+    + '<div style="font-size:13px;opacity:.75;margin-top:3px;">This book, boiled down into a printable PDF — instant download.</div></a>';
+}
+
 function sgOpenBook(bookId){
   var book = STUDY_GUIDE_BOOKS.find(function(b){ return b.id === bookId; });
   if(!book) return;
@@ -15776,7 +15795,7 @@ function sgOpenBook(bookId){
       + '</div>'
       + '</div>'
       + '</div>';
-  }).join('');
+  }).join('') + sgShopFooter(book);
 }
 
 
@@ -25019,8 +25038,9 @@ document.addEventListener('DOMContentLoaded', function(){
 </div><!-- /#app -->
 <script>
 /* Anonymous usage counter (see Privacy Policy): one ping per app open carrying only
-   a random on-device install ID + the app version. No personal data, no study
-   content, no cookies, no fingerprinting. Silent on failure; offline sends nothing. */
+   a random on-device install ID + the app version + the exam state selected.
+   No personal data, no study content, no cookies, no fingerprinting.
+   Silent on failure; offline sends nothing. */
 (function () {
   try {
     var id = localStorage.getItem('ppAnonId');
@@ -25030,6 +25050,7 @@ document.addEventListener('DOMContentLoaded', function(){
       localStorage.setItem('ppAnonId', id);
     }
     var ver = (typeof PP_VERSION !== 'undefined' && PP_VERSION && PP_VERSION.app) || '?';
+    function curSt() { try { return (typeof getExamState === 'function') ? (getExamState() || '') : ''; } catch (e) { return ''; } }
     function send(obj) {
       var payload = JSON.stringify(obj);
       if (navigator.sendBeacon) { navigator.sendBeacon('/api/ping', new Blob([payload], { type: 'application/json' })); }
@@ -25038,7 +25059,7 @@ document.addEventListener('DOMContentLoaded', function(){
     /* Open ping: once per app-open session. */
     if (!sessionStorage.getItem('ppCounted')) {
       sessionStorage.setItem('ppCounted', '1');
-      send({ id: id, v: ver });
+      send({ id: id, v: ver, st: curSt() });
     }
     /* Time-in-app: accumulate foreground seconds and flush them every 20s
        while the app is in use, plus whenever it is hidden or closed. Mobile
@@ -25061,7 +25082,7 @@ document.addEventListener('DOMContentLoaded', function(){
         if (since == null) { since = Date.now(); }
         /* Resume visit: coming back after 30+ minutes in the background counts
            as a new visit (the open ping above fires only on a fresh load). */
-        if (hiddenAt && (Date.now() - hiddenAt) >= 1800000) { send({ id: id, v: ver, t: 'resume' }); }
+        if (hiddenAt && (Date.now() - hiddenAt) >= 1800000) { send({ id: id, v: ver, t: 'resume', st: curSt() }); }
         hiddenAt = null;
       }
     });
