@@ -1,61 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://pestpass.app/</loc><lastmod>2026-11-28</lastmod></url>
-<url><loc>https://pestpass.app/exam-prep/</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://pestpass.app/texas-certified-applicator-practice-test/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/texas-pest-control-license-guide/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/privacy-policy</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/about/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/pest-control-license-exam-practice-questions/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/georgia-certified-operator-practice-test/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/georgia-registered-technician-exam/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/georgia-lawn-ornamental-category-24-practice-test/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/georgia-mosquito-control-dnr-exam-prep/</loc><lastmod>2026-11-28</lastmod></url>
-<url><loc>https://pestpass.app/georgia-mosquito-control-exam-prep/</loc><lastmod>2026-11-28</lastmod></url>
-<url><loc>https://pestpass.app/georgia-dnr-nuisance-wildlife-exam-prep/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/florida-certified-operator-exam-prep/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/florida-fumigation-special-id-exam/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/florida-specialty-pest-control-exams/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/how-to-read-a-pesticide-label/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/georgia-pest-control-license-requirements/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/florida-pest-control-license-guide/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/how-to-pass-the-georgia-certified-operator-exam/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/pesticide-math-practice/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/termite-swarmers-vs-flying-ants/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/wdo-inspection-basics/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/german-cockroach-control-guide/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/fire-ant-control-guide/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/georgia-wdo-practice-questions/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/georgia-hpc-practice-questions/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/german-cockroach/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/american-cockroach/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/brown-banded-cockroach/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/oriental-cockroach/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/smokybrown-cockroach/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/carpenter-ant/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/argentine-ant/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/odorous-house-ant/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/pavement-ant/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/pharaoh-ant/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/red-imported-fire-ant/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/eastern-subterranean-termite/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/formosan-subterranean-termite/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/true-powderpost-beetle/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/old-house-borer/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/carpenter-bee/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/bed-bug/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/black-widow/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/brown-recluse/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/black-legged-tick/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/cat-flea/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/indian-meal-moth/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/drugstore-beetle/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/varied-carpet-beetle/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/bug-id-guide/silverfish/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/texas-fumigation-exam-prep/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/how-to-pass-the-florida-certified-operator-exam/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/resources/how-to-pass-the-texas-certified-applicator-exam/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://pestpass.app/terms/</loc><lastmod>2026-11-29</lastmod></url>
+<url><loc>https://pestpass.app/exam-prep/</loc><lastmod>2026-12-03</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pestpass.app/texas-certified-applicator-practice-test/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/texas-applicator-spraying.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/termite-damage-wood.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/texas-lawn-turf.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/texas-pest-control-license-guide/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/texas-license-guide-applicator-mist-blower.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/privacy-policy</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://pestpass.app/about/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://pestpass.app/pest-control-license-exam-practice-questions/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://pestpass.app/georgia-certified-operator-practice-test/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/termite-shed-wings-after-swarm.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/german-cockroach.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/termite-damaged-timber.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/georgia-registered-technician-exam/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/pest-control-technician-spraying.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/georgia-lawn-ornamental-category-24-practice-test/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/boom-sprayer-pesticide-application.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/georgia-mosquito-control-dnr-exam-prep/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/culex-mosquito-male-macro.webp</image:loc></image:image></url>
+<url><loc>https://pestpass.app/georgia-mosquito-control-exam-prep/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/culex-mosquito-larvae-in-water.webp</image:loc></image:image></url>
+<url><loc>https://pestpass.app/georgia-dnr-nuisance-wildlife-exam-prep/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/raccoon-resting-on-rocks.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/florida-certified-operator-exam-prep/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/florida-tent-fumigation.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/eastern-subterranean-termites.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/florida-fumigation-special-id-exam/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/florida-fumigation-tent.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/drywood-termites.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/florida-specialty-pest-control-exams/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/mosquito-control-truck.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/resources/img/card-termite.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/how-to-read-a-pesticide-label/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/pesticide-label-inspector-drum.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/georgia-pest-control-license-requirements/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/georgia-license-requirements-respirator-ppe.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/florida-pest-control-license-guide/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/florida-license-guide-palm-beach-home.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/how-to-pass-the-georgia-certified-operator-exam/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/georgia-certified-operator-exam-technician.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/pesticide-math-practice/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/pesticide-math-knapsack-sprayer.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/termite-swarmers-vs-flying-ants/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/termite-swarmer-alate-wings.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/wdo-inspection-basics/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/wdo-inspection-termite-damage-siding.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/german-cockroach-control-guide/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/german-cockroach-pronotum-stripes.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/fire-ant-control-guide/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/fire-ant-mounds-pasture.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/georgia-wdo-practice-questions/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/termite-damaged-wood-galleries.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/drywood-termite-workers.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/georgia-hpc-practice-questions/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/german-cockroach-close-up.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/bed-bug-feeding-on-skin.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://pestpass.app/bug-id-guide/german-cockroach/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-german-cockroach.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/american-cockroach/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-american-cockroach.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/brown-banded-cockroach/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-brown-banded-cockroach.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/oriental-cockroach/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-oriental-cockroach.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/smokybrown-cockroach/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-smokybrown-cockroach.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/carpenter-ant/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-carpenter-ant.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/argentine-ant/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-argentine-ant.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/odorous-house-ant/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-odorous-house-ant.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/pavement-ant/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-pavement-ant.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/pharaoh-ant/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-pharaoh-ant.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/red-imported-fire-ant/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-red-imported-fire-ant.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/eastern-subterranean-termite/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-eastern-subterranean-termite.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/formosan-subterranean-termite/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-formosan-subterranean-termite.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/true-powderpost-beetle/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-true-powderpost-beetle.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/old-house-borer/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-old-house-borer.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/carpenter-bee/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-carpenter-bee.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/bed-bug/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-bed-bug.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/black-widow/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-black-widow.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/brown-recluse/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-brown-recluse.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/black-legged-tick/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-black-legged-tick.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/cat-flea/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-cat-flea.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/indian-meal-moth/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-indian-meal-moth.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/drugstore-beetle/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-drugstore-beetle.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/varied-carpet-beetle/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-varied-carpet-beetle.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/silverfish/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-silverfish.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/tawny-crazy-ant/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-tawny-crazy-ant.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/cicada-killer-wasp/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-cicada-killer-wasp.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/paper-wasp/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-paper-wasp.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/german-yellowjacket/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-german-yellowjacket.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/sawtoothed-grain-beetle/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-sawtoothed-grain-beetle.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/house-mouse/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-house-mouse.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/american-dog-tick/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-american-dog-tick.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/honey-bee/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/bug-honey-bee.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/texas-fumigation-exam-prep/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/texas-fumigation-tarp.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/how-to-pass-the-florida-certified-operator-exam/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/florida-certified-operator-exam-fumigation-tent.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/how-to-pass-the-texas-certified-applicator-exam/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/texas-certified-applicator-exam-spraying-tree.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/terms/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://pestpass.app/texas-lawn-ornamental-exam-prep/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/texas-lawn-turf.webp</image:loc></image:image></url>
+<url><loc>https://pestpass.app/texas-weed-control-exam-prep/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/boom-sprayer-pesticide-application.webp</image:loc></image:image></url>
+<url><loc>https://pestpass.app/florida-mosquito-control-exam-prep/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/mosquito-control-truck.webp</image:loc></image:image></url>
+<url><loc>https://pestpass.app/videos/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://pestpass.app/texas-ag-public-health-exam-prep/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/mosquito-control-truck.webp</image:loc></image:image></url>
+<url><loc>https://pestpass.app/florida-hpc-practice-questions/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/german-cockroach-close-up.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/bed-bug-feeding-on-skin.webp</image:loc></image:image></url>
+<url><loc>https://pestpass.app/florida-wdo-practice-questions/</loc><lastmod>2026-12-03</lastmod><image:image><image:loc>https://pestpass.app/img/wdo-inspection-termite-damage-siding.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/drywood-termites.webp</image:loc></image:image></url>
 </urlset>
