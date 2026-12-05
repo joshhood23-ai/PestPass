@@ -13,7 +13,7 @@
 // counts), per-version open counts, session seconds, per-feature open counts,
 // per-device-type visit counts bucketed from the request's user-agent (the
 // user-agent itself is never stored), and — on visit pings that carry one —
-// the exam state selected on the device (st: 'ga' | 'fl' | 'tx'), counted as
+// the exam state selected on the device (st: 'ga' | 'fl' | 'tx' | 'nc'), counted as
 // per-state distinct-user sets plus per-state visit counts, so the owner can
 // see which state's exams people are studying for.
 // Bot/automated user-agents are counted in opens and in their device bucket, but
@@ -134,7 +134,7 @@ module.exports = async (req, res) => {
     // Exam state picked on the device (allowlisted; older app versions send
     // none). State user sets follow the same bot rule as every user set;
     // state visit counts include bots, like the device buckets do.
-    const STATES = ['ga', 'fl', 'tx'];
+    const STATES = ['ga', 'fl', 'tx', 'nc'];
     const st = STATES.indexOf(body.st) >= 0 ? body.st : null;
     const userAdds = bucket === 'Bot / automated' ? [] : [
       ['SADD', 'pp:users:all', hash],

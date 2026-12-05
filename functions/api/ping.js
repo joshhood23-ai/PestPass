@@ -102,7 +102,7 @@ export async function onRequestPost({ request, env }) {
     // Exam state picked on the device (allowlisted; older app versions send
     // none). State user sets follow the same bot rule as every user set;
     // state visit counts include bots, like the device buckets do.
-    const STATES = ['ga', 'fl', 'tx'];
+    const STATES = ['ga', 'fl', 'tx', 'nc'];
     const st = STATES.indexOf(body.st) >= 0 ? body.st : null;
     const userAdds = bucket === 'Bot / automated' ? [] : [
       ['SADD', 'pp:users:all', hash],
