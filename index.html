@@ -1522,6 +1522,408 @@ body::before{display:none;}
 }
 #splash-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
 .splash-logo{width:72px;height:72px;filter:drop-shadow(0 8px 20px rgba(78,201,225,0.25));}
+/* ── HPC Math Drill — page-wide visual polish ──
+   Scoped to #screen-hpcmath so shared classes (.q-card, .opt, .exp-box,
+   .next-btn) keep their plain look everywhere else in the app. */
+#screen-hpcmath .hmd-tracker{
+  border-radius:14px;
+  background:linear-gradient(180deg, var(--surface) 0%, var(--bg2) 100%);
+  box-shadow:0 6px 16px -8px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+#screen-hpcmath .hmd-tstat-n{font-size:17px;}
+
+#screen-hpcmath .q-card{
+  border-radius:14px;border-left:3px solid var(--c-hpc);
+  background:linear-gradient(180deg, var(--surface) 0%, var(--bg2) 100%);
+  box-shadow:0 6px 18px -8px rgba(0,0,0,0.35);
+}
+#screen-hpcmath .q-cat-badge{box-shadow:0 2px 6px rgba(0,0,0,0.15);}
+
+#screen-hpcmath .opt{
+  border-radius:12px;position:relative;
+  box-shadow:0 2px 6px -2px rgba(0,0,0,0.22);
+  transition:transform .1s ease, box-shadow .1s ease, border-color .12s, background .12s;
+}
+#screen-hpcmath .opt:active{transform:scale(0.98);}
+#screen-hpcmath .opt-letter{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:6px;margin-top:0;
+  background:var(--bg2);box-shadow:0 1px 3px rgba(0,0,0,0.2);
+}
+#screen-hpcmath .opt.correct{box-shadow:0 3px 10px -3px rgba(77,214,140,0.4);padding-right:38px;}
+#screen-hpcmath .opt.correct::after{
+  content:'\2713';position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:var(--green);font-weight:800;font-size:16px;
+}
+#screen-hpcmath .opt.wrong{box-shadow:0 3px 10px -3px rgba(248,113,113,0.4);padding-right:38px;}
+#screen-hpcmath .opt.wrong::after{
+  content:'\2715';position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:var(--red);font-weight:800;font-size:14px;
+}
+
+#screen-hpcmath .exp-box{
+  border-radius:0 12px 12px 0;border-left:3px solid var(--c-hpc);
+  background:linear-gradient(180deg, rgba(169,142,255,0.08) 0%, rgba(169,142,255,0.03) 100%);
+  box-shadow:0 4px 14px -8px rgba(0,0,0,0.3);
+}
+#screen-hpcmath .exp-box strong{color:var(--c-hpc);}
+
+#screen-hpcmath .next-btn,
+#screen-hpcmath .hmd-recap-btn{
+  border-radius:12px;border:none;font-weight:800;color:#0e1117;
+  background:linear-gradient(180deg, var(--c-hpc) 0%, #d88a2e 100%);
+  box-shadow:0 4px 0 rgba(120,70,5,0.5), 0 6px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+#screen-hpcmath .next-btn:active,
+#screen-hpcmath .hmd-recap-btn:active{
+  transform:translateY(2px) scale(1);
+  box-shadow:0 1px 0 rgba(120,70,5,0.5), 0 2px 4px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+#screen-hpcmath .hmd-recap-cell{
+  border-radius:12px;
+  box-shadow:0 4px 12px -8px rgba(0,0,0,0.3);
+}
+#screen-hpcmath .hmd-recap-figure{text-shadow:0 2px 10px rgba(169,142,255,0.2);}
+#screen-hpcmath .hmd-calc-toggle{
+  border-radius:12px;
+  box-shadow:0 2px 6px -2px rgba(0,0,0,0.22);
+}
+
+/* Entry splash — brief branded transition when opening a drill/game mode.
+   Generic classes so every screen (Math Drill, Boss Battle, Blitz, Survival,
+   Quiz, Spaced Repetition) can reuse the same look; each overlay just needs
+   its own unique id for the JS to target. */
+@keyframes splashIconPop{
+  0%{opacity:0;transform:scale(0.4) translateY(10px);}
+  60%{opacity:1;transform:scale(1.08) translateY(0);}
+  100%{opacity:1;transform:scale(1) translateY(0);}
+}
+@keyframes splashFadeUp{
+  from{opacity:0;transform:translateY(12px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.entry-splash{
+  position:fixed;inset:0;z-index:500;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:
+    radial-gradient(440px 440px at 50% 40%, var(--entry-glow, rgba(78,201,225,0.16)), rgba(0,0,0,0) 70%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  opacity:1;transition:opacity .65s ease;text-align:center;padding:24px;
+  overflow:hidden;
+}
+.entry-splash.hide{opacity:0;pointer-events:none;}
+.entry-splash-icon{
+  width:80px;height:80px;border-radius:50%;margin-bottom:16px;
+  background:rgba(78,201,225,0.12);color:var(--c-gen);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 34px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.16);
+  position:relative;z-index:1;
+  animation:splashIconPop .55s cubic-bezier(.22,1.2,.36,1) both;
+}
+.entry-splash-ring{
+  position:absolute;inset:-5px;border-radius:50%;pointer-events:none;opacity:.55;
+  background:conic-gradient(from 0deg, transparent 0%, currentColor 12%, transparent 26%, transparent 55%, currentColor 68%, transparent 82%);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  animation:splashSpin 2.4s linear infinite;
+}
+@keyframes splashSpin{to{transform:rotate(360deg);}}
+.entry-splash-icon svg{position:relative;z-index:1;width:32px;height:32px;filter:drop-shadow(0 2px 2px rgba(0,0,0,0.25));}
+.entry-splash-kicker{
+  font-family:var(--mono);font-size:10px;letter-spacing:4px;color:var(--text3);
+  text-transform:uppercase;margin-bottom:8px;position:relative;z-index:1;
+  animation:splashFadeUp .45s ease .06s both;
+}
+.entry-splash-title{
+  font-family:var(--head);font-size:24px;font-weight:800;color:var(--text);letter-spacing:-.5px;
+  position:relative;z-index:1;animation:splashFadeUp .45s ease .14s both;
+}
+.entry-splash-sub{
+  font-size:13px;color:var(--text2);margin-top:6px;max-width:280px;line-height:1.5;
+  position:relative;z-index:1;animation:splashFadeUp .45s ease .22s both;
+}
+
+/* Accuracy stat gets slightly more visual weight than the others */
+#screen-hpcmath .hmd-tstat-hero .hmd-tstat-n{color:var(--c-hpc);font-size:18px;}
+
+/* Speed tag fades in instead of appearing abruptly */
+#screen-hpcmath .hmd-speed-tag{opacity:0;transition:opacity .25s ease;}
+#screen-hpcmath .hmd-speed-tag.show{opacity:1;}
+
+/* High Scores panel — mirrors the calculator panel's card styling */
+.hmd-hs-panel{
+  background:linear-gradient(180deg, var(--surface) 0%, var(--bg2) 100%);
+  border:1px solid var(--border);border-radius:16px;
+  padding:14px;margin-bottom:12px;
+  box-shadow:0 10px 22px -8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.hmd-hs-title{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.hmd-hs-row{
+  display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);
+}
+.hmd-hs-row:last-child{border-bottom:none;}
+.hmd-hs-rank{
+  width:22px;height:22px;border-radius:6px;flex-shrink:0;
+  background:var(--bg2);color:var(--text3);font-family:var(--mono);font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,0.2);
+}
+.hmd-hs-row:first-child .hmd-hs-rank{background:var(--c-hpc);color:#0e1117;}
+.hmd-hs-body{flex:1;}
+.hmd-hs-xp{font-family:var(--head);font-size:14px;font-weight:800;color:var(--text);}
+.hmd-hs-meta{font-size:10.5px;color:var(--text3);margin-top:1px;}
+.hmd-hs-empty{font-size:12.5px;color:var(--text3);text-align:center;padding:12px 0;}
+
+/* Missed-question review list in the recap */
+#screen-hpcmath .hmd-recap-review{margin-bottom:16px;}
+#screen-hpcmath .hmd-recap-review-title{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:8px;
+}
+#screen-hpcmath .hmd-recap-review-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:10px 12px;margin-bottom:7px;box-shadow:0 2px 8px -4px rgba(0,0,0,0.25);
+}
+#screen-hpcmath .hmd-recap-review-q{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:6px;}
+#screen-hpcmath .hmd-recap-review-ans{font-size:11.5px;line-height:1.6;}
+#screen-hpcmath .hmd-recap-review-ans .wrong-val{color:var(--red);text-decoration:line-through;}
+#screen-hpcmath .hmd-recap-review-ans .correct-val{color:var(--green);font-weight:600;}
+
+/* ═══════════════════════════════════════════════
+   TRUE / FALSE BLITZ
+═══════════════════════════════════════════════ */
+#screen-tfblitz{display:none;}
+#screen-tfblitz.active{display:block;}
+
+.tfb-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0 14px;text-align:center;}
+.tfb-intro-badge{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:5px;border:1px solid;box-shadow:0 2px 6px rgba(0,0,0,0.15);}
+.tfb-intro-icon{
+  width:64px;height:64px;border-radius:18px;margin-bottom:14px;
+  background:rgba(255,209,102,0.12);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;position:relative;
+  box-shadow:0 10px 24px -8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -3px 6px rgba(0,0,0,0.18);
+  animation:splashIconPop .5s cubic-bezier(.22,1.2,.36,1) both;
+}
+.tfb-intro-icon::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(155deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 45%);
+}
+.tfb-intro-icon svg{position:relative;z-index:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,0.2));}
+.tfb-intro-title{font-family:var(--head);font-size:24px;font-weight:800;letter-spacing:-.6px;margin-bottom:7px;}
+.tfb-intro-sub{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:20px;max-width:280px;}
+.tfb-rules{
+  width:100%;background:linear-gradient(165deg, var(--surface) 0%, var(--bg2) 100%);
+  border:1px solid var(--border);border-radius:16px;padding:14px 15px;margin-bottom:20px;text-align:left;
+  box-shadow:0 4px 14px -8px rgba(0,0,0,0.3);
+}
+.tfb-rule{display:flex;align-items:center;gap:11px;margin-bottom:9px;font-size:12px;color:var(--text2);line-height:1.5;}
+.tfb-rule:last-child{margin-bottom:0;}
+.tfb-rule-icon{
+  width:28px;height:28px;border-radius:8px;flex-shrink:0;
+  background:rgba(255,209,102,0.1);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px -2px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.tfb-rule-icon svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.tfb-start-btn{
+  width:100%;padding:16px;border-radius:14px;border:none;
+  font-family:var(--head);font-size:15px;font-weight:800;cursor:pointer;letter-spacing:-.2px;
+  background:linear-gradient(180deg, var(--gold) 0%, #d19a2e 100%);color:#1a1400;
+  box-shadow:0 4px 0 #a3760f, 0 6px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.tfb-start-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #a3760f, 0 2px 5px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.2);}
+
+/* Active game */
+.tfb-topbar{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;
+  background:linear-gradient(165deg, var(--surface) 0%, var(--bg2) 100%);
+  border:1px solid var(--border);border-radius:14px;padding:10px 14px;
+  box-shadow:0 4px 14px -8px rgba(0,0,0,0.3);
+}
+.tfb-timer-wrap{position:relative;width:50px;height:50px;flex-shrink:0;}
+.tfb-timer-wrap::before{
+  content:'';position:absolute;top:50%;left:50%;width:76px;height:76px;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle, rgba(255,209,102,0.16) 0%, rgba(0,0,0,0) 70%);
+}
+.tfb-timer-wrap svg{display:block;transform:rotate(-90deg);position:relative;z-index:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.25));}
+.tfb-timer-track{fill:none;stroke:rgba(255,255,255,0.07);stroke-width:4;}
+.tfb-timer-ring{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:131.9;stroke-dashoffset:0;transition:stroke-dashoffset .2s linear, stroke .3s ease;}
+.tfb-timer-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:14px;font-weight:800;letter-spacing:-.3px;z-index:1;}
+.tfb-scorebox{flex:1;display:flex;flex-direction:column;align-items:center;}
+.tfb-score-n{font-family:var(--head);font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1;}
+.tfb-score-l{font-family:var(--mono);font-size:8px;color:var(--text2);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+.tfb-streak-box{display:flex;flex-direction:column;align-items:center;flex-shrink:0;min-width:46px;}
+.tfb-streak-n{font-family:var(--head);font-size:20px;font-weight:800;letter-spacing:-.3px;line-height:1;color:var(--gold);text-shadow:0 0 12px rgba(255,209,102,0.4);}
+.tfb-streak-l{font-family:var(--mono);font-size:8px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.tfb-prog{height:4px;background:rgba(255,255,255,0.08);border-radius:2px;margin-bottom:12px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,0.25);}
+.tfb-prog-fill{height:100%;border-radius:2px;transition:width .3s ease;box-shadow:0 0 8px currentColor;}
+.tfb-card{
+  border-radius:16px;padding:24px 20px 22px;margin-bottom:12px;
+  position:relative;overflow:hidden;
+  border:1px solid var(--border);background:linear-gradient(180deg, var(--surface) 0%, var(--bg2) 100%);
+  min-height:155px;display:flex;flex-direction:column;justify-content:center;
+  transition:transform .12s, border-color .12s, background .12s;
+  box-shadow:0 6px 18px -8px rgba(0,0,0,0.35);
+}
+.tfb-card::before{display:none;}
+.tfb-card.flash-correct{border-color:rgba(77,214,140,0.45)!important;background:rgba(77,214,140,0.06)!important;transform:scale(1.01);}
+.tfb-card.flash-wrong{border-color:rgba(248,113,113,0.45)!important;background:rgba(248,113,113,0.06)!important;transform:scale(0.99);}
+.tfb-cat-badge{font-family:var(--mono);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:4px;border:1px solid;display:inline-block;margin-bottom:12px;align-self:flex-start;box-shadow:0 2px 6px rgba(0,0,0,0.15);}
+.tfb-statement{font-size:16px;font-weight:600;color:var(--text);line-height:1.55;letter-spacing:-.1px;}
+.tfb-feedback{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:28px;font-weight:800;pointer-events:none;opacity:0;transition:opacity .1s;}
+.tfb-card.flash-correct .tfb-feedback{opacity:1;color:var(--green);}
+.tfb-card.flash-wrong .tfb-feedback{opacity:1;color:var(--red);}
+.tfb-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;}
+.tfb-btn{
+  padding:19px 10px;border-radius:14px;border:none;
+  font-family:var(--head);font-size:18px;font-weight:800;cursor:pointer;letter-spacing:-.2px;
+  transition:transform .08s ease, box-shadow .08s ease;-webkit-tap-highlight-color:transparent;
+}
+.tfb-true{
+  color:#0e1117;background:linear-gradient(180deg, var(--green) 0%, #2e9d63 100%);
+  box-shadow:0 4px 0 #1f7047, 0 6px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.tfb-true:active{transform:translateY(2px);box-shadow:0 1px 0 #1f7047, 0 2px 4px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15);}
+.tfb-false{
+  color:#fff;background:linear-gradient(180deg, var(--red) 0%, #c94848 100%);
+  box-shadow:0 4px 0 #963636, 0 6px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.tfb-false:active{transform:translateY(2px);box-shadow:0 1px 0 #963636, 0 2px 4px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15);}
+.tfb-btn.pressed-correct{filter:brightness(1.25);transform:translateY(2px);}
+.tfb-btn.pressed-wrong{filter:brightness(1.25);transform:translateY(2px);}
+.tfb-skip{width:100%;padding:9px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);font-family:var(--mono);font-size:9px;letter-spacing:1px;cursor:pointer;transition:all .15s;}
+.tfb-skip:active{color:var(--text);border-color:var(--border2);}
+
+/* Blitz results */
+.tfb-results{padding:6px 0 20px;text-align:center;}
+.tfb-res-icon{font-size:44px;margin-bottom:10px;}
+.tfb-res-title{font-family:var(--head);font-size:22px;font-weight:800;letter-spacing:-.5px;margin-bottom:5px;}
+.tfb-res-sub{font-size:12px;color:var(--text2);margin-bottom:16px;line-height:1.6;}
+.tfb-res-ring{width:120px;height:120px;margin:0 auto 16px;position:relative;}
+.tfb-res-ring svg{display:block;transform:rotate(-90deg);}
+.tfb-res-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.tfb-res-pct{font-family:var(--head);font-size:26px;font-weight:800;letter-spacing:-1px;}
+.tfb-res-pct-l{font-family:var(--mono);font-size:8px;color:var(--text3);letter-spacing:1.5px;margin-top:2px;}
+.tfb-res-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 16px;}
+.tfb-res-stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:11px 7px;text-align:center;}
+.tfb-res-stat-n{font-family:var(--head);font-size:18px;font-weight:800;letter-spacing:-.5px;line-height:1;}
+.tfb-res-stat-l{font-family:var(--mono);font-size:8px;color:var(--text3);letter-spacing:0.8px;text-transform:uppercase;margin-top:3px;}
+.tfb-res-best{font-family:var(--mono);font-size:10px;letter-spacing:0.8px;padding:4px 12px;border-radius:5px;border:1px solid;display:inline-block;margin-bottom:16px;}
+.tfb-res-btns{display:flex;flex-direction:column;gap:8px;}
+.tfb-res-btn{
+  width:100%;padding:13px;border-radius:13px;border:none;
+  font-family:var(--head);font-size:13px;font-weight:700;cursor:pointer;
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.tfb-res-btn.primary{
+  background:linear-gradient(180deg, var(--c-gen) 0%, #2a9fb8 100%);color:#0e1117;
+  box-shadow:0 4px 0 #1f7a8f, 0 6px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.tfb-res-btn.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #1f7a8f, 0 2px 4px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15);}
+.tfb-res-btn.secondary{
+  background:linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%);border:1px solid var(--border);color:var(--text);
+  box-shadow:0 3px 0 rgba(0,0,0,0.22), 0 4px 8px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.tfb-res-btn.secondary:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,0.22), 0 1px 3px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.04);}
+
+/* ═══════════════════════════════════════════════
+   APP LOCK
+═══════════════════════════════════════════════ */
+#screen-lock{
+  position:fixed;inset:0;z-index:100000;background:var(--bg);
+  display:none;align-items:center;justify-content:center;padding:24px;
+  transition:opacity .3s ease, visibility .3s ease;
+}
+/* Deliberately fails safe: default is display:none (hidden, harmless) rather
+   than display:flex. This overlay sits at z-index 100000 and covers the
+   whole viewport, so if it defaulted to visible and the JS responsible for
+   hiding it (bootLock(), in the account/lock system below) ever failed to
+   run — for any reason, anywhere upstream in that same script — the entire
+   app would be silently blocked behind this screen with no way past it.
+   Revealing it is now something lockShowMode() does explicitly (see below)
+   rather than something that happens by default and has to be un-done. */
+#screen-lock.visible{display:flex;}
+#screen-lock.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.lock-card{width:100%;max-width:340px;text-align:center;}
+.lock-icon{
+  width:56px;height:56px;border-radius:16px;margin:0 auto 18px;
+  background:rgba(78,201,225,0.12);border:1px solid var(--border);position:relative;
+  display:flex;align-items:center;justify-content:center;color:var(--c-gen);
+  box-shadow:0 10px 24px -8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -3px 6px rgba(0,0,0,0.18);
+  animation:splashIconPop .5s cubic-bezier(.22,1.2,.36,1) both;
+}
+.lock-icon::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(155deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 45%);
+}
+.lock-icon svg{position:relative;z-index:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,0.2));}
+.lock-title{font-family:var(--head);font-size:20px;font-weight:800;color:var(--text);letter-spacing:-.4px;margin-bottom:6px;}
+.lock-sub{font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:20px;}
+.lock-error{
+  background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.25);color:var(--red);
+  font-size:12.5px;border-radius:var(--r-sm);padding:9px 11px;margin-bottom:14px;text-align:left;
+}
+.lock-input-wrap{position:relative;margin-bottom:11px;}
+.lock-input{
+  width:100%;box-sizing:border-box;padding:13px 42px 13px 14px;border-radius:var(--r-sm);
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font-family:var(--mono);font-size:16px;
+}
+.lock-input:focus{outline:none;border-color:var(--c-gen);}
+.lock-eye-btn{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  background:none;border:none;font-size:15px;line-height:1;cursor:pointer;color:var(--text);padding:8px;
+}
+.lock-submit-btn{
+  width:100%;padding:14px;border-radius:12px;border:none;
+  background:linear-gradient(180deg, var(--c-gen) 0%, #2a9fb8 100%);color:#0e1117;font-family:var(--head);font-size:14px;font-weight:800;
+  cursor:pointer;margin-top:4px;margin-bottom:10px;
+  box-shadow:0 4px 0 #1f7a8f, 0 6px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.lock-submit-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1f7a8f, 0 2px 5px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.15);}
+.lock-forgot-btn{
+  background:none;border:none;color:var(--text);font-size:12.5px;
+  cursor:pointer;text-decoration:underline;padding:4px;
+}
+.lock-note{font-size:11px;color:var(--text3);line-height:1.55;margin-top:18px;}
+
+/* ═══════════════════════════════════════════════
+   SPLASH SCREEN
+═══════════════════════════════════════════════ */
+#splash-screen{
+  position:fixed;inset:0;z-index:99999;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity .7s ease, visibility .7s ease;
+}
+#splash-screen.hidden .splash-logo{transform:scale(1.12);opacity:0;transition:transform .7s ease, opacity .7s ease;}
+#splash-screen.hidden .splash-name,#splash-screen.hidden .splash-sub,#splash-screen.hidden .splash-version{opacity:0;transition:opacity .5s ease;}
+#splash-screen.hidden .splash-bug{opacity:0!important;transition:opacity .3s ease;}
+@media (min-width:640px){
+  #splash-screen{width:100%;max-width:480px;left:50%;right:auto;transform:translateX(-50%);
+    border-left:1px solid var(--border2);border-right:1px solid var(--border2);}
+}
+/* CSS-only safety net, armed by default: if the splash-hide script never
+   gets a chance to run at all — e.g. an unrelated error earlier in the same
+   script block halts it, or this is being viewed in a context that doesn't
+   execute JavaScript at all (iOS Mail's attachment preview is known to
+   behave this way for security reasons) — this still fades the splash out
+   on its own, so it can never block the app forever. The splash-hide
+   script's LAST line adds .js-armed, once every JS-driven hide path has
+   been successfully registered — only then is it safe to stand down this
+   fallback, since the two mechanisms must never fight for control. */
+#splash-screen:not(.js-armed){
+  animation: splashCssFallback 7s linear forwards;
+}
+@keyframes splashCssFallback{
+  0%, 70%{opacity:1; pointer-events:auto;}
+  71%{pointer-events:none;}
+  100%{opacity:0; pointer-events:none; visibility:hidden;}
+}
+#splash-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.splash-logo{width:72px;height:72px;filter:drop-shadow(0 8px 20px rgba(78,201,225,0.25));}
 /* ── Splash fly-in ladybug ──
    • Perches ON TOP of the logo: the bug lives inside .splash-logo-wrap and rests at the wrap's
      top-centre, so it lands in the right spot at any screen size (no hard-coded offsets).
@@ -4442,6 +4844,18 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
           </div>
           <div class="cathub-action-arrow">›</div>
         </button>
+        <button type="button" role="button" tabindex="0" class="cathub-action" id="cathub-btn-hpcmath"
+             style="display:none;border-color:rgba(169,142,255,0.25);background:rgba(169,142,255,0.05);animation-delay:.34s;"
+             onclick="cathubGoHpcMath()">
+          <div class="cathub-action-icon" style="background:rgba(169,142,255,0.12);color:var(--c-hpc);">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="4" x2="8" y2="20"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="14" cy="14.5" r="1"/><circle cx="18" cy="14.5" r="1"/><circle cx="14" cy="18" r="1"/><circle cx="18" cy="18" r="1"/></svg>
+          </div>
+          <div class="cathub-action-body">
+            <div class="cathub-action-title">HPC Math Drill</div>
+            <div class="cathub-action-sub">Dilution, mixing &amp; application-rate calculations</div>
+          </div>
+          <div class="cathub-action-arrow">›</div>
+        </button>
         <div class="sec-label" id="cathub-sec-drills" style="margin-top:4px;display:none;">Drills</div>
         <div id="cathub-drills-list" style="display:none;"></div>
         <div class="sec-label" id="cathub-sec-ident" style="margin-top:4px;">Identification</div>
@@ -4870,6 +5284,121 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
           <div id="md-recap-review-list"></div>
         </div>
         <button class="md-recap-btn" onclick="mdStartSet()">Start Another Set</button>
+      </div>
+    </div>
+
+    <!-- HPC MATH DRILL -->
+    <div id="screen-hpcmath" class="screen">
+      <div class="entry-splash hide" id="hmd-entry-splash">
+        <div class="entry-splash-icon" style="background:rgba(169,142,255,0.12);color:var(--c-hpc);"><span class="entry-splash-ring"></span>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="4" x2="8" y2="20"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="14" cy="14.5" r="1"/><circle cx="18" cy="14.5" r="1"/><circle cx="14" cy="18" r="1"/><circle cx="18" cy="18" r="1"/></svg>
+        </div>
+        <div class="entry-splash-kicker">DRILL</div><div class="entry-splash-title">HPC Math Drill</div>
+        <div class="entry-splash-sub">Dilution, mixing &amp; application-rate calculations</div>
+      </div>
+
+      <button class="cathub-back" onclick="showScreen('cathub')">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        BACK
+      </button>
+      <div class="qp-title">HPC Math Drill</div>
+      <div class="qp-sub">Dilution, mixing &amp; application-rate calculations</div>
+
+      <div class="hmd-tracker">
+        <div class="hmd-tracker-top">
+          <span id="hmd-tracker-qnum">Question 1 of 10</span>
+          <span id="hmd-tracker-xp">XP 0</span>
+        </div>
+        <div class="hmd-tracker-stats">
+          <div class="hmd-tstat"><div class="hmd-tstat-n pos" id="hmd-t-correct">0</div><div class="hmd-tstat-l">Correct</div></div>
+          <div class="hmd-tstat"><div class="hmd-tstat-n neg" id="hmd-t-incorrect">0</div><div class="hmd-tstat-l">Incorrect</div></div>
+          <div class="hmd-tstat"><div class="hmd-tstat-n" id="hmd-t-streak">0</div><div class="hmd-tstat-l">Streak</div></div>
+          <div class="hmd-tstat"><div class="hmd-tstat-n" id="hmd-t-best">0</div><div class="hmd-tstat-l">Best</div></div>
+          <div class="hmd-tstat hmd-tstat-hero"><div class="hmd-tstat-n" id="hmd-t-acc">—</div><div class="hmd-tstat-l">Accuracy</div></div>
+        </div>
+      </div>
+
+      <div class="hmd-toolbar">
+        <button class="hmd-calc-toggle" id="hmd-calc-toggle-btn" onclick="hmdToggleCalc()">Calculator</button>
+        <button class="hmd-calc-toggle" id="hmd-hs-toggle-btn" onclick="hmdToggleHighScores()">High Scores</button>
+      </div>
+
+      <div class="hmd-calc-panel hidden" id="hmd-calc-panel">
+        <div class="hmd-calc-display" id="hmd-calc-display">0</div>
+        <div class="hmd-calc-grid">
+          <button class="hmd-calc-btn" onclick="hmdCalcClear()">C</button>
+          <button class="hmd-calc-btn" onclick="hmdCalcBackspace()">⌫</button>
+          <button class="hmd-calc-btn" onclick="hmdCalcSign()">±</button>
+          <button class="hmd-calc-btn op" onclick="hmdCalcOperator('÷')">÷</button>
+
+          <button class="hmd-calc-btn" onclick="hmdCalcDigit('7')">7</button>
+          <button class="hmd-calc-btn" onclick="hmdCalcDigit('8')">8</button>
+          <button class="hmd-calc-btn" onclick="hmdCalcDigit('9')">9</button>
+          <button class="hmd-calc-btn op" onclick="hmdCalcOperator('×')">×</button>
+
+          <button class="hmd-calc-btn" onclick="hmdCalcDigit('4')">4</button>
+          <button class="hmd-calc-btn" onclick="hmdCalcDigit('5')">5</button>
+          <button class="hmd-calc-btn" onclick="hmdCalcDigit('6')">6</button>
+          <button class="hmd-calc-btn op" onclick="hmdCalcOperator('−')">−</button>
+
+          <button class="hmd-calc-btn" onclick="hmdCalcDigit('1')">1</button>
+          <button class="hmd-calc-btn" onclick="hmdCalcDigit('2')">2</button>
+          <button class="hmd-calc-btn" onclick="hmdCalcDigit('3')">3</button>
+          <button class="hmd-calc-btn op" onclick="hmdCalcOperator('+')">+</button>
+
+          <button class="hmd-calc-btn wide" onclick="hmdCalcDigit('0')">0</button>
+          <button class="hmd-calc-btn" onclick="hmdCalcDecimal()">.</button>
+          <button class="hmd-calc-btn eq" onclick="hmdCalcEquals()">=</button>
+        </div>
+      </div>
+
+      <div class="hmd-hs-panel hidden" id="hmd-hs-panel">
+        <div class="hmd-hs-title">Top 5 Sets</div>
+        <div id="hmd-hs-list"></div>
+      </div>
+
+      <div id="hmd-session-active">
+        <div class="hmd-q-wrap" id="hmd-q-wrap">
+          <div class="q-card">
+            <div class="q-cat-badge" style="background:rgba(169,142,255,0.12);color:var(--c-hpc);">HPC · PEST MATH</div>
+            <div class="q-text" id="hmd-q-text">Problem</div>
+          </div>
+          <div class="opt-list" id="hmd-opts-list"></div>
+          <div class="hmd-speed-tag" id="hmd-speed-tag"></div>
+          <div class="exp-box hidden" id="hmd-exp-box"></div>
+          <button class="next-btn hidden" id="hmd-next-btn" onclick="hmdContinue()">Continue →</button>
+        </div>
+      </div>
+
+      <div id="hmd-session-recap" class="hmd-recap hidden">
+        <div class="hmd-recap-figure" id="hmd-recap-figure">8 of 10</div>
+        <div class="hmd-recap-sub" id="hmd-recap-sub">correct this set</div>
+        <div class="hmd-recap-grid">
+          <div class="hmd-recap-cell">
+            <div class="hmd-recap-cell-label">Accuracy</div>
+            <div class="hmd-recap-cell-val" id="hmd-recap-accuracy">—</div>
+          </div>
+          <div class="hmd-recap-cell">
+            <div class="hmd-recap-cell-label">Avg Response</div>
+            <div class="hmd-recap-cell-val" id="hmd-recap-avgtime">—</div>
+          </div>
+          <div class="hmd-recap-cell">
+            <div class="hmd-recap-cell-label">Fastest Answer</div>
+            <div class="hmd-recap-cell-val" id="hmd-recap-fastest">—</div>
+          </div>
+          <div class="hmd-recap-cell">
+            <div class="hmd-recap-cell-label">Weakest Area</div>
+            <div class="hmd-recap-cell-val" id="hmd-recap-weakest">—</div>
+          </div>
+        </div>
+        <div class="hmd-recap-note" id="hmd-recap-note" style="display:none;">
+          <strong id="hmd-recap-note-label">Recommended practice:</strong> <span id="hmd-recap-recommend"></span>
+        </div>
+        <div class="hmd-recap-review hidden" id="hmd-recap-review">
+          <div class="hmd-recap-review-title">Review Missed Questions</div>
+          <div id="hmd-recap-review-list"></div>
+        </div>
+        <button class="hmd-recap-btn" onclick="hmdStartSet()">Start Another Set</button>
       </div>
     </div>
 
@@ -12375,7 +12904,7 @@ function showScreen(name) {
   document.getElementById('screen-'+name).classList.add('active');
   if(name==='studyguide'){ showEntrySplash('sg-entry-splash', 950); }
   // cathub, tfblitz, survival, boss, mathdrill, sr, frenzy, clock are sub-screens of home — keep home nav active
-  const navName = ['cathub','tfblitz','survival','boss','mathdrill','sr','frenzy','clock'].includes(name) ? 'home' : (name === 'fc-home' ? 'flashcards' : name);
+  const navName = ['cathub','tfblitz','survival','boss','mathdrill','hpcmath','sr','frenzy','clock'].includes(name) ? 'home' : (name === 'fc-home' ? 'flashcards' : name);
   if(name === 'fc-home') { if(typeof renderFCHome === 'function') renderFCHome(); }
   
   const idx=['home','flashcards','quiz','studyguide','bookmarks'].indexOf(navName);
@@ -12637,6 +13166,11 @@ function openCatHub(cat){
   // WDO Math Drill — WDO-only action
   var mdBtn = document.getElementById('cathub-btn-mathdrill');
   if(mdBtn) mdBtn.style.display = (cat === 'WDO') ? 'flex' : 'none';
+  // HPC Math Drill — HPC hub, operator track only (Josh, 2026-12-06:
+  // built for certified operators). Label math is state-neutral, so it
+  // serves every state's HPC hub on the co track (incl. NC Cert. Applicator).
+  var hmdBtn = document.getElementById('cathub-btn-hpcmath');
+  if(hmdBtn) hmdBtn.style.display = (cat === 'HPC' && getExamTrack() === 'co') ? 'flex' : 'none';
   // Photo Frenzy — General Knowledge hub, CO track only (user request
   // 2026-10-12: photo ID is a CO-track feature; the RE track's real exam
   // has no picture-ID questions). The frenzy pool is already
@@ -12748,7 +13282,7 @@ function openCatHub(cat){
   if(drillsSec && drillsList){
     // Note: do NOT clear with innerHTML — it destroys the buttons on second run.
     // appendChild moves them safely; already-placed buttons just re-order.
-    var drillIds = ['cathub-btn-visualid','cathub-btn-insectid','cathub-btn-garegs','cathub-btn-hpcdrill','cathub-btn-wdodrill','cathub-btn-inspect','cathub-btn-txinspect','cathub-btn-mathdrill'];
+    var drillIds = ['cathub-btn-visualid','cathub-btn-insectid','cathub-btn-garegs','cathub-btn-hpcdrill','cathub-btn-wdodrill','cathub-btn-inspect','cathub-btn-txinspect','cathub-btn-mathdrill','cathub-btn-hpcmath'];
     var anyDrill = false;
     drillIds.forEach(function(id){
       var b = document.getElementById(id);
@@ -12859,6 +13393,12 @@ function cathubGoMathDrill(){
   if(typeof mdShowEntrySplash === 'function') mdShowEntrySplash();
 }
 
+function cathubGoHpcMath(){
+  showScreen('hpcmath');
+  if(typeof hmdInit === 'function') hmdInit();
+  if(typeof hmdShowEntrySplash === 'function') hmdShowEntrySplash();
+}
+
 function cathubGoInsectID(){
   if(!_catHubCurrent) return;
   window._bonusReturnHub = _catHubCurrent;
@@ -12964,6 +13504,7 @@ function themeEntrySplashIcon(iconElId, catFullName){
 }
 
 function mdShowEntrySplash(){ showEntrySplash('md-entry-splash', 950); }
+function hmdShowEntrySplash(){ showEntrySplash('hmd-entry-splash', 950); }
 
 // Sets custom kicker/title/sub/icon on the quiz entry splash so each drill
 
@@ -17753,6 +18294,734 @@ function mdCalcEquals(){
   mdCalc.operator = null;
   mdCalc.waitingForOperand = true;
   mdCalcRender();
+}
+
+var hmdSessionLen = 10;
+var hmdSessionRecords = [];   // { calcType, correct, timeMs } for the current set
+var hmdSessionCorrect = 0;
+var hmdSessionIncorrect = 0;
+var hmdSessionXp = 0;
+var hmdCurrentStreak = 0;
+var hmdBestStreak = 0;
+var hmdCalcTypeStats = {};    // persists across sets: calcType -> {correct,total}
+var hmdCurrent = null;
+var hmdAnswered = false;
+var hmdQuestionStartTime = 0;
+
+function hmdSaveCalcTypeStats(){ safeLS.setItem(stateKey('hmd_calctype_stats'), JSON.stringify(hmdCalcTypeStats)); }
+function hmdSaveBestStreak(){ safeLS.setItem(stateKey('hmd_best_streak'), JSON.stringify(hmdBestStreak)); }
+
+function hmdRandInt(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function hmdRound(n, d){ var m = Math.pow(10, d||2); return Math.round(n*m)/m; }
+function hmdFmt(n, decimals){
+  var d = (typeof decimals === 'number') ? decimals : 2;
+  var m = Math.pow(10, d);
+  var r = Math.round(n*m)/m;
+  if(r % 1 === 0) return String(r);
+  return r.toFixed(d).replace(/0+$/,'').replace(/\.$/,'');
+}
+function hmdShuffle(arr){
+  return shuffleInPlace(arr);
+}
+
+// Occasional non-essential context, similar to real certification exam wording —
+// candidates must identify which details are actually needed for the calculation.
+var HMD_FILLERS = [
+  'The account is a quick-service restaurant serviced after closing.',
+  'The customer reported seeing roaches near the dish pit last week.',
+  'The building was constructed in 1987 with a slab foundation.',
+  'A monitoring station check was completed before the treatment.',
+  'The service ticket notes two small dogs on the premises.',
+  'The property manager asked for a copy of the service report.',
+  'The technician wore gloves and eye protection during mixing.',
+  'Rain is forecast for later in the evening.',
+  'The account is on a monthly service cycle.',
+  'The customer recently remodeled the kitchen.',
+  'A signed service agreement is on file at the office.',
+  'The technician\u2019s route includes six more stops today.'
+];
+
+// Parallel to HMD_TEMPLATES — used to weight problem selection by category before generating.
+var HMD_CALC_TYPES = [
+  'Dilution', 'Dilution', 'Percent Mix', 'Percent Mix', 'Area Rate',
+  'Tank Mix', 'Space Volume', 'Coverage', 'Percent Mix', 'Dilution'
+];
+
+// Base practice emphasis, independent of adaptive weighting — Linear Footage and
+// Dilution math come up the most often in real fieldwork, so they get slightly
+// more practice reps by default. This is a practice-emphasis choice, not a
+// verified breakdown of any specific exam's question distribution.
+var HMD_BASE_WEIGHT = {
+  'Dilution': 1.25,
+  'Percent Mix': 1.2,
+  'Area Rate': 1,
+  'Tank Mix': 0.9,
+  'Space Volume': 0.85,
+  'Coverage': 0.9
+};
+
+var HMD_TEMPLATES = [
+  // 0 — Dilution: concentrate fl oz per gallon of finished spray (label-based)
+  function(){
+    var gallons = hmdRandInt(4, 20) * 5;
+    var ozPerGal = [1,2,3,4,6,8][hmdRandInt(0,5)];
+    var ans = gallons*ozPerGal;
+    var distractors;
+    if(ozPerGal===1){
+      distractors = [ ans*2, Math.round(ans/2), ans+10 ];
+    } else {
+      distractors = [ hmdRound(gallons/ozPerGal,2), ans*2, ans-gallons ];
+    }
+    return {
+      q: 'A technician is mixing a liquid insecticide for a general household pest treatment. The product label directs ' + ozPerGal + ' fluid ounces of concentrate per gallon of finished spray. The job requires ' + gallons + ' total gallons of finished spray. How many fluid ounces of concentrate are required?',
+      ans: ans, unit: ' fl oz', calcType: 'Dilution',
+      steps: [
+        'Identify the label rate: ' + ozPerGal + ' fl oz of concentrate per gallon of finished spray.',
+        'Multiply the rate by the total gallons needed: ' + gallons + ' \u00d7 ' + ozPerGal + ' fl oz = ' + ans + ' fluid ounces.'
+      ],
+      distractors: distractors
+    };
+  },
+  // 1 — Dilution: per-100-gallon label rate scaled to a smaller tank
+  function(){
+    var pairs = [[32,25],[32,50],[64,25],[64,50],[96,25],[96,50],[128,25],[128,50]];
+    var p = pairs[hmdRandInt(0, pairs.length-1)];
+    var ozPer100 = p[0], tank = p[1];
+    var ans = ozPer100*tank/100;
+    var distractors = (tank===50)
+      ? [ ozPer100, ans/2, ans + ozPer100/4 ]
+      : [ ozPer100, ans*2, ans/2 ];
+    return {
+      q: 'A product label directs ' + ozPer100 + ' fluid ounces of concentrate per 100 gallons of finished spray. A technician is mixing a partial batch in a ' + tank + '-gallon tank. How many fluid ounces of concentrate go into the ' + tank + '-gallon tank?',
+      ans: ans, unit: ' fl oz', calcType: 'Dilution',
+      steps: [
+        'Set up the proportion from the label rate: ' + ozPer100 + ' fl oz per 100 gal.',
+        'Scale the rate to the tank size: ' + ozPer100 + ' \u00d7 (' + tank + ' \u00f7 100) = ' + ans + ' fluid ounces.'
+      ],
+      distractors: distractors
+    };
+  },
+  // 2 — Percent Mix: gallons of concentrate for a target percent solution
+  function(){
+    var triples = [[0.5,25,100],[1,25,50],[0.5,50,100],[2,40,100],[1,50,200],[0.25,25,100],[2,25,100],[0.5,20,100],[1,20,50],[2,50,100]];
+    var t = triples[hmdRandInt(0, triples.length-1)];
+    var pct = t[0], conc = t[1], gallons = t[2];
+    var ans = pct*gallons/conc;
+    return {
+      q: 'A technician must prepare ' + gallons + ' gallons of a ' + pct + '% finished spray solution. The concentrate on the truck is ' + conc + '% active ingredient. How many gallons of concentrate are needed? (Use: gallons of concentrate = % desired \u00d7 total gallons \u00f7 % concentrate.)',
+      ans: ans, unit: ' gal', calcType: 'Percent Mix',
+      steps: [
+        'Multiply the desired percent by the total volume: ' + pct + ' \u00d7 ' + gallons + ' = ' + (pct*gallons) + '.',
+        'Divide by the concentrate strength: ' + (pct*gallons) + ' \u00f7 ' + conc + ' = ' + hmdFmt(ans) + ' gallons of concentrate.',
+        'The rest of the ' + gallons + ' gallons is water: ' + gallons + ' \u2212 ' + hmdFmt(ans) + ' = ' + hmdFmt(gallons-ans) + ' gallons.'
+      ],
+      distractors: [ gallons-ans, pct*gallons, ans*2 ]
+    };
+  },
+  // 3 — Percent Mix: gallons of water for the same mix
+  function(){
+    var triples = [[0.5,25,100],[1,25,50],[0.5,50,100],[2,40,100],[1,50,200],[0.25,25,100],[2,25,100],[0.5,20,100],[1,20,50],[2,50,100]];
+    var t = triples[hmdRandInt(0, triples.length-1)];
+    var pct = t[0], conc = t[1], gallons = t[2];
+    var concGal = pct*gallons/conc;
+    var ans = gallons - concGal;
+    var third = (pct===1) ? concGal*2 : pct*gallons;
+    return {
+      q: 'A technician is preparing ' + gallons + ' gallons of a ' + pct + '% finished spray solution from a concentrate that is ' + conc + '% active ingredient. The mix needs ' + hmdFmt(concGal) + ' gallons of concentrate. How many gallons of water complete the mix?',
+      ans: ans, unit: ' gal', calcType: 'Percent Mix',
+      steps: [
+        'The finished batch totals ' + gallons + ' gallons, concentrate plus water.',
+        'Subtract the concentrate: ' + gallons + ' \u2212 ' + hmdFmt(concGal) + ' = ' + hmdFmt(ans) + ' gallons of water.'
+      ],
+      distractors: [ concGal, gallons, third ]
+    };
+  },
+  // 4 — Area Rate: granular product, pounds per 1,000 sq ft over a measured lawn
+  function(){
+    var triples = [[50,60,3],[50,80,2],[50,80,4],[50,100,3],[60,100,2],[60,100,4],[80,100,3],[90,100,2],[45,100,2],[70,100,3],[100,100,4],[80,150,3]];
+    var t = triples[hmdRandInt(0, triples.length-1)];
+    var L = t[0], W = t[1], rate = t[2];
+    var area = L*W;
+    var ans = area/1000*rate;
+    return {
+      q: 'A granular insecticide label directs ' + rate + ' pounds of product per 1,000 square feet for lawn treatment. A technician measures a rectangular lawn ' + L + ' feet by ' + W + ' feet. How many pounds of granules does the lawn require?',
+      ans: ans, unit: ' lbs', calcType: 'Area Rate',
+      steps: [
+        'Calculate the lawn area: ' + L + ' \u00d7 ' + W + ' = ' + area + ' square feet.',
+        'Convert to 1,000-sq-ft units: ' + area + ' \u00f7 1,000 = ' + hmdFmt(area/1000) + ' units.',
+        'Multiply by the label rate: ' + hmdFmt(area/1000) + ' \u00d7 ' + rate + ' lbs = ' + ans + ' pounds.'
+      ],
+      distractors: [ area/1000, ans*2, ans+rate ]
+    };
+  },
+  // 5 — Tank Mix: tankfuls for a big job, or total concentrate across the job
+  function(){
+    if(hmdRandInt(0,1)===0){
+      var totals = [100,150,200,250,300], tanks = [25,50];
+      var total = totals[hmdRandInt(0, totals.length-1)];
+      var tank = tanks[hmdRandInt(0,1)];
+      var ans = total/tank;
+      return {
+        q: 'An exterior perimeter treatment program requires ' + total + ' gallons of finished spray for the day. The rig\u2019s tank holds ' + tank + ' gallons. How many full tankfuls must be mixed to complete the job?',
+        ans: ans, unit: ' tanks', calcType: 'Tank Mix',
+        steps: [
+          'Divide the total volume by the tank capacity: ' + total + ' \u00f7 ' + tank + ' = ' + ans + ' tankfuls.'
+        ],
+        distractors: [ ans+1, ans-1, ans*2 ]
+      };
+    }
+    var ozPerGal = [2,4][hmdRandInt(0,1)];
+    var gallons = [60,80,100,120][hmdRandInt(0,3)];
+    var ans = gallons*ozPerGal;
+    return {
+      q: 'A commercial account requires ' + gallons + ' gallons of finished spray mixed over the course of the service. The label rate is ' + ozPerGal + ' fluid ounces of concentrate per gallon. How many fluid ounces of concentrate will the whole job use?',
+      ans: ans, unit: ' fl oz', calcType: 'Tank Mix',
+      steps: [
+        'Multiply the total gallons by the per-gallon rate: ' + gallons + ' \u00d7 ' + ozPerGal + ' fl oz = ' + ans + ' fluid ounces.',
+        'That is ' + hmdFmt(ans/128) + ' gallons of concentrate (128 fl oz per gallon).'
+      ],
+      distractors: [ ans/2, ans + 16, gallons + ozPerGal ]
+    };
+  },
+  // 6 — Space Volume: fogging rate per 1,000 cubic feet
+  function(){
+    var quads = [[30,20,10,1],[25,20,8,2],[40,25,10,1],[20,20,10,3],[30,25,8,2],[50,40,10,2],[35,20,10,1],[45,20,10,3],[60,30,10,2]];
+    var t = quads[hmdRandInt(0, quads.length-1)];
+    var L = t[0], W = t[1], H = t[2], rate = t[3];
+    var vol = L*W*H;
+    var ans = vol/1000*rate;
+    return {
+      q: 'A fogging product label directs ' + rate + ' fluid ounce' + (rate>1?'s':'') + ' per 1,000 cubic feet of space. A warehouse room measures ' + L + ' feet long, ' + W + ' feet wide, and ' + H + ' feet high. How many fluid ounces of product does the room require?',
+      ans: ans, unit: ' fl oz', calcType: 'Space Volume',
+      steps: [
+        'Calculate the room volume: ' + L + ' \u00d7 ' + W + ' \u00d7 ' + H + ' = ' + vol + ' cubic feet.',
+        'Convert to 1,000-cu-ft units: ' + vol + ' \u00f7 1,000 = ' + hmdFmt(vol/1000) + ' units.',
+        'Multiply by the label rate: ' + hmdFmt(vol/1000) + ' \u00d7 ' + rate + ' = ' + hmdFmt(ans) + ' fluid ounces.'
+      ],
+      distractors: (rate===1) ? [ ans*2, ans+2, ans/2 ] : [ vol/1000, ans*2, ans + rate*2 ]
+    };
+  },
+  // 7 — Coverage: whole bags needed, rounding up
+  function(){
+    var triples = [[5000,80,100],[5000,60,90],[10000,90,150],[10000,120,150],[5000,100,130],[10000,150,160],[5000,70,80],[10000,200,140]];
+    var t = triples[hmdRandInt(0, triples.length-1)];
+    var cover = t[0], L = t[1], W = t[2];
+    var area = L*W;
+    var exact = area/cover;
+    var ans = Math.ceil(exact);
+    return {
+      q: 'Each bag of granular product covers ' + cover + ' square feet. A lawn measures ' + L + ' feet by ' + W + ' feet (' + area + ' square feet). How many whole bags must the technician bring to complete the treatment?',
+      ans: ans, unit: ' bags', calcType: 'Coverage',
+      steps: [
+        'Divide the lawn area by the coverage per bag: ' + area + ' \u00f7 ' + cover + ' = ' + hmdFmt(exact) + ' bags.',
+        'Round up to the next whole bag, since a partial bag cannot be purchased: ' + ans + ' bags.'
+      ],
+      distractors: [ Math.max(Math.floor(exact),1), ans+1, hmdFmt(exact) ]
+    };
+  },
+  // 8 — Percent Mix (reverse): percent of the finished solution
+  function(){
+    var pairs = [[32,25],[64,25],[16,50],[32,50],[64,50],[64,12.5]];
+    var p = pairs[hmdRandInt(0, pairs.length-1)];
+    var oz = p[0], conc = p[1];
+    var ans = oz/128*conc;
+    var dbl = (ans*2 === conc) ? ans/2 : ans*2;
+    return {
+      q: 'A technician adds ' + oz + ' fluid ounces of a ' + conc + '% concentrate to a spray tank and fills it to a total of 1 gallon (128 fluid ounces) of finished spray. What is the percent concentration of the finished solution?',
+      ans: ans, unit: '%', calcType: 'Percent Mix', decimals: 2,
+      steps: [
+        'Find the concentrate fraction of the finished gallon: ' + oz + ' \u00f7 128 = ' + hmdFmt(oz/128, 4) + '.',
+        'Multiply by the concentrate strength: ' + hmdFmt(oz/128, 4) + ' \u00d7 ' + conc + '% = ' + hmdFmt(ans) + '%.'
+      ],
+      distractors: [ conc, dbl, hmdRound(oz/conc, 2) ]
+    };
+  },
+  // 9 — Dilution: ratio mixing (1 part concentrate to R parts water)
+  function(){
+    var pairs = [[63,1],[31,2],[127,5],[63,4],[31,3],[127,10],[63,2],[31,5]];
+    var p = pairs[hmdRandInt(0, pairs.length-1)];
+    var ratio = p[0], gallons = p[1];
+    var totalOz = gallons*128;
+    var ans = totalOz/(ratio+1);
+    return {
+      q: 'A product label specifies a dilution ratio of 1:' + ratio + ' \u2014 one part concentrate to ' + ratio + ' parts water. A technician is mixing ' + gallons + ' gallon' + (gallons>1?'s':'') + ' of finished spray. How many fluid ounces of concentrate are needed?',
+      ans: ans, unit: ' fl oz', calcType: 'Dilution',
+      steps: [
+        'Add the parts: 1 part concentrate + ' + ratio + ' parts water = ' + (ratio+1) + ' total parts.',
+        'Convert the batch to fluid ounces: ' + gallons + ' gal \u00d7 128 = ' + totalOz + ' fl oz.',
+        'Divide by the total parts: ' + totalOz + ' \u00f7 ' + (ratio+1) + ' = ' + ans + ' fluid ounces of concentrate.'
+      ],
+      distractors: [ hmdRound(totalOz/ratio, 2), ans*2, ans/2 ]
+    };
+  }
+];
+
+// Combines two things: quietly favoring calculation types the user has struggled
+// with historically, and a base practice emphasis toward the most commonly
+// tested categories (see HMD_BASE_WEIGHT above).
+function hmdPickTemplateIndex(){
+  var weights = HMD_CALC_TYPES.map(function(type, ti){
+    var base = HMD_BASE_WEIGHT[type] || 1;
+    var stat = hmdCalcTypeStats[type];
+    if(!stat || stat.total < 3) return base;
+    var acc = Math.min(stat.correct/stat.total, 1);
+    var adaptive = 2.5 - acc*2; // perfect accuracy -> 0.5 weight, 0% accuracy -> 2.5 weight
+    return base * adaptive;
+  });
+  var total = weights.reduce(function(a,b){ return a+b; }, 0);
+  var r = Math.random()*total;
+  for(var i=0;i<weights.length;i++){
+    r -= weights[i];
+    if(r <= 0) return i;
+  }
+  return weights.length-1;
+}
+
+function hmdGenerateProblem(){
+  var idx = hmdPickTemplateIndex();
+  return HMD_TEMPLATES[idx]();
+}
+
+function hmdInit(){
+  hmdCalcTypeStats = safeJSON(stateKey('hmd_calctype_stats'), {});
+  hmdBestStreak = safeJSON(stateKey('hmd_best_streak'), 0);
+  hmdCurrentStreak = 0;
+  hmdCalcReset();
+  var panel = document.getElementById('hmd-calc-panel');
+  if(panel) panel.classList.add('hidden');
+  hmdCalcVisible = false;
+  var toggleBtn = document.getElementById('hmd-calc-toggle-btn');
+  if(toggleBtn) toggleBtn.classList.remove('on');
+  var hsPanel = document.getElementById('hmd-hs-panel');
+  if(hsPanel) hsPanel.classList.add('hidden');
+  var hsBtn = document.getElementById('hmd-hs-toggle-btn');
+  if(hsBtn) hsBtn.classList.remove('on');
+  hmdStartSet();
+}
+
+function hmdStartSet(){
+  hmdSessionRecords = [];
+  hmdSessionCorrect = 0;
+  hmdSessionIncorrect = 0;
+  hmdSessionXp = 0;
+  var recap = document.getElementById('hmd-session-recap');
+  if(recap) recap.classList.add('hidden');
+  var active = document.getElementById('hmd-session-active');
+  if(active) active.classList.remove('hidden');
+  hmdUpdateTracker();
+  hmdNextProblem();
+}
+
+function hmdUpdateTracker(){
+  var xpEl = document.getElementById('hmd-tracker-xp'); if(xpEl) xpEl.textContent = 'XP ' + hmdSessionXp;
+  var c = document.getElementById('hmd-t-correct'); if(c) c.textContent = hmdSessionCorrect;
+  var ic = document.getElementById('hmd-t-incorrect'); if(ic) ic.textContent = hmdSessionIncorrect;
+  var st = document.getElementById('hmd-t-streak'); if(st) st.textContent = hmdCurrentStreak;
+  var b = document.getElementById('hmd-t-best'); if(b) b.textContent = hmdBestStreak;
+  var accEl = document.getElementById('hmd-t-acc');
+  var answered = hmdSessionCorrect + hmdSessionIncorrect;
+  if(accEl) accEl.textContent = answered > 0 ? Math.round((hmdSessionCorrect/answered)*100) + '%' : '\u2014';
+}
+
+function hmdNextProblem(){
+  hmdAnswered = false;
+  hmdCurrent = hmdGenerateProblem();
+
+  if(Math.random() < 0.55){
+    var filler = HMD_FILLERS[hmdRandInt(0, HMD_FILLERS.length-1)];
+    hmdCurrent.q = (Math.random() < 0.5) ? (filler + ' ' + hmdCurrent.q) : (hmdCurrent.q + ' ' + filler);
+  }
+
+  var correctVal = hmdFmt(hmdCurrent.ans, hmdCurrent.decimals);
+  var vals = [correctVal];
+  (hmdCurrent.distractors||[]).forEach(function(d){
+    var f = hmdFmt(d, hmdCurrent.decimals);
+    if(vals.indexOf(f) === -1) vals.push(f);
+  });
+  var guard = 0;
+  while(vals.length < 4 && guard < 20){
+    guard++;
+    var pad = hmdFmt(hmdCurrent.ans * (1 + (hmdRandInt(-30,30)/100)), hmdCurrent.decimals);
+    if(vals.indexOf(pad) === -1) vals.push(pad);
+  }
+  vals = vals.slice(0,4);
+  hmdShuffle(vals);
+
+  document.getElementById('hmd-q-text').textContent = hmdCurrent.q;
+  var optsWrap = document.getElementById('hmd-opts-list');
+  optsWrap.innerHTML = '';
+  var letters = ['A','B','C','D'];
+  vals.forEach(function(v, i){
+    var el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'opt';
+    el.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + esc(v) + esc(hmdCurrent.unit) + '</span>';
+    el.onclick = function(){ hmdSelectAnswer(el, v); };
+    optsWrap.appendChild(el);
+  });
+
+  var expBox = document.getElementById('hmd-exp-box');
+  expBox.classList.add('hidden');
+  expBox.innerHTML = '';
+  document.getElementById('hmd-next-btn').classList.add('hidden');
+  var tag = document.getElementById('hmd-speed-tag');
+  if(tag){ tag.innerHTML = ''; tag.classList.remove('show'); }
+
+  var qnumEl = document.getElementById('hmd-tracker-qnum');
+  if(qnumEl) qnumEl.textContent = 'Question ' + (hmdSessionRecords.length+1) + ' of ' + hmdSessionLen;
+
+  var wrapEl = document.getElementById('hmd-q-wrap');
+  if(wrapEl){
+    wrapEl.classList.add('hmd-entering');
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ wrapEl.classList.remove('hmd-entering'); });
+    });
+  }
+
+  hmdQuestionStartTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+}
+
+function hmdSelectAnswer(el, chosenVal){
+  if(hmdAnswered) return;
+  hmdAnswered = true;
+  var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  var elapsedMs = now - hmdQuestionStartTime;
+
+  var correctVal = hmdFmt(hmdCurrent.ans, hmdCurrent.decimals);
+  var correctText = correctVal + hmdCurrent.unit;
+  var opts = document.querySelectorAll('#hmd-opts-list .opt');
+  opts.forEach(function(o){
+    o.onclick = null;
+    var valText = o.querySelector('span:last-child').textContent;
+    if(valText === correctText) o.classList.add('correct');
+  });
+
+  var isCorrect = (chosenVal === correctVal);
+  var calcType = hmdCurrent.calcType;
+
+  if(!hmdCalcTypeStats[calcType]) hmdCalcTypeStats[calcType] = { correct:0, total:0 };
+  hmdCalcTypeStats[calcType].total++;
+  if(isCorrect) hmdCalcTypeStats[calcType].correct++;
+  hmdSaveCalcTypeStats();
+
+  var record = { calcType: calcType, correct: isCorrect, timeMs: elapsedMs };
+  if(!isCorrect){
+    record.question = hmdCurrent.q;
+    record.chosenText = chosenVal + hmdCurrent.unit;
+    record.correctText = correctText;
+  }
+  hmdSessionRecords.push(record);
+
+  var xpEarned = 0, tier = null;
+  if(isCorrect){
+    hmdSessionCorrect++;
+    hmdCurrentStreak++;
+    if(hmdCurrentStreak > hmdBestStreak){
+      hmdBestStreak = hmdCurrentStreak;
+      hmdSaveBestStreak();
+    }
+    var baseXp = 3;
+    if(elapsedMs <= 4000){ tier = 'Lightning'; xpEarned = baseXp + 5; }
+    else if(elapsedMs <= 8000){ tier = 'Fast'; xpEarned = baseXp + 2; }
+    else { xpEarned = baseXp; }
+    hmdSessionXp += xpEarned;
+  } else {
+    hmdSessionIncorrect++;
+    hmdCurrentStreak = 0;
+    el.classList.add('wrong');
+  }
+
+  hmdUpdateTracker();
+
+  if(isCorrect){
+    var tag = document.getElementById('hmd-speed-tag');
+    if(tag){
+      tag.innerHTML = tier
+        ? ('Correct \u2014 <span class="tier">' + tier + '</span> (+' + xpEarned + ' XP)')
+        : ('Correct (+' + xpEarned + ' XP)');
+      requestAnimationFrame(function(){ tag.classList.add('show'); });
+    }
+    var xpLine = tier ? ('<div class="hmd-steps-answer">'+tier+' — +'+xpEarned+' XP</div>') : ('<div class="hmd-steps-answer">+'+xpEarned+' XP</div>');
+    window.AnswerPopup.show({
+      correct: true,
+      statusText: 'Correct!',
+      imageSrc: null,
+      explanationHtml: xpLine,
+      continueLabel: 'Continue →',
+      onContinue: function(){ hmdAdvanceOrRecap(); }
+    });
+  } else {
+    var stepsHtml = '<ol class="hmd-steps">' + hmdCurrent.steps.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ol>';
+    window.AnswerPopup.show({
+      correct: false,
+      correctText: correctText,
+      imageSrc: null,
+      explanationHtml: stepsHtml,
+      continueLabel: 'Continue →',
+      onContinue: function(){ hmdContinue(); }
+    });
+  }
+}
+
+function hmdContinue(){
+  hmdAdvanceOrRecap();
+}
+
+function hmdAdvanceOrRecap(){
+  if(hmdSessionRecords.length >= hmdSessionLen){
+    hmdShowRecap();
+  } else {
+    hmdNextProblem();
+  }
+}
+
+function hmdShowRecap(){
+  var active = document.getElementById('hmd-session-active');
+  if(active) active.classList.add('hidden');
+  var recap = document.getElementById('hmd-session-recap');
+  if(recap) recap.classList.remove('hidden');
+
+  var figure = document.getElementById('hmd-recap-figure');
+  if(figure) figure.textContent = hmdSessionCorrect + ' of ' + hmdSessionLen;
+  var sub = document.getElementById('hmd-recap-sub');
+  if(sub) sub.textContent = 'correct this set';
+
+  var totalAnswered = hmdSessionRecords.length;
+  var accuracyPct = totalAnswered > 0 ? Math.round((hmdSessionCorrect/totalAnswered)*100) : 0;
+  var accEl = document.getElementById('hmd-recap-accuracy');
+  if(accEl) accEl.textContent = accuracyPct + '%';
+
+  var avgMs = totalAnswered > 0
+    ? hmdSessionRecords.reduce(function(sum,r){ return sum + r.timeMs; }, 0) / totalAnswered
+    : 0;
+  var avgEl = document.getElementById('hmd-recap-avgtime');
+  if(avgEl) avgEl.textContent = (avgMs/1000).toFixed(1) + 's';
+
+  var correctRecords = hmdSessionRecords.filter(function(r){ return r.correct; });
+  var fastestMs = correctRecords.length
+    ? Math.min.apply(null, correctRecords.map(function(r){ return r.timeMs; }))
+    : null;
+  var fastEl = document.getElementById('hmd-recap-fastest');
+  if(fastEl) fastEl.textContent = fastestMs !== null ? (fastestMs/1000).toFixed(1) + 's' : '\u2014';
+
+  var byType = {};
+  hmdSessionRecords.forEach(function(r){
+    if(!byType[r.calcType]) byType[r.calcType] = { correct:0, total:0 };
+    byType[r.calcType].total++;
+    if(r.correct) byType[r.calcType].correct++;
+  });
+  var weakestType = null, weakestAcc = 1.01;
+  var strongestType = null, strongestAcc = -1;
+  Object.keys(byType).forEach(function(t){
+    var acc = byType[t].correct/byType[t].total;
+    if(acc < weakestAcc){ weakestAcc = acc; weakestType = t; }
+    if(acc > strongestAcc){ strongestAcc = acc; strongestType = t; }
+  });
+  var weakEl = document.getElementById('hmd-recap-weakest');
+  if(weakEl) weakEl.textContent = weakestType || '\u2014';
+
+  var noteEl = document.getElementById('hmd-recap-note');
+  var noteLabelEl = document.getElementById('hmd-recap-note-label');
+  var recEl = document.getElementById('hmd-recap-recommend');
+  if(noteEl && recEl && noteLabelEl){
+    if(weakestType && weakestAcc < 0.8 && byType[weakestType].total >= 2){
+      noteEl.style.display = 'block';
+      noteLabelEl.textContent = 'Recommended practice:';
+      recEl.textContent = weakestType + ' \u2014 ' + Math.round(weakestAcc*100) + '% correct this set. Additional practice in this area is recommended.';
+    } else if(strongestType && strongestAcc >= 0.9 && byType[strongestType].total >= 2 && Object.keys(byType).length > 1){
+      noteEl.style.display = 'block';
+      noteLabelEl.textContent = 'Strong set:';
+      recEl.textContent = strongestType + ' \u2014 ' + Math.round(strongestAcc*100) + '% correct this set.';
+    } else {
+      noteEl.style.display = 'none';
+    }
+  }
+
+  var reviewWrap = document.getElementById('hmd-recap-review');
+  var reviewList = document.getElementById('hmd-recap-review-list');
+  var missed = hmdSessionRecords.filter(function(r){ return !r.correct; });
+  if(reviewWrap && reviewList){
+    if(missed.length){
+      reviewList.innerHTML = missed.map(function(r){
+        return '<div class="hmd-recap-review-item">'
+          + '<div class="hmd-recap-review-q">' + r.question + '</div>'
+          + '<div class="hmd-recap-review-ans">Your answer: <span class="wrong-val">' + r.chosenText + '</span> &nbsp;\u00b7&nbsp; Correct: <span class="correct-val">' + r.correctText + '</span></div>'
+          + '</div>';
+      }).join('');
+      reviewWrap.classList.remove('hidden');
+    } else {
+      reviewList.innerHTML = '';
+      reviewWrap.classList.add('hidden');
+    }
+  }
+
+  if(typeof hmdSaveHighScore === 'function'){
+    hmdSaveHighScore(hmdSessionXp, hmdSessionCorrect, hmdSessionLen, accuracyPct);
+  }
+}
+
+// ── High scores ────────────────────────────────────────────
+function hmdLoadHighScores(){
+  return safeJSON(stateKey('hmd_high_scores'), []);
+}
+function hmdSaveHighScore(xp, correct, total, accuracy){
+  var scores = hmdLoadHighScores();
+  scores.push({ xp: xp, correct: correct, total: total, accuracy: accuracy, date: Date.now() });
+  scores.sort(function(a,b){ return b.xp - a.xp; });
+  scores = scores.slice(0, 5);
+  safeLS.setItem(stateKey('hmd_high_scores'), JSON.stringify(scores));
+  if(typeof hmdRenderHighScores === 'function') hmdRenderHighScores();
+  // Log to the home screen's recent-quizzes list
+  if(typeof saveQuizHistory==='function' && total>0){
+    saveQuizHistory(Math.round(accuracy), correct, total, 'Household Pest', 'math');
+  }
+}
+function hmdFormatHsDate(ts){
+  var d = new Date(ts);
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return months[d.getMonth()] + ' ' + d.getDate();
+}
+function hmdRenderHighScores(){
+  var list = document.getElementById('hmd-hs-list');
+  if(!list) return;
+  var scores = hmdLoadHighScores();
+  if(!scores.length){
+    list.innerHTML = '<div class="hmd-hs-empty">No completed sets yet \u2014 finish a set of 10 to post a score.</div>';
+    return;
+  }
+  list.innerHTML = scores.map(function(s, i){
+    return '<div class="hmd-hs-row">'
+      + '<div class="hmd-hs-rank">' + (i+1) + '</div>'
+      + '<div class="hmd-hs-body">'
+        + '<div class="hmd-hs-xp">' + s.xp + ' XP</div>'
+        + '<div class="hmd-hs-meta">' + s.correct + '/' + s.total + ' correct \u00b7 ' + s.accuracy + '% \u00b7 ' + hmdFormatHsDate(s.date) + '</div>'
+      + '</div>'
+    + '</div>';
+  }).join('');
+}
+function hmdToggleHighScores(){
+  var panel = document.getElementById('hmd-hs-panel');
+  var btn = document.getElementById('hmd-hs-toggle-btn');
+  if(!panel) return;
+  var show = panel.classList.contains('hidden');
+  panel.classList.toggle('hidden', !show);
+  if(btn) btn.classList.toggle('on', show);
+  if(show) hmdRenderHighScores();
+  // Keep the calculator and high scores panels from being open at the same time.
+  if(show){
+    var calcPanel = document.getElementById('hmd-calc-panel');
+    var calcBtn = document.getElementById('hmd-calc-toggle-btn');
+    if(calcPanel && !calcPanel.classList.contains('hidden')){
+      calcPanel.classList.add('hidden');
+      if(calcBtn) calcBtn.classList.remove('on');
+      hmdCalcVisible = false;
+    }
+  }
+}
+
+
+// ── On-screen calculator ──────────────────────────────────
+var hmdCalcVisible = false;
+var hmdCalc = { display:'0', prev:null, operator:null, waitingForOperand:false };
+
+function hmdToggleCalc(){
+  hmdCalcVisible = !hmdCalcVisible;
+  var panel = document.getElementById('hmd-calc-panel');
+  var btn = document.getElementById('hmd-calc-toggle-btn');
+  if(panel) panel.classList.toggle('hidden', !hmdCalcVisible);
+  if(btn) btn.classList.toggle('on', hmdCalcVisible);
+  if(hmdCalcVisible){
+    var hsPanel = document.getElementById('hmd-hs-panel');
+    var hsBtn = document.getElementById('hmd-hs-toggle-btn');
+    if(hsPanel && !hsPanel.classList.contains('hidden')){
+      hsPanel.classList.add('hidden');
+      if(hsBtn) hsBtn.classList.remove('on');
+    }
+  }
+}
+
+function hmdCalcReset(){
+  hmdCalc = { display:'0', prev:null, operator:null, waitingForOperand:false };
+  hmdCalcRender();
+}
+
+function hmdCalcRender(){
+  var d = document.getElementById('hmd-calc-display');
+  if(d) d.textContent = hmdCalc.display;
+}
+
+function hmdCalcDigit(digit){
+  if(hmdCalc.waitingForOperand){
+    hmdCalc.display = digit;
+    hmdCalc.waitingForOperand = false;
+  } else {
+    hmdCalc.display = (hmdCalc.display === '0') ? digit : (hmdCalc.display + digit);
+  }
+  hmdCalcRender();
+}
+
+function hmdCalcDecimal(){
+  if(hmdCalc.waitingForOperand){
+    hmdCalc.display = '0.';
+    hmdCalc.waitingForOperand = false;
+  } else if(hmdCalc.display.indexOf('.') === -1){
+    hmdCalc.display += '.';
+  }
+  hmdCalcRender();
+}
+
+function hmdCalcSign(){
+  if(hmdCalc.display.charAt(0) === '-'){
+    hmdCalc.display = hmdCalc.display.slice(1);
+  } else if(hmdCalc.display !== '0'){
+    hmdCalc.display = '-' + hmdCalc.display;
+  }
+  hmdCalcRender();
+}
+
+function hmdCalcBackspace(){
+  if(hmdCalc.waitingForOperand) return;
+  hmdCalc.display = hmdCalc.display.length > 1 ? hmdCalc.display.slice(0,-1) : '0';
+  hmdCalcRender();
+}
+
+function hmdCalcClear(){
+  hmdCalcReset();
+}
+
+function hmdCalcCompute(a, b, op){
+  switch(op){
+    case '+': return a + b;
+    case '\u2212': return a - b;
+    case '\u00d7': return a * b;
+    case '\u00f7': return b === 0 ? NaN : a / b;
+    default: return b;
+  }
+}
+
+function hmdCalcOperator(nextOp){
+  var inputVal = parseFloat(hmdCalc.display);
+  if(hmdCalc.prev === null){
+    hmdCalc.prev = inputVal;
+  } else if(!hmdCalc.waitingForOperand){
+    var result = hmdCalcCompute(hmdCalc.prev, inputVal, hmdCalc.operator);
+    hmdCalc.display = isNaN(result) ? 'Error' : hmdFmt(hmdRound(result, 6));
+    hmdCalc.prev = isNaN(result) ? 0 : result;
+    hmdCalcRender();
+  }
+  hmdCalc.waitingForOperand = true;
+  hmdCalc.operator = nextOp;
+}
+
+function hmdCalcEquals(){
+  var inputVal = parseFloat(hmdCalc.display);
+  if(hmdCalc.operator === null || hmdCalc.prev === null) return;
+  var result = hmdCalcCompute(hmdCalc.prev, inputVal, hmdCalc.operator);
+  hmdCalc.display = isNaN(result) ? 'Error' : hmdFmt(hmdRound(result, 6));
+  hmdCalc.prev = null;
+  hmdCalc.operator = null;
+  hmdCalc.waitingForOperand = true;
+  hmdCalcRender();
 }
 
 // ── Shared quiz calculator ───────────────────────────────────
@@ -26167,7 +27436,7 @@ document.addEventListener('DOMContentLoaded', function(){
       send({ id: id, v: ver, t: 'ev', e: name });
     }
     window.ppFeat = ppFeat;
-    var SCREEN_FEATURES = { quiz: 'quiz', flashcards: 'flashcards', 'fc-home': 'flashcards', sr: 'spaced-review', studyguide: 'study-guides', bookmarks: 'bookmarks', frenzy: 'photo-frenzy', tfblitz: 'bug-blitz', survival: 'survival', clock: 'beat-the-clock', mathdrill: 'math-drill', boss: 'boss-battle' };
+    var SCREEN_FEATURES = { quiz: 'quiz', flashcards: 'flashcards', 'fc-home': 'flashcards', sr: 'spaced-review', studyguide: 'study-guides', bookmarks: 'bookmarks', frenzy: 'photo-frenzy', tfblitz: 'bug-blitz', survival: 'survival', clock: 'beat-the-clock', mathdrill: 'math-drill', hpcmath: 'math-drill', boss: 'boss-battle' };
     var _ppShowScreen = window.showScreen;
     if (typeof _ppShowScreen === 'function') {
       window.showScreen = function (s) {
