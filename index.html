@@ -1661,6 +1661,20 @@ body::before{display:none;}
 .answer-popup-exp .hmd-steps{margin:0 0 8px 18px;padding:0;}
 .answer-popup-exp .hmd-steps li{margin-bottom:3px;}
 .answer-popup-exp .hmd-steps-answer{font-weight:700;color:var(--green);margin-top:6px;}
+.hmd-formula-panel{
+  background:linear-gradient(180deg, var(--surface) 0%, var(--bg2) 100%);
+  border:1px solid var(--border);border-radius:16px;
+  padding:14px;margin-bottom:12px;
+  box-shadow:0 10px 22px -8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.hmd-formula-title{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.hmd-formula-sec{padding:9px 0;border-top:1px solid var(--border);}
+.hmd-formula-name{font-weight:800;font-size:13.5px;margin-bottom:2px;}
+.hmd-formula-move{font-size:13px;color:var(--text2);line-height:1.45;}
+.hmd-formula-ex{font-size:12.5px;color:var(--text3);margin-top:3px;line-height:1.45;}
+.hmd-formula-ex strong{color:var(--c-hpc);}
+.hmd-formula-consts{border-top:1px solid var(--border);padding-top:9px;font-size:12px;color:var(--text3);line-height:1.5;}
+
 /* ── HPC Math Drill — page-wide visual polish ──
    Scoped to #screen-hpcmath so shared classes (.q-card, .opt, .exp-box,
    .next-btn) keep their plain look everywhere else in the app. */
@@ -5315,6 +5329,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <div class="hmd-toolbar">
         <button class="hmd-calc-toggle" id="hmd-calc-toggle-btn" onclick="hmdToggleCalc()">Calculator</button>
         <button class="hmd-calc-toggle" id="hmd-hs-toggle-btn" onclick="hmdToggleHighScores()">High Scores</button>
+        <button class="hmd-calc-toggle" id="hmd-formula-toggle-btn" onclick="hmdToggleFormulas()">Formulas</button>
       </div>
 
       <div class="hmd-calc-panel hidden" id="hmd-calc-panel">
@@ -5349,6 +5364,46 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <div class="hmd-hs-panel hidden" id="hmd-hs-panel">
         <div class="hmd-hs-title">Top 5 Sets</div>
         <div id="hmd-hs-list"></div>
+      </div>
+
+      <div class="hmd-formula-panel hidden" id="hmd-formula-panel">
+        <div class="hmd-formula-title">Formula Sheet — the moves behind the drill</div>
+        <div class="hmd-formula-sec">
+          <div class="hmd-formula-name">Dilution — ounces per gallon</div>
+          <div class="hmd-formula-move">Concentrate = label rate per gallon × gallons in the tank. A per-100-gallon rate gets divided by 100 first.</div>
+          <div class="hmd-formula-ex">Label 2 fl oz/gal, 25-gal tank → 2 × 25 = <strong>50 fl oz</strong>. Label 64 fl oz per 100 gal → 0.64/gal × 25 = <strong>16 fl oz</strong>.</div>
+        </div>
+        <div class="hmd-formula-sec">
+          <div class="hmd-formula-name">Ratio dilution — 1:T</div>
+          <div class="hmd-formula-move">T is the <em>total</em> parts of finished spray. Convert the batch to fl oz (gal × 128), then divide by T. Anchors: 1:32 = 4 oz/gal · 1:64 = 2 oz/gal · 1:128 = 1 oz/gal.</div>
+          <div class="hmd-formula-ex">1:32 in a 5-gal mix → 640 ÷ 32 = <strong>20 fl oz</strong> concentrate (plus 31 parts water).</div>
+        </div>
+        <div class="hmd-formula-sec">
+          <div class="hmd-formula-name">Percent mix</div>
+          <div class="hmd-formula-move">The percent is part of the <em>finished</em> mix. Concentrate = total fl oz × the percent. Water = total − concentrate. Backwards: % = concentrate ÷ total × 100.</div>
+          <div class="hmd-formula-ex">2% of a 3-gal mix → 384 × 0.02 = <strong>7.68 fl oz</strong> concentrate; water = 384 − 7.68 = <strong>376.32 fl oz</strong>.</div>
+        </div>
+        <div class="hmd-formula-sec">
+          <div class="hmd-formula-name">Area rate — granules</div>
+          <div class="hmd-formula-move">Area = length × width. Units = area ÷ 1,000. Product = units × the label rate per 1,000 sq ft.</div>
+          <div class="hmd-formula-ex">Lawn 80 × 100 = 8,000 sq ft → 8 units × 3 lbs = <strong>24 lbs</strong>.</div>
+        </div>
+        <div class="hmd-formula-sec">
+          <div class="hmd-formula-name">Coverage — whole bags</div>
+          <div class="hmd-formula-move">Bags = area ÷ coverage per bag — and always round <em>up</em>. A part-used bag still has to make the trip.</div>
+          <div class="hmd-formula-ex">8,000 sq ft ÷ 5,000 per bag = 1.6 → <strong>2 bags</strong>.</div>
+        </div>
+        <div class="hmd-formula-sec">
+          <div class="hmd-formula-name">Tank mix</div>
+          <div class="hmd-formula-move">Tankfuls = total gallons ÷ tank size. A whole job's concentrate = total gallons × the per-gallon rate.</div>
+          <div class="hmd-formula-ex">200-gal day ÷ 50-gal tank = <strong>4 tankfuls</strong>. 100 gal × 4 fl oz = <strong>400 fl oz</strong> of concentrate.</div>
+        </div>
+        <div class="hmd-formula-sec">
+          <div class="hmd-formula-name">Space volume — fogging</div>
+          <div class="hmd-formula-move">Volume = length × width × height. Units = volume ÷ 1,000. Product = units × the rate per 1,000 cu ft.</div>
+          <div class="hmd-formula-ex">Room 30 × 20 × 10 = 6,000 cu ft → 6 units × 1 fl oz = <strong>6 fl oz</strong>.</div>
+        </div>
+        <div class="hmd-formula-consts">Keep in your pocket: 1 gal = 128 fl oz · finished spray includes the concentrate · when in doubt, check the units — they should land on what the question asked for.</div>
       </div>
 
       <div id="hmd-session-active">
@@ -18530,22 +18585,22 @@ var HMD_TEMPLATES = [
       distractors: [ conc, dbl, hmdRound(oz/conc, 2) ]
     };
   },
-  // 9 — Dilution: ratio mixing (1 part concentrate to R parts water)
+  // 9 — Dilution: ratio mixing (label ratio 1:T = 1 part concentrate in T parts finished spray)
   function(){
-    var pairs = [[63,1],[31,2],[127,5],[63,4],[31,3],[127,10],[63,2],[31,5]];
+    var pairs = [[32,1],[32,2],[32,3],[32,5],[64,1],[64,2],[64,4],[64,5],[128,1],[128,2],[128,3],[128,5],[128,10]];
     var p = pairs[hmdRandInt(0, pairs.length-1)];
     var ratio = p[0], gallons = p[1];
     var totalOz = gallons*128;
-    var ans = totalOz/(ratio+1);
+    var ans = totalOz/ratio;
     return {
-      q: 'A product label specifies a dilution ratio of 1:' + ratio + ' \u2014 one part concentrate to ' + ratio + ' parts water. A technician is mixing ' + gallons + ' gallon' + (gallons>1?'s':'') + ' of finished spray. How many fluid ounces of concentrate are needed?',
+      q: 'A product label specifies a dilution ratio of 1:' + ratio + ' \u2014 one part concentrate in ' + ratio + ' parts of finished spray (1 part concentrate plus ' + (ratio-1) + ' parts water). A technician is mixing ' + gallons + ' gallon' + (gallons>1?'s':'') + ' of finished spray. How many fluid ounces of concentrate are needed?',
       ans: ans, unit: ' fl oz', calcType: 'Dilution',
       steps: [
-        'Add the parts: 1 part concentrate + ' + ratio + ' parts water = ' + (ratio+1) + ' total parts.',
+        'The ratio 1:' + ratio + ' means 1 part concentrate in ' + ratio + ' total parts of finished spray.',
         'Convert the batch to fluid ounces: ' + gallons + ' gal \u00d7 128 = ' + totalOz + ' fl oz.',
-        'Divide by the total parts: ' + totalOz + ' \u00f7 ' + (ratio+1) + ' = ' + ans + ' fluid ounces of concentrate.'
+        'Divide by the total parts: ' + totalOz + ' \u00f7 ' + ratio + ' = ' + ans + ' fluid ounces of concentrate.'
       ],
-      distractors: [ hmdRound(totalOz/ratio, 2), ans*2, ans/2 ]
+      distractors: [ hmdRound(totalOz/(ratio-1), 2), ans*2, ans/2 ]
     };
   }
 ];
@@ -18893,6 +18948,39 @@ function hmdRenderHighScores(){
     + '</div>';
   }).join('');
 }
+function hmdToggleFormulas(){
+  var panel = document.getElementById('hmd-formula-panel');
+  var btn = document.getElementById('hmd-formula-toggle-btn');
+  if(!panel) return;
+  var show = panel.classList.contains('hidden');
+  panel.classList.toggle('hidden', !show);
+  if(btn) btn.classList.toggle('on', show);
+  if(show){
+    var calcPanel = document.getElementById('hmd-calc-panel');
+    var calcBtn = document.getElementById('hmd-calc-toggle-btn');
+    if(calcPanel && !calcPanel.classList.contains('hidden')){
+      calcPanel.classList.add('hidden');
+      if(calcBtn) calcBtn.classList.remove('on');
+      hmdCalcVisible = false;
+    }
+    var hsPanel2 = document.getElementById('hmd-hs-panel');
+    var hsBtn2 = document.getElementById('hmd-hs-toggle-btn');
+    if(hsPanel2 && !hsPanel2.classList.contains('hidden')){
+      hsPanel2.classList.add('hidden');
+      if(hsBtn2) hsBtn2.classList.remove('on');
+    }
+  }
+}
+
+function hmdHideFormulas(){
+  var panel = document.getElementById('hmd-formula-panel');
+  var btn = document.getElementById('hmd-formula-toggle-btn');
+  if(panel && !panel.classList.contains('hidden')){
+    panel.classList.add('hidden');
+    if(btn) btn.classList.remove('on');
+  }
+}
+
 function hmdToggleHighScores(){
   var panel = document.getElementById('hmd-hs-panel');
   var btn = document.getElementById('hmd-hs-toggle-btn');
@@ -18910,6 +18998,7 @@ function hmdToggleHighScores(){
       if(calcBtn) calcBtn.classList.remove('on');
       hmdCalcVisible = false;
     }
+    hmdHideFormulas();
   }
 }
 
@@ -18931,6 +19020,7 @@ function hmdToggleCalc(){
       hsPanel.classList.add('hidden');
       if(hsBtn) hsBtn.classList.remove('on');
     }
+    hmdHideFormulas();
   }
 }
 
