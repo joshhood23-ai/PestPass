@@ -1522,6 +1522,149 @@ body::before{display:none;}
 }
 #splash-screen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
 .splash-logo{width:72px;height:72px;filter:drop-shadow(0 8px 20px rgba(78,201,225,0.25));}
+
+/* ── HPC Math Drill — base layout (mirrored from the WDO Math Drill .md- base rules;
+   the hmd- markup was cloned from md- but its base styles were never written,
+   which left the tracker/calculator/recap unstyled — fixed 2026-12-07) ── */
+.hmd-tracker{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:11px 13px 12px;margin-bottom:14px;
+}
+.hmd-tracker-top{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;color:var(--text3);
+  margin-bottom:9px;text-transform:uppercase;
+}
+.hmd-tracker-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:0;}
+.hmd-tstat{text-align:center;border-left:1px solid var(--border);}
+.hmd-tstat:first-child{border-left:none;}
+.hmd-tstat-n{font-family:var(--head);font-size:16px;font-weight:800;color:var(--text);line-height:1.1;}
+.hmd-tstat-n.pos{color:#4dd68c;}
+.hmd-tstat-n.neg{color:#f87171;}
+.hmd-tstat-l{font-size:9px;letter-spacing:.4px;text-transform:uppercase;color:var(--text3);margin-top:2px;}
+.hmd-q-wrap{transition:opacity .15s ease, transform .15s ease;}
+.hmd-q-wrap.hmd-entering{opacity:0;transform:translateY(4px);}
+.hmd-speed-tag{
+  font-family:var(--mono);font-size:11px;letter-spacing:.3px;color:var(--text2);
+  text-align:center;margin:-2px 0 10px;min-height:15px;
+}
+.hmd-speed-tag .tier{color:#4dd68c;font-weight:700;}
+.hmd-steps{margin:0 0 2px;padding-left:18px;}
+.hmd-steps li{margin-bottom:5px;line-height:1.55;}
+.hmd-steps-answer{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-weight:600;}
+.hmd-recap{padding:18px 4px 4px;}
+.hmd-recap-figure{font-family:var(--head);font-size:30px;font-weight:800;letter-spacing:-.8px;color:var(--text);text-align:center;margin-bottom:2px;}
+.hmd-recap-sub{font-size:12.5px;color:var(--text3);text-align:center;margin-bottom:16px;}
+.hmd-recap-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.hmd-recap-cell{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:10px 11px;
+}
+.hmd-recap-cell-label{font-size:9.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--text3);margin-bottom:3px;}
+.hmd-recap-cell-val{font-family:var(--head);font-size:15px;font-weight:700;color:var(--text);}
+.hmd-recap-note{
+  background:rgba(245,160,64,0.06);border:1px solid rgba(245,160,64,0.25);border-radius:var(--r-sm);
+  padding:11px 12px;margin-bottom:16px;font-size:12.5px;line-height:1.55;color:var(--text2);
+}
+.hmd-recap-note strong{color:var(--c-wdo);}
+.hmd-recap-btn{
+  width:100%;padding:14px;border-radius:12px;border:none;
+  background:linear-gradient(180deg, var(--c-wdo) 0%, #d88a2e 100%);
+  color:#0e1117;font-family:var(--head);font-size:14px;font-weight:800;
+  cursor:pointer;
+  box-shadow:0 4px 0 #a3641a, 0 6px 14px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
+  transition:transform .08s ease, box-shadow .08s ease;
+}
+.hmd-recap-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #a3641a, 0 2px 5px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15);}
+.hmd-toolbar{display:flex;gap:8px;margin-bottom:12px;}
+.hmd-calc-toggle{
+  flex:1;padding:10px;border-radius:12px;
+  border:1px solid var(--border);background:linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%);
+  color:var(--text);font-family:var(--mono);font-size:11px;letter-spacing:.5px;
+  cursor:pointer;transition:transform .08s ease, box-shadow .08s ease, background .12s, color .12s;
+  box-shadow:0 2px 6px -2px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.hmd-calc-toggle:active{transform:translateY(1px);box-shadow:0 1px 3px rgba(0,0,0,0.2);}
+.hmd-calc-toggle.on{
+  color:#0e1117;font-weight:700;border-color:rgba(0,0,0,0.15);
+  background:linear-gradient(180deg, var(--c-wdo) 0%, #d88a2e 100%);
+  box-shadow:0 2px 8px -2px rgba(245,160,64,0.5), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.hmd-calc-panel{
+  background:linear-gradient(180deg, var(--surface) 0%, var(--bg2) 100%);
+  border:1px solid var(--border);border-radius:16px;
+  padding:14px;margin-bottom:12px;
+  box-shadow:0 10px 22px -8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.hmd-calc-display{
+  font-family:var(--mono);font-size:32px;font-weight:800;text-align:right;
+  padding:16px 14px;background:var(--bg2);border-radius:10px;
+  margin-bottom:12px;color:var(--text);overflow-x:auto;white-space:nowrap;
+  letter-spacing:.5px;border:1px solid var(--border);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,0.35), inset 0 -1px 0 rgba(255,255,255,0.04);
+}
+.hmd-calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.hmd-calc-btn{
+  padding:17px 0;border-radius:10px;border:1px solid var(--border);
+  background:linear-gradient(180deg, var(--surface) 0%, var(--surface2) 100%);
+  color:var(--text);
+  font-family:var(--mono);font-size:21px;font-weight:800;
+  cursor:pointer;text-align:center;
+  box-shadow:0 3px 0 rgba(0,0,0,0.28), 0 4px 6px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.08);
+  transition:transform .08s ease, box-shadow .08s ease, background .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.hmd-calc-btn:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 rgba(0,0,0,0.28), 0 1px 2px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.05);
+  background:linear-gradient(180deg, var(--surface2) 0%, var(--surface) 100%);
+}
+.hmd-calc-btn.op{
+  color:#0e1117;font-weight:800;font-size:27px;
+  background:linear-gradient(180deg, var(--c-wdo) 0%, #d88a2e 100%);
+  border-color:rgba(0,0,0,0.15);
+  box-shadow:0 3px 0 rgba(150,90,10,0.5), 0 4px 8px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.hmd-calc-btn.op:active{
+  box-shadow:0 1px 0 rgba(150,90,10,0.5), 0 1px 3px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15);
+  background:linear-gradient(180deg, #d88a2e 0%, var(--c-wdo) 100%);
+}
+.hmd-calc-btn.eq{
+  color:#0e1117;font-weight:800;font-size:24px;
+  background:linear-gradient(180deg, var(--c-wdo) 0%, #c97a1f 100%);
+  border-color:rgba(0,0,0,0.2);
+  box-shadow:0 4px 0 rgba(120,70,5,0.55), 0 6px 10px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.hmd-calc-btn.eq:active{
+  box-shadow:0 1px 0 rgba(120,70,5,0.55), 0 2px 4px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15);
+  background:linear-gradient(180deg, #c97a1f 0%, var(--c-wdo) 100%);
+}
+.hmd-calc-btn.wide{grid-column:span 2;}
+.hmd-hs-panel{
+  background:linear-gradient(180deg, var(--surface) 0%, var(--bg2) 100%);
+  border:1px solid var(--border);border-radius:16px;
+  padding:14px;margin-bottom:12px;
+  box-shadow:0 10px 22px -8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.hmd-hs-title{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.hmd-hs-row{
+  display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);
+}
+.hmd-hs-row:last-child{border-bottom:none;}
+.hmd-hs-rank{
+  width:22px;height:22px;border-radius:6px;flex-shrink:0;
+  background:var(--bg2);color:var(--text3);font-family:var(--mono);font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,0.2);
+}
+.hmd-hs-row:first-child .hmd-hs-rank{background:var(--c-wdo);color:#0e1117;}
+.hmd-hs-body{flex:1;}
+.hmd-hs-xp{font-family:var(--head);font-size:14px;font-weight:800;color:var(--text);}
+.hmd-hs-meta{font-size:10.5px;color:var(--text3);margin-top:1px;}
+.hmd-hs-empty{font-size:12.5px;color:var(--text3);text-align:center;padding:12px 0;}
+#app .hmd-recap-grid{grid-template-columns:repeat(4,1fr);}
+.answer-popup-exp .hmd-steps{margin:0 0 8px 18px;padding:0;}
+.answer-popup-exp .hmd-steps li{margin-bottom:3px;}
+.answer-popup-exp .hmd-steps-answer{font-weight:700;color:var(--green);margin-top:6px;}
 /* ── HPC Math Drill — page-wide visual polish ──
    Scoped to #screen-hpcmath so shared classes (.q-card, .opt, .exp-box,
    .next-btn) keep their plain look everywhere else in the app. */
@@ -12204,7 +12347,7 @@ const QS = [
 {"id":"qs-2647","cat":"Georgia Regulations","q":"One certified operator holds current certification in both Household Pest Control and Wood Destroying Organisms. Under Rule 620-3-.02(1), may that single operator serve as the licensee's Designated Certified Operator for both categories?","opts":["No — each operational category requires a different individual as DCO","Yes — the DCO for each operational category may be the same person if certified in multiple categories","Yes, but only with a written waiver from the Commission","No — an operator may be DCO for only one category per license period"],"ans":1,"exp":"Rule 620-3-.02(1): 'Each licensee shall designate a Certified Operator for each operational category, who may be the same person if certified in multiple categories.' What one person may not do is serve as DCO for more than one licensee, outside the crisis exception in Rule 620-3-.02(1)(a)-(b).","src":"Rule 620-3-.02(1)","st":"ga","co":1},
 {"id":"qs-2648","cat":"Georgia Regulations","q":"Under Rule 620-3-.02(1)(j), all certified operators are responsible for giving appropriate written or oral instructions to persons working under their direct supervision. Those instructions must relate to:","opts":["Selection and use of appropriate pesticides, including proper formulation, dilution, dosages, and use precautions","Emergency spill response only, including absorbent use and decontamination","The company's scheduling, pricing, and customer-relations policies","Label directions for restricted use pesticides only"],"ans":0,"exp":"Rule 620-3-.02(1)(j): 'All certified operators shall be responsible for giving appropriate written or oral instructions to all persons working under their direct supervision relating to selection and use of appropriate pesticides, including proper formulation, dilution, dosages, and use precautions.' The duty covers pesticide selection and use generally — it is not limited to spills or to restricted use products.","src":"Rule 620-3-.02(1)(j)","st":"ga","co":1},
 {"id":"qs-2649","cat":"Georgia Regulations","q":"The Commission requests information from a licensee about the methods and materials used on a series of jobs. Under Rule 620-3-.02(1)(i), the licensee and its certified operators must:","opts":["Provide the information only at the next license renewal","Decline until the request is made by court order","Furnish the information to the Commission or the Commissioner upon request, within a reasonable amount of time","Provide the information within 90 days, with the quarterly report"],"ans":2,"exp":"Rule 620-3-.02(1)(i): all licensees and certified operators shall furnish, to the Commission or the Commissioner upon request in a reasonable amount of time, information relating to applications for examination, affidavits for renewal, methods or materials used, and other required information. Failing to give true information on request is also a revocation ground under Rule 620-3-.04(1)(d).","src":"Rule 620-3-.02(1)(i)","st":"ga","co":1},
-{"id":"qs-2650","cat":"Georgia Regulations","q":"Under the definitions in Rule 620-2-.01, 'reasonable amount of time' for producing records requested by the Commission or Commissioner means:","opts":["Within ten (10) business days of the request","Within 48 hours — and immediately in cases of accidental poisoning of humans or domestic animals, or environmental contamination","Within 30 days of the request","By the June 30 expiration of the current license period"],"ans":1,"exp":"Rule 620-2-.01(ac): 'Reasonable Amount of Time' means production of records within 48 hours of the request; in cases of accidental poisonings of humans or domestic animals or environmental contamination, the requested records may be required immediately. Rules 620-3-.02(1)(f) and (i) use this defined term for record production and information requests.","src":"Rule 620-2-.01(ac)","st":"ga","co":1}
+{"id":"qs-2650","cat":"Georgia Regulations","q":"Under the definitions in Rule 620-2-.01, 'reasonable amount of time' for producing records requested by the Commission or Commissioner means:","opts":["Within ten (10) business days of the request","Within 48 hours — and immediately in cases of accidental poisoning of humans or domestic animals, or environmental contamination","Within 30 days of the request","By the June 30 expiration of the current license period"],"ans":1,"exp":"Rule 620-2-.01(ac): 'Reasonable Amount of Time' means production of records within 48 hours of the request; in cases of accidental poisonings of humans or domestic animals or environmental contamination, the requested records may be required immediately. Rules 620-3-.02(1)(f) and (i) use this defined term for record production and information requests.","src":"Rule 620-2-.01(ac)","st":"ga","co":1},{"id":"qs-2651","cat":"HPC","q":"A technician sexing an American cockroach finds a pair of slender styli between the cerci at the tip of the abdomen. This specimen is:","opts":["A female","A male","A final-instar nymph","An Australian cockroach"],"ans":1,"exp":"Only male American cockroaches carry styli — a pair of thin appendages between the cerci at the rear of the abdomen. Females lack them entirely, which makes the styli a reliable sexing mark on the largest of the common pest roaches."},{"id":"qs-2652","cat":"HPC","q":"Flour in a bakery bin has turned pinkish-gray and gives off a sharp, pungent odor, and small reddish-brown beetles are present. The discoloration and odor are caused by:","opts":["Mold growing in damp flour","Quinone chemicals secreted by the flour beetles","Fecal spotting from cockroaches","Rancid oils in the grain germ"],"ans":1,"exp":"When crowded or disturbed, flour beetles secrete quinone chemicals that tint flour pinkish or gray and give it a sharp, pungent odor. Flour infested to that degree is unfit for use and must be discarded."},{"id":"qs-2653","cat":"HPC","q":"Small beetles breeding in dried beans and cowpeas look like little weevils but have NO snout. These pests are:","opts":["Granary weevils","Seed beetles — the bean and cowpea 'weevils,' which are not true weevils","Maize weevils","Lesser grain borers"],"ans":1,"exp":"Bean and cowpea 'weevils' are seed beetles (subfamily Bruchinae), not true weevils — true weevils are snout beetles. Seed beetles infest legumes: the female glues eggs to the seed or pod and the larva burrows in and develops inside the seed."},{"id":"qs-2654","cat":"HPC","q":"During a warehouse inspection you find dermestid larvae that you suspect may be khapra beetles. The correct action is:","opts":["Fumigate the warehouse immediately","Apply a residual insecticide and recheck in 30 days","Do not treat it yourself — report the suspected find to the state department of agriculture or USDA APHIS","Discard the nearest pallet of goods and monitor"],"ans":2,"exp":"The khapra beetle is a federal quarantine pest that is not established in the United States, and it looks almost identical to common warehouse and carpet beetles — positive identification requires an expert with a microscope. Suspected finds are reported to regulators immediately, never treated as a routine job."},{"id":"qs-2655","cat":"HPC","q":"Large numbers of tiny foreign grain beetles in a pantry most directly indicate:","opts":["A newly delivered infested bag of rice","A moisture or mold problem in the storage area","A door seal that is failing","That the building is overdue for fumigation"],"ans":1,"exp":"Foreign grain beetles are fungus feeders — they eat mold, not sound food. Numbers of them mean something nearby is damp and moldy. Find and fix the moisture source, and dry out or discard the damp product."},{"id":"qs-2656","cat":"HPC","q":"Which stored product beetle has larvae that bore into wood — bins, boards, even structural wood — in order to pupate?","opts":["Sawtoothed grain beetle","Cadelle","Foreign grain beetle","Confused flour beetle"],"ans":1,"exp":"The cadelle is a large (1/3 to 3/8 inch), shiny black beetle with a narrow waist between the thorax and abdomen. Its larvae feed on grain, especially the germ, and then bore into wood to pupate — one reason old wooden bins keep re-infesting clean grain."},{"id":"qs-2657","cat":"HPC","q":"Which Sitophilus weevil attacks ripening corn in the field, before harvest?","opts":["Granary weevil","Rice weevil","Maize weevil","None of them — all three are storage-only pests"],"ans":2,"exp":"The maize weevil infests corn in the field, especially in the South, and is a strong flier. The granary weevil is the storage-only one — it cannot fly at all — and the rice weevil only occasionally starts in the field."},{"id":"qs-2658","cat":"HPC","q":"A Sitophilus weevil with NO spots on its wing covers, elongated oval punctures on the pronotum, and no functional wings is the:","opts":["Rice weevil","Maize weevil","Granary weevil","Bean weevil"],"ans":2,"exp":"The granary weevil is the plain one: no wing-cover spots, elongated oval pronotum punctures with a smooth strip down the midline, and no flight. Rice and maize weevils carry four light spots, have round punctures, and can fly."},{"id":"qs-2659","cat":"HPC","q":"The lesser grain borer (Bostrichidae) shares its family with which wood-destroying pests?","opts":["True powderpost beetles","False powderpost beetles","Deathwatch beetles","Carpenter bees"],"ans":1,"exp":"Lesser grain borers and false powderpost beetles are both bostrichids, and they share the family's giveaway: the head is tucked down and hidden under a hood-like, rasp-textured pronotum. True powderpost beetles are lyctids and deathwatch beetles are anobiids."},{"id":"qs-2660","cat":"HPC","q":"Small parasitic wasps help suppress American cockroach populations by:","opts":["Hunting and eating adult cockroaches","Laying their eggs inside cockroach oothecae, so the roach nymphs inside never emerge","Parasitizing cockroach nymphs inside wall voids","Consuming cockroach feces and cast skins"],"ans":1,"exp":"Wasps such as Aprostocetus hagenowii develop inside cockroach egg cases and destroy the eggs before they hatch. It is one reason broad, repeated insecticide use can backfire — it removes natural enemies along with the roaches."},{"id":"qs-2661","cat":"HPC","q":"In a flour mill, heavy silk webbing that clogs spouts and machinery, produced by pinkish-white larvae, points to:","opts":["Indian meal moth","Mediterranean flour moth","Almond moth","Angoumois grain moth"],"ans":1,"exp":"The Mediterranean flour moth is the classic mill pest: its larvae spin dense webbing that clogs machinery and traps moisture. Adults are pale gray with dark wavy bands and rest with the head end raised. The Indian meal moth is the pantry species with copper-bronze wing tips."},{"id":"qs-2662","cat":"WDO","q":"A mud tube that hangs DOWN from a joist or other wood member toward the soil, instead of running up a foundation wall, is called:","opts":["A working tube","An exploratory tube","A drop tube","A swarm tube"],"ans":2,"exp":"Drop tubes hang from wood down toward the soil so workers can travel between the colony and the wood without crossing open air. Working tubes are the main travel routes over surfaces, exploratory tubes reach out toward food, and swarm tubes are built for releasing swarmers."},{"id":"qs-2663","cat":"WDO","q":"Stucco or EIFS foam insulation that extends BELOW grade is a termite concern because it:","opts":["Attracts swarmers to the wall","Gives termites a concealed path from the soil to the wood framing, hidden behind the finish","Absorbs termiticide and makes treatment stronger","Is itself a cellulose food source"],"ans":1,"exp":"Below-grade foam and stucco hide mud tubes and bridge both the slab edge and the treated soil zone. Termites travel up behind the finish, out of sight, and reach sheathing and sill plates without ever showing a tube."},{"id":"qs-2664","cat":"WDO","q":"Under Georgia's minimum treatment standards, the soil UNDER slab expansion joints must be:","opts":["Left untreated, because the joints are sealed at the surface","Treated at the full soil rate — the same as the soil into which pipes extend","Treated at half the normal rate","Covered with a physical barrier instead of chemical treatment"],"ans":1,"exp":"Rule 620-6-.04 names the must-treat critical points: soil under expansion joints, soil into which pipes extend, and any other critical point of entry — all at the full soil rate of 4 gallons per 10 linear feet per foot of depth. Expansion joints cannot be sealed termite-proof, so the soil beneath them carries the barrier.","st":"ga"},{"id":"qs-2665","cat":"WDO","q":"Treating an earth-filled porch beneath a concrete slab in Georgia, the minimum standard is to treat:","opts":["Only the outside edge of the porch","The entire inside perimeter at 4 gallons per 10 linear feet, with no horizontal rod run longer than 20 feet","The center of the fill only","At the masonry-void rate of 2 gallons per 10 linear feet"],"ans":1,"exp":"Earth-filled porches hide soil directly against the foundation wall, so Georgia requires the entire inside perimeter treated at the full 4-gallon rate — by trenching a soil band, drilling from the top at 12-inch intervals, or rodding — and horizontal rod runs are capped at 20 feet.","st":"ga"},{"id":"qs-2666","cat":"WDO","q":"A monolithic slab differs from a floating (stem-wall) slab in that:","opts":["It always has an expansion joint where the slab meets the wall","The slab and footing are poured as ONE piece — so treatment is trenching the perimeter at 4 gallons per 10 linear feet, plus treating any openings through the slab","It never needs termite treatment","It is used only under basements"],"ans":1,"exp":"Monolithic means one pour: slab and thickened-edge footing together, with no slab-to-wall joint to exploit. Perimeter trenching carries the treatment. A floating slab is poured separately inside the stem wall, and the expansion joint it leaves is the classic entry point.","st":"ga"}
 ];
 
 
