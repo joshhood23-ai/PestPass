@@ -1280,6 +1280,7 @@ body::before{display:none;}
 }
 #screen-mathdrill .md-recap-review-q{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:6px;}
 #screen-mathdrill .md-recap-review-ans{font-size:11.5px;line-height:1.6;}
+.md-recap-review-steps,.hmd-recap-review-steps{margin-top:6px;font-size:12.5px;line-height:1.55;color:var(--text3);}
 #screen-mathdrill .md-recap-review-ans .wrong-val{color:var(--red);text-decoration:line-through;}
 #screen-mathdrill .md-recap-review-ans .correct-val{color:var(--green);font-weight:600;}
 
@@ -5288,7 +5289,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
           <strong id="md-recap-note-label">Recommended practice:</strong> <span id="md-recap-recommend"></span>
         </div>
         <div class="md-recap-review hidden" id="md-recap-review">
-          <div class="md-recap-review-title">Review Missed Questions</div>
+          <div class="md-recap-review-title">Review This Set</div>
           <div id="md-recap-review-list"></div>
         </div>
         <button class="md-recap-btn" onclick="mdStartSet()">Start Another Set</button>
@@ -5444,7 +5445,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
           <strong id="hmd-recap-note-label">Recommended practice:</strong> <span id="hmd-recap-recommend"></span>
         </div>
         <div class="hmd-recap-review hidden" id="hmd-recap-review">
-          <div class="hmd-recap-review-title">Review Missed Questions</div>
+          <div class="hmd-recap-review-title">Review This Set</div>
           <div id="hmd-recap-review-list"></div>
         </div>
         <button class="hmd-recap-btn" onclick="hmdStartSet()">Start Another Set</button>
@@ -18026,11 +18027,10 @@ function mdSelectAnswer(el, chosenVal){
   mdSaveCalcTypeStats();
 
   var record = { calcType: calcType, correct: isCorrect, timeMs: elapsedMs };
-  if(!isCorrect){
-    record.question = mdCurrent.q;
-    record.chosenText = chosenVal + mdCurrent.unit;
-    record.correctText = correctText;
-  }
+  record.question = mdCurrent.q;
+  record.chosenText = chosenVal + mdCurrent.unit;
+  record.correctText = correctText;
+  record.steps = (mdCurrent.steps || []).slice();
   mdSessionRecords.push(record);
 
   var xpEarned = 0, tier = null;
@@ -18160,13 +18160,19 @@ function mdShowRecap(){
 
   var reviewWrap = document.getElementById('md-recap-review');
   var reviewList = document.getElementById('md-recap-review-list');
-  var missed = mdSessionRecords.filter(function(r){ return !r.correct; });
   if(reviewWrap && reviewList){
-    if(missed.length){
-      reviewList.innerHTML = missed.map(function(r){
+    if(mdSessionRecords.length){
+      reviewList.innerHTML = mdSessionRecords.map(function(r, idx){
+        var ansLine = r.correct
+          ? '<div class="md-recap-review-ans">Your answer: <span class="correct-val">' + r.chosenText + '</span> \u2713</div>'
+          : '<div class="md-recap-review-ans">Your answer: <span class="wrong-val">' + r.chosenText + '</span> &nbsp;\u00b7&nbsp; Correct: <span class="correct-val">' + r.correctText + '</span></div>';
+        var stepsLine = (r.steps && r.steps.length)
+          ? '<div class="md-recap-review-steps">' + r.steps.map(function(s, si){ return (si+1) + '. ' + s; }).join('<br>') + '</div>'
+          : '';
         return '<div class="md-recap-review-item">'
-          + '<div class="md-recap-review-q">' + r.question + '</div>'
-          + '<div class="md-recap-review-ans">Your answer: <span class="wrong-val">' + r.chosenText + '</span> &nbsp;\u00b7&nbsp; Correct: <span class="correct-val">' + r.correctText + '</span></div>'
+          + '<div class="md-recap-review-q">' + (idx+1) + '. ' + r.question + '</div>'
+          + ansLine
+          + stepsLine
           + '</div>';
       }).join('');
       reviewWrap.classList.remove('hidden');
@@ -18754,11 +18760,10 @@ function hmdSelectAnswer(el, chosenVal){
   hmdSaveCalcTypeStats();
 
   var record = { calcType: calcType, correct: isCorrect, timeMs: elapsedMs };
-  if(!isCorrect){
-    record.question = hmdCurrent.q;
-    record.chosenText = chosenVal + hmdCurrent.unit;
-    record.correctText = correctText;
-  }
+  record.question = hmdCurrent.q;
+  record.chosenText = chosenVal + hmdCurrent.unit;
+  record.correctText = correctText;
+  record.steps = (hmdCurrent.steps || []).slice();
   hmdSessionRecords.push(record);
 
   var xpEarned = 0, tier = null;
@@ -18888,13 +18893,19 @@ function hmdShowRecap(){
 
   var reviewWrap = document.getElementById('hmd-recap-review');
   var reviewList = document.getElementById('hmd-recap-review-list');
-  var missed = hmdSessionRecords.filter(function(r){ return !r.correct; });
   if(reviewWrap && reviewList){
-    if(missed.length){
-      reviewList.innerHTML = missed.map(function(r){
+    if(hmdSessionRecords.length){
+      reviewList.innerHTML = hmdSessionRecords.map(function(r, idx){
+        var ansLine = r.correct
+          ? '<div class="hmd-recap-review-ans">Your answer: <span class="correct-val">' + r.chosenText + '</span> \u2713</div>'
+          : '<div class="hmd-recap-review-ans">Your answer: <span class="wrong-val">' + r.chosenText + '</span> &nbsp;\u00b7&nbsp; Correct: <span class="correct-val">' + r.correctText + '</span></div>';
+        var stepsLine = (r.steps && r.steps.length)
+          ? '<div class="hmd-recap-review-steps">' + r.steps.map(function(s, si){ return (si+1) + '. ' + s; }).join('<br>') + '</div>'
+          : '';
         return '<div class="hmd-recap-review-item">'
-          + '<div class="hmd-recap-review-q">' + r.question + '</div>'
-          + '<div class="hmd-recap-review-ans">Your answer: <span class="wrong-val">' + r.chosenText + '</span> &nbsp;\u00b7&nbsp; Correct: <span class="correct-val">' + r.correctText + '</span></div>'
+          + '<div class="hmd-recap-review-q">' + (idx+1) + '. ' + r.question + '</div>'
+          + ansLine
+          + stepsLine
           + '</div>';
       }).join('');
       reviewWrap.classList.remove('hidden');
