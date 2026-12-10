@@ -2583,6 +2583,9 @@ body.track-dnr .track-co-only, body.track-mosq .track-co-only, body.track-lno .t
    tutorial layers, above the app itself. */
 #pp-landing{display:none;position:fixed;inset:0;z-index:9500;overflow-y:auto;background:var(--bg);-webkit-overflow-scrolling:touch;}
 #pp-landing.pp-landing-open{display:block;}
+.pp-landing-back{display:none;align-items:center;gap:7px;min-height:44px;margin:0 0 22px;padding:10px 14px;border:1px solid var(--border2);border-radius:12px;background:var(--bg2);color:var(--text);font-family:var(--head);font-size:14px;font-weight:700;cursor:pointer;}
+.pp-landing-back:active{transform:scale(.98);}
+#pp-landing.pp-landing-reopened .pp-landing-back{display:inline-flex;}
 .pp-landing-inner{max-width:560px;margin:0 auto;padding:40px 22px 48px;box-sizing:border-box;}
 .pp-landing-brand{display:flex;align-items:center;gap:12px;margin-bottom:26px;}
 .pp-landing-tile{width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,#1b212c,#0b0e13);border:1.5px solid rgba(78,201,225,.45);color:#4ec9e1;font-family:var(--head);font-size:23px;font-weight:800;letter-spacing:-1.5px;display:flex;align-items:center;justify-content:center;flex:none;}
@@ -3828,6 +3831,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
      below). Returning users never see it; ?landing=1 forces it for QA. -->
 <div id="pp-landing" role="region" aria-label="About PestPass">
   <div class="pp-landing-inner">
+    <button type="button" class="pp-landing-back" onclick="ppLandingEnter()"><span aria-hidden="true">&larr;</span> Back to the app</button>
     <div class="pp-landing-brand">
       <div class="pp-landing-tile" aria-hidden="true">PP</div>
       <div>
@@ -3933,11 +3937,26 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
   var fresh = false, storageOK = true;
   try{ fresh = !hasMeaningfulState(); }catch(e){ storageOK = false; }
   var show = forced || (fresh && storageOK && !deepLink);
+  var reopened = false;
   window.__ppLanding = { show: show, fresh: fresh, forced: forced, deepLink: deepLink };
   if(show){
     var el = document.getElementById('pp-landing');
     if(el) el.classList.add('pp-landing-open');
   }
+  // Reopen the landing from inside the app (header back button). This is
+  // a preview of the front page, like ?landing=1: it never clears the
+  // seen flag, and returning through the CTA/back button must not reset
+  // the user's saved state or progress.
+  window.ppLandingOpen = function(){
+    reopened = true;
+    var el = document.getElementById('pp-landing');
+    if(el){
+      el.classList.add('pp-landing-open');
+      el.classList.add('pp-landing-reopened');
+      el.scrollTop = 0;
+    }
+    window.__ppLanding.show = true;
+  };
   // Enter the app. A state button writes the state through the same
   // setExamState() the in-app picker uses. The CTA enters with the
   // default state for a fresh visitor; for a returning user previewing
@@ -3948,13 +3967,14 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
     try{ safeLS.setItem(LANDING_SEEN_KEY, '1'); }catch(e){}
     try{ safeLS.setItem('tutorial_seen_v1', '1'); }catch(e){}
     var el = document.getElementById('pp-landing');
-    if(el) el.classList.remove('pp-landing-open');
+    if(el){ el.classList.remove('pp-landing-open'); el.classList.remove('pp-landing-reopened'); }
     window.__ppLanding.show = false;
     try{
       if(state && typeof setExamState === 'function') setExamState(state);
-      else if(!state && fresh && typeof setExamState === 'function') setExamState('ga');
+      else if(!state && fresh && !reopened && typeof setExamState === 'function') setExamState('ga');
     }catch(e){}
     try{ if(typeof showScreen === 'function') showScreen('home'); }catch(e){}
+    reopened = false;
   };
 })();
 </script>
@@ -4172,6 +4192,9 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <div class="hsub" id="header-sub">Exam Prep</div>
     </div>
     <div class="top-actions">
+      <button class="icon-btn" id="landing-back-btn" onclick="ppLandingOpen()" title="Back to PestPass home" aria-label="Back to PestPass home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
       <button class="icon-btn" id="hamburger-btn" onclick="openMenu()" title="Settings" aria-label="Open settings menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
