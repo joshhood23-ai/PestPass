@@ -973,6 +973,8 @@ body::before{display:none;}
   transition:transform .08s ease, box-shadow .08s ease;
 }
 .md-recap-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #a3641a, 0 2px 5px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15);}
+.md-recap-weak-btn{margin-bottom:10px;}
+.md-recap-focus-actions{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
 
 .md-toolbar{display:flex;gap:8px;margin-bottom:12px;}
 .md-calc-toggle{
@@ -1591,6 +1593,8 @@ body::before{display:none;}
   transition:transform .08s ease, box-shadow .08s ease;
 }
 .hmd-recap-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #a3641a, 0 2px 5px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15);}
+.hmd-recap-weak-btn{margin-bottom:10px;}
+.hmd-recap-focus-actions{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
 .hmd-toolbar{display:flex;gap:8px;margin-bottom:12px;}
 .hmd-calc-toggle{
   flex:1;padding:10px;border-radius:12px;
@@ -5329,7 +5333,12 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
           <div class="md-recap-review-title">Review This Set</div>
           <div id="md-recap-review-list"></div>
         </div>
-        <button class="md-recap-btn" onclick="mdStartSet()">Start Another Set</button>
+        <button class="md-recap-btn md-recap-weak-btn hidden" id="md-recap-weak-btn" onclick="mdDrillWeakest()">🎯 Drill your weakest area</button>
+        <div class="md-recap-focus-actions hidden" id="md-recap-focus-actions">
+          <button class="md-recap-btn" onclick="mdDrillAgain()">🔁 Drill it again</button>
+          <button class="md-recap-btn" onclick="mdExitFocus()">Start a full set (all areas)</button>
+        </div>
+        <button class="md-recap-btn" id="md-recap-start-btn" onclick="mdStartSet()">Start Another Set</button>
       </div>
     </div>
 
@@ -5485,7 +5494,12 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
           <div class="hmd-recap-review-title">Review This Set</div>
           <div id="hmd-recap-review-list"></div>
         </div>
-        <button class="hmd-recap-btn" onclick="hmdStartSet()">Start Another Set</button>
+        <button class="hmd-recap-btn hmd-recap-weak-btn hidden" id="hmd-recap-weak-btn" onclick="hmdDrillWeakest()">🎯 Drill your weakest area</button>
+        <div class="hmd-recap-focus-actions hidden" id="hmd-recap-focus-actions">
+          <button class="hmd-recap-btn" onclick="hmdDrillAgain()">🔁 Drill it again</button>
+          <button class="hmd-recap-btn" onclick="hmdExitFocus()">Start a full set (all areas)</button>
+        </div>
+        <button class="hmd-recap-btn" id="hmd-recap-start-btn" onclick="hmdStartSet()">Start Another Set</button>
       </div>
     </div>
 
@@ -17355,6 +17369,9 @@ var mdCalcTypeStats = {};    // persists across sets: calcType -> {correct,total
 var mdCurrent = null;
 var mdAnswered = false;
 var mdQuestionStartTime = 0;
+var mdFocusType = null;      // calcType a focused set is restricted to (null = full drill)
+var mdLastTemplateIdx = -1;  // template index of the most recently generated problem
+var mdRecapWeakest = null;   // weakest calcType named by the most recent recap
 
 function mdSaveCalcTypeStats(){ safeLS.setItem(stateKey('md_calctype_stats'), JSON.stringify(mdCalcTypeStats)); }
 function mdSaveBestStreak(){ safeLS.setItem(stateKey('md_best_streak'), JSON.stringify(mdBestStreak)); }
@@ -17951,16 +17968,19 @@ var MD_TEMPLATES = [
 // with historically, and a base practice emphasis toward the most commonly
 // tested categories (see MD_BASE_WEIGHT above).
 var MD_GA_TEMPLATES = [0,4,5,6,7,8,9,10,13,14,15,17,18,19];
+function mdTemplateWeight(ti){
+  var type = MD_CALC_TYPES[ti];
+  if(getExamState()==='fl' && MD_GA_TEMPLATES.indexOf(ti)!==-1) return 0;
+  var base = MD_BASE_WEIGHT[type] || 1;
+  var stat = mdCalcTypeStats[type];
+  if(!stat || stat.total < 3) return base;
+  var acc = Math.min(stat.correct/stat.total, 1);
+  var adaptive = 2.5 - acc*2; // perfect accuracy -> 0.5 weight, 0% accuracy -> 2.5 weight
+  return base * adaptive;
+}
+
 function mdPickTemplateIndex(){
-  var weights = MD_CALC_TYPES.map(function(type, ti){
-    if(getExamState()==='fl' && MD_GA_TEMPLATES.indexOf(ti)!==-1) return 0;
-    var base = MD_BASE_WEIGHT[type] || 1;
-    var stat = mdCalcTypeStats[type];
-    if(!stat || stat.total < 3) return base;
-    var acc = Math.min(stat.correct/stat.total, 1);
-    var adaptive = 2.5 - acc*2; // perfect accuracy -> 0.5 weight, 0% accuracy -> 2.5 weight
-    return base * adaptive;
-  });
+  var weights = MD_CALC_TYPES.map(function(type, ti){ return mdTemplateWeight(ti); });
   var total = weights.reduce(function(a,b){ return a+b; }, 0);
   var r = Math.random()*total;
   for(var i=0;i<weights.length;i++){
@@ -17970,8 +17990,29 @@ function mdPickTemplateIndex(){
   return weights.length-1;
 }
 
+// Focused sets: the same weighting, restricted to templates of the focused
+// calcType. Templates are procedural, so every focused question is a fresh
+// variant — never a repeat of the set that was just answered.
+function mdPickFocusedTemplateIndex(){
+  var cands = [];
+  for(var i=0;i<MD_TEMPLATES.length;i++){
+    if(MD_CALC_TYPES[i] !== mdFocusType) continue;
+    var wgt = mdTemplateWeight(i);
+    if(wgt > 0) cands.push({ idx:i, w:wgt });
+  }
+  if(!cands.length) return mdPickTemplateIndex();
+  var total = cands.reduce(function(a,c){ return a+c.w; }, 0);
+  var r = Math.random()*total;
+  for(var j=0;j<cands.length;j++){
+    r -= cands[j].w;
+    if(r <= 0) return cands[j].idx;
+  }
+  return cands[cands.length-1].idx;
+}
+
 function mdGenerateProblem(){
-  var idx = mdPickTemplateIndex();
+  var idx = mdFocusType ? mdPickFocusedTemplateIndex() : mdPickTemplateIndex();
+  mdLastTemplateIdx = idx;
   return MD_TEMPLATES[idx]();
 }
 
@@ -17989,6 +18030,7 @@ function mdInit(){
   if(hsPanel) hsPanel.classList.add('hidden');
   var hsBtn = document.getElementById('md-hs-toggle-btn');
   if(hsBtn) hsBtn.classList.remove('on');
+  mdFocusType = null;
   mdStartSet();
 }
 
@@ -18003,6 +18045,24 @@ function mdStartSet(){
   if(active) active.classList.remove('hidden');
   mdUpdateTracker();
   mdNextProblem();
+}
+
+// ── Focused (weakest-area) sets ────────────────────────────
+// The recap stores the weakest calcType it named in mdRecapWeakest; a
+// focused set reuses that exact value — there is no second weakest
+// calculation, so the button always matches the area the recap names.
+function mdDrillWeakest(){
+  if(!mdRecapWeakest) return;
+  mdFocusType = mdRecapWeakest;
+  mdStartSet();
+}
+function mdDrillAgain(){
+  if(!mdFocusType) return;
+  mdStartSet();
+}
+function mdExitFocus(){
+  mdFocusType = null;
+  mdStartSet();
 }
 
 function mdUpdateTracker(){
@@ -18061,7 +18121,7 @@ function mdNextProblem(){
   if(tag){ tag.innerHTML = ''; tag.classList.remove('show'); }
 
   var qnumEl = document.getElementById('md-tracker-qnum');
-  if(qnumEl) qnumEl.textContent = 'Question ' + (mdSessionRecords.length+1) + ' of ' + mdSessionLen;
+  if(qnumEl) qnumEl.textContent = (mdFocusType ? ('\uD83C\uDFAF ' + mdFocusType + ' \u00B7 ') : '') + 'Question ' + (mdSessionRecords.length+1) + ' of ' + mdSessionLen;
 
   var wrapEl = document.getElementById('md-q-wrap');
   if(wrapEl){
@@ -18212,6 +18272,33 @@ function mdShowRecap(){
   });
   var weakEl = document.getElementById('md-recap-weakest');
   if(weakEl) weakEl.textContent = weakestType || '\u2014';
+  mdRecapWeakest = weakestType;
+
+  var weakBtn = document.getElementById('md-recap-weak-btn');
+  var focusActions = document.getElementById('md-recap-focus-actions');
+  var startBtn = document.getElementById('md-recap-start-btn');
+  if(mdFocusType){
+    // Focused set recap: every question was the focused area, so the figure
+    // above IS that area's score for the set. Offer another focused set or
+    // a return to the full drill instead of the weakest-area button.
+    if(sub) sub.textContent = 'correct this set \u2014 focused: ' + mdFocusType;
+    if(weakBtn) weakBtn.classList.add('hidden');
+    if(focusActions) focusActions.classList.remove('hidden');
+    if(startBtn) startBtn.classList.add('hidden');
+  } else {
+    if(focusActions) focusActions.classList.add('hidden');
+    if(startBtn) startBtn.classList.remove('hidden');
+    // weakestAcc only drops below 1 when the named area has a miss in it, so
+    // a perfect set (everything tied at 100%) shows no button.
+    if(weakBtn){
+      if(weakestType && weakestAcc < 1){
+        weakBtn.textContent = '\uD83C\uDFAF Drill your weakest area: ' + weakestType;
+        weakBtn.classList.remove('hidden');
+      } else {
+        weakBtn.classList.add('hidden');
+      }
+    }
+  }
 
   var noteEl = document.getElementById('md-recap-note');
   var noteLabelEl = document.getElementById('md-recap-note-label');
@@ -18254,7 +18341,12 @@ function mdShowRecap(){
     }
   }
 
-  if(typeof mdSaveHighScore === 'function'){
+  // Focused sets are single-area practice: their XP/score is not comparable
+  // to a full mixed set, so they are NOT recorded in the high-score table
+  // (and not logged to recent-quiz history, which mdSaveHighScore also does).
+  // The per-type stats updated during the set still count, so focused
+  // practice sharpens the weakest-area read exactly like a normal set.
+  if(!mdFocusType && typeof mdSaveHighScore === 'function'){
     mdSaveHighScore(mdSessionXp, mdSessionCorrect, mdSessionLen, accuracyPct);
   }
 }
@@ -18434,6 +18526,9 @@ var hmdCalcTypeStats = {};    // persists across sets: calcType -> {correct,tota
 var hmdCurrent = null;
 var hmdAnswered = false;
 var hmdQuestionStartTime = 0;
+var hmdFocusType = null;      // calcType a focused set is restricted to (null = full drill)
+var hmdLastTemplateIdx = -1;  // template index of the most recently generated problem
+var hmdRecapWeakest = null;   // weakest calcType named by the most recent recap
 
 function hmdSaveCalcTypeStats(){ safeLS.setItem(stateKey('hmd_calctype_stats'), JSON.stringify(hmdCalcTypeStats)); }
 function hmdSaveBestStreak(){ safeLS.setItem(stateKey('hmd_best_streak'), JSON.stringify(hmdBestStreak)); }
@@ -18686,15 +18781,18 @@ var HMD_TEMPLATES = [
 // Combines two things: quietly favoring calculation types the user has struggled
 // with historically, and a base practice emphasis toward the most commonly
 // tested categories (see HMD_BASE_WEIGHT above).
+function hmdTemplateWeight(ti){
+  var type = HMD_CALC_TYPES[ti];
+  var base = HMD_BASE_WEIGHT[type] || 1;
+  var stat = hmdCalcTypeStats[type];
+  if(!stat || stat.total < 3) return base;
+  var acc = Math.min(stat.correct/stat.total, 1);
+  var adaptive = 2.5 - acc*2; // perfect accuracy -> 0.5 weight, 0% accuracy -> 2.5 weight
+  return base * adaptive;
+}
+
 function hmdPickTemplateIndex(){
-  var weights = HMD_CALC_TYPES.map(function(type, ti){
-    var base = HMD_BASE_WEIGHT[type] || 1;
-    var stat = hmdCalcTypeStats[type];
-    if(!stat || stat.total < 3) return base;
-    var acc = Math.min(stat.correct/stat.total, 1);
-    var adaptive = 2.5 - acc*2; // perfect accuracy -> 0.5 weight, 0% accuracy -> 2.5 weight
-    return base * adaptive;
-  });
+  var weights = HMD_CALC_TYPES.map(function(type, ti){ return hmdTemplateWeight(ti); });
   var total = weights.reduce(function(a,b){ return a+b; }, 0);
   var r = Math.random()*total;
   for(var i=0;i<weights.length;i++){
@@ -18704,8 +18802,29 @@ function hmdPickTemplateIndex(){
   return weights.length-1;
 }
 
+// Focused sets: the same weighting, restricted to templates of the focused
+// calcType. Templates are procedural, so every focused question is a fresh
+// variant — never a repeat of the set that was just answered.
+function hmdPickFocusedTemplateIndex(){
+  var cands = [];
+  for(var i=0;i<HMD_TEMPLATES.length;i++){
+    if(HMD_CALC_TYPES[i] !== hmdFocusType) continue;
+    var wgt = hmdTemplateWeight(i);
+    if(wgt > 0) cands.push({ idx:i, w:wgt });
+  }
+  if(!cands.length) return hmdPickTemplateIndex();
+  var total = cands.reduce(function(a,c){ return a+c.w; }, 0);
+  var r = Math.random()*total;
+  for(var j=0;j<cands.length;j++){
+    r -= cands[j].w;
+    if(r <= 0) return cands[j].idx;
+  }
+  return cands[cands.length-1].idx;
+}
+
 function hmdGenerateProblem(){
-  var idx = hmdPickTemplateIndex();
+  var idx = hmdFocusType ? hmdPickFocusedTemplateIndex() : hmdPickTemplateIndex();
+  hmdLastTemplateIdx = idx;
   return HMD_TEMPLATES[idx]();
 }
 
@@ -18723,6 +18842,7 @@ function hmdInit(){
   if(hsPanel) hsPanel.classList.add('hidden');
   var hsBtn = document.getElementById('hmd-hs-toggle-btn');
   if(hsBtn) hsBtn.classList.remove('on');
+  hmdFocusType = null;
   hmdStartSet();
 }
 
@@ -18737,6 +18857,24 @@ function hmdStartSet(){
   if(active) active.classList.remove('hidden');
   hmdUpdateTracker();
   hmdNextProblem();
+}
+
+// ── Focused (weakest-area) sets ────────────────────────────
+// The recap stores the weakest calcType it named in hmdRecapWeakest; a
+// focused set reuses that exact value — there is no second weakest
+// calculation, so the button always matches the area the recap names.
+function hmdDrillWeakest(){
+  if(!hmdRecapWeakest) return;
+  hmdFocusType = hmdRecapWeakest;
+  hmdStartSet();
+}
+function hmdDrillAgain(){
+  if(!hmdFocusType) return;
+  hmdStartSet();
+}
+function hmdExitFocus(){
+  hmdFocusType = null;
+  hmdStartSet();
 }
 
 function hmdUpdateTracker(){
@@ -18795,7 +18933,7 @@ function hmdNextProblem(){
   if(tag){ tag.innerHTML = ''; tag.classList.remove('show'); }
 
   var qnumEl = document.getElementById('hmd-tracker-qnum');
-  if(qnumEl) qnumEl.textContent = 'Question ' + (hmdSessionRecords.length+1) + ' of ' + hmdSessionLen;
+  if(qnumEl) qnumEl.textContent = (hmdFocusType ? ('\uD83C\uDFAF ' + hmdFocusType + ' \u00B7 ') : '') + 'Question ' + (hmdSessionRecords.length+1) + ' of ' + hmdSessionLen;
 
   var wrapEl = document.getElementById('hmd-q-wrap');
   if(wrapEl){
@@ -18946,6 +19084,33 @@ function hmdShowRecap(){
   });
   var weakEl = document.getElementById('hmd-recap-weakest');
   if(weakEl) weakEl.textContent = weakestType || '\u2014';
+  hmdRecapWeakest = weakestType;
+
+  var weakBtn = document.getElementById('hmd-recap-weak-btn');
+  var focusActions = document.getElementById('hmd-recap-focus-actions');
+  var startBtn = document.getElementById('hmd-recap-start-btn');
+  if(hmdFocusType){
+    // Focused set recap: every question was the focused area, so the figure
+    // above IS that area's score for the set. Offer another focused set or
+    // a return to the full drill instead of the weakest-area button.
+    if(sub) sub.textContent = 'correct this set \u2014 focused: ' + hmdFocusType;
+    if(weakBtn) weakBtn.classList.add('hidden');
+    if(focusActions) focusActions.classList.remove('hidden');
+    if(startBtn) startBtn.classList.add('hidden');
+  } else {
+    if(focusActions) focusActions.classList.add('hidden');
+    if(startBtn) startBtn.classList.remove('hidden');
+    // weakestAcc only drops below 1 when the named area has a miss in it, so
+    // a perfect set (everything tied at 100%) shows no button.
+    if(weakBtn){
+      if(weakestType && weakestAcc < 1){
+        weakBtn.textContent = '\uD83C\uDFAF Drill your weakest area: ' + weakestType;
+        weakBtn.classList.remove('hidden');
+      } else {
+        weakBtn.classList.add('hidden');
+      }
+    }
+  }
 
   var noteEl = document.getElementById('hmd-recap-note');
   var noteLabelEl = document.getElementById('hmd-recap-note-label');
@@ -18988,7 +19153,12 @@ function hmdShowRecap(){
     }
   }
 
-  if(typeof hmdSaveHighScore === 'function'){
+  // Focused sets are single-area practice: their XP/score is not comparable
+  // to a full mixed set, so they are NOT recorded in the high-score table
+  // (and not logged to recent-quiz history, which hmdSaveHighScore also does).
+  // The per-type stats updated during the set still count, so focused
+  // practice sharpens the weakest-area read exactly like a normal set.
+  if(!hmdFocusType && typeof hmdSaveHighScore === 'function'){
     hmdSaveHighScore(hmdSessionXp, hmdSessionCorrect, hmdSessionLen, accuracyPct);
   }
 }
