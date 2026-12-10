@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprayer Calibration Guide: The 1/128 Method and GPA Math | PestPass</title>
+<meta name="description" content="Why calibrate, nozzle output checks, walking speed, the 1/128-acre method worked step by step, and the GPA calculations licensing exams test.">
+<link rel="canonical" href="https://pestpass.app/resources/sprayer-calibration-guide/">
+<meta property="og:title" content="Sprayer Calibration Guide: The 1/128 Method and GPA Math | PestPass">
+<meta property="og:description" content="Why calibrate, nozzle output checks, walking speed, the 1/128-acre method worked step by step, and the GPA calculations licensing exams test.">
+<meta property="og:url" content="https://pestpass.app/resources/sprayer-calibration-guide/">
+<meta property="og:image" content="https://pestpass.app/resources/img/card-sprayer-calibration-guide.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pestpass.app/resources/img/card-sprayer-calibration-guide.webp">
+<meta property="og:type" content="article">
+<style>
+/* PestPass content pages — shared modern design system (2026-11-25 redesign) */
+:root{
+  --bg:#f6f7f4; --surface:#ffffff; --ink:#14231f; --mut:#5c6b64; --line:#e4e9e2;
+  --teal:#0f766e; --teald:#0b5a54; --deep:#072a34; --deep2:#0a3644; --gold:#f2b544;
+  --good:#e9f7f1; --goodline:#bfe6d6; --radius:18px;
+  --shadow:0 1px 2px rgba(7,42,52,.05),0 8px 24px -12px rgba(7,42,52,.18);
+  --shadow-lg:0 2px 4px rgba(7,42,52,.06),0 20px 44px -16px rgba(7,42,52,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teald)}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo img{width:34px;height:34px;border-radius:9px}
+.btn{background:var(--teal);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;display:inline-block;transition:transform .15s,background .15s}
+.btn:hover{background:var(--teald);transform:translateY(-1px)}
+.btn.big{padding:14px 26px;font-size:16.5px}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.hero{background:radial-gradient(120% 160% at 85% -20%,#14655a 0%,transparent 55%),linear-gradient(160deg,var(--deep) 0%,var(--deep2) 100%);color:#eafaf5}
+.hero .hin{max-width:880px;margin:0 auto;padding:46px 20px 40px}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em;color:#fff}
+.hero p.lede{font-size:18px;color:#bfe3d8;margin:0;max-width:62ch}
+.hero p.lede b{color:#fff}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(242,181,68,.12);border:1px solid rgba(242,181,68,.35);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:26px 0 4px}
+.hero .fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px}
+.hero .fact b{display:block;font-size:19px;color:#fff}
+.hero .fact span{color:#9fc9bb;font-size:13.5px}
+.stats{display:flex;margin-top:30px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;flex-wrap:wrap}
+.stat{padding-right:28px;margin-right:28px;border-right:1px solid rgba(255,255,255,.14)}
+.stat:last-child{border-right:none;margin-right:0;padding-right:0}
+.stat b{display:block;font-size:26px;color:#fff;letter-spacing:-.02em}
+.stat span{font-size:13.5px;color:#9fc9bb}
+main{max-width:880px;margin:0 auto;padding:14px 20px 10px}
+main.wide{max-width:1080px}
+h2{font-size:clamp(23px,3.4vw,29px);letter-spacing:-.02em;line-height:1.25;margin:36px 0 10px}
+h2:first-child{margin-top:22px}
+p.lede{font-size:18px;color:#333d4d}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.fact b{display:block;font-size:20px;color:var(--teald)}
+.fact span{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.track{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s}
+.track:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.track .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:999px;background:#e7f6f0;color:var(--teald);margin-bottom:10px}
+.track .tag.fl{background:#e8f1fb;color:#1d4f91}
+.track h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.track p{margin:0;color:var(--mut);font-size:14.5px}
+.track .go{display:inline-block;margin-top:12px;font-weight:700;color:var(--teald);font-size:14.5px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0}
+.res .rcard{display:block;background:linear-gradient(150deg,#ffffff,#f0f7f3);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s}
+a.rcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.res .k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.res h3{margin:6px 0 6px;font-size:18px}
+.res p{margin:0;color:var(--mut);font-size:14.5px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+.q .cat{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.q h3{margin:5px 0 10px;font-size:18px;line-height:1.4}
+.q ol{list-style:none;margin:0;padding:0}
+.q ol li{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;background:#fafbfa;font-size:15px}
+.ans{background:var(--good);border:1px solid var(--goodline);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+.ans b{color:var(--teald)}
+.cta{background:linear-gradient(150deg,var(--teal),var(--teald));border-radius:22px;color:#fff;padding:30px 24px;text-align:center;margin:36px 0 10px;box-shadow:var(--shadow-lg)}
+.cta h2{color:#fff;margin:0 0 6px}
+.cta a{background:#fff;color:var(--teald);padding:12px 24px;border-radius:999px;font-weight:800;text-decoration:none;display:inline-block;margin-top:12px}
+.cta p{margin:4px 0;color:#d8f3ea}
+.faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 22px 14px;box-shadow:var(--shadow);margin:16px 0}
+.faq h3{margin:16px 0 4px;font-size:16.5px}
+.faq p{color:#33473f;margin:0 0 6px}
+nav.pages{background:var(--surface);border-top:1px solid var(--line);padding:20px;margin-top:40px}
+nav.pages div{max-width:880px;margin:0 auto;line-height:2}
+nav.pages a{color:var(--teald);text-decoration:none;margin-right:16px;font-size:15px;white-space:nowrap;font-weight:600}
+nav.pages div{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}
+nav.pages div b{flex:0 0 100%}
+nav.pages a{margin-right:0;white-space:normal}
+
+nav.pages a:hover{text-decoration:underline}
+footer{max-width:880px;margin:0 auto;padding:16px 20px 36px;color:var(--mut);font-size:14px}
+article p{font-size:16.5px}
+article h2{font-size:24px}
+article li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#eef4f0}
+
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
+.fig figcaption{color:var(--mut);font-size:13.5px;margin-top:12px}
+.fig h3{margin:0 0 12px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.step{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
+.step b{display:block;font-size:15px;margin-bottom:4px}
+.step p{margin:0;font-size:13.5px;color:var(--mut)}
+.chipwrap{display:flex;flex-wrap:wrap;gap:10px}
+.wchip{background:#eef6f2;border:1.5px solid #bcd8cc;color:var(--deep);font-weight:700;font-size:14.5px;border-radius:999px;padding:9px 16px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+.cmp .col{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfdfb}
+.cmp .col h4{margin:0 0 10px;font-size:15px;color:var(--deep)}
+.cmp .row{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.cmp .row svg{flex:0 0 54px}
+.cmp .row p{margin:0;font-size:14px}
+.cmp .row b{color:var(--ink)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stage{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:center}
+.stage svg{width:84px;height:64px}
+.stage b{display:block;margin-top:8px;font-size:15px}
+.stage p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.boxn{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.boxn .k{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.boxn .v{font-size:16.5px;font-weight:700}
+.boxn p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+
+/* ===== v2 modern layer (2026-11-26) ===== */
+:root{--radius:20px;--shadow:0 2px 4px rgba(7,42,52,.05),0 16px 36px -14px rgba(7,42,52,.22);--shadow-lg:0 4px 8px rgba(7,42,52,.06),0 28px 56px -20px rgba(7,42,52,.30)}
+body{font-size:17px;line-height:1.65}
+main{padding-top:26px}
+h1{font-size:clamp(34px,5.4vw,50px)}
+h2{font-size:clamp(26px,3.8vw,33px);margin:44px 0 12px}
+.hero{background:radial-gradient(720px 340px at 88% -60px,rgba(242,181,68,.20),transparent 60%),radial-gradient(120% 160% at 85% -20%,#14655a 0%,transparent 55%),linear-gradient(160deg,var(--deep) 0%,var(--deep2) 100%)}
+.btn{box-shadow:0 6px 18px rgba(15,118,110,.25)}
+.cta{background:radial-gradient(500px 240px at 90% -40px,rgba(242,181,68,.28),transparent 60%),linear-gradient(150deg,var(--deep),var(--teald));padding:40px 28px}
+.cta a{background:var(--gold);color:#231a04}
+.cta a:hover{background:#ffc95e}
+.card,.rcard,.track,.sp{transition:transform .18s,box-shadow .18s}
+a.card:hover,.res a.rcard:hover,a.track:hover,a.sp:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+footer{background:var(--deep);color:#9db8ad;max-width:none;margin:26px 0 0;padding:36px max(20px,calc(50% - 440px)) 40px;text-align:center}
+footer a{color:var(--gold)}
+.photo{margin:22px 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{color:var(--mut);font-size:13.5px;padding:10px 16px 12px}
+.crumbs{font-size:.85rem;color:#5b6b72;margin:0 0 8px}.crumbs a{color:#0e6e6e;text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs span{margin:0 .35em;color:#8a9aa0}.hero{position:relative;overflow:hidden}.hero .slides{position:absolute;inset:0;z-index:0}.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero .scrim{position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,rgba(7,42,52,.93) 30%,rgba(7,42,52,.62) 62%,rgba(7,42,52,.28))}.hero>*{position:relative;z-index:1}.byline{font-size:13.5px;color:#9fc9bb;margin:10px 0 0;letter-spacing:.01em}
+.related{margin-top:6px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the primary purpose of calibrating a sprayer?", "acceptedAnswer": {"@type": "Answer", "text": "To apply precisely the labeled rate of pesticide. Calibration measures your actual output so you can verify the correct amount is being applied, instead of assuming it."}}, {"@type": "Question", "name": "How does the 1/128-acre method work?", "acceptedAnswer": {"@type": "Answer", "text": "You spray or time a course covering 1/128 of an acre \u2014 about 340 square feet \u2014 and measure the fluid ounces used or collected. Because a gallon is 128 ounces, the ounces measured equal the application rate in gallons per acre. Sixteen ounces collected means 16 GPA."}}, {"@type": "Question", "name": "Why is the calibration course 340 square feet?", "acceptedAnswer": {"@type": "Answer", "text": "One acre is 43,560 square feet, and 43,560 divided by 128 is about 340. Using 1/128 of an acre makes ounces convert directly to gallons per acre."}}, {"@type": "Question", "name": "How do I find the course length for my swath?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 340 by your swath width in feet, or use spray distance in feet equals 4,084 divided by spray width in inches. A 4-foot (48-inch) swath gives an 85-foot course."}}, {"@type": "Question", "name": "How do I convert gallons per acre to gallons per 1,000 square feet?", "acceptedAnswer": {"@type": "Answer", "text": "Divide GPA by 43.56, the number of 1,000-square-foot units in an acre. Twenty GPA is about 0.46 gallon per 1,000 square feet."}}, {"@type": "Question", "name": "My rate is 30 percent too high. Should I lower the pressure?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pressure is for small corrections \u2014 extension guidance uses pressure when the error is under about 10 percent and a nozzle-size change when it is greater. A 30 percent error calls for a smaller nozzle, then recalibration."}}, {"@type": "Question", "name": "When should a nozzle be replaced?", "acceptedAnswer": {"@type": "Answer", "text": "When its pattern is bad or its output is 10 percent more or less than the manufacturer's rate for that size, or 10 percent above or below the average of the other nozzles on a boom."}}, {"@type": "Question", "name": "How do I calculate my walking speed in mph?", "acceptedAnswer": {"@type": "Answer", "text": "Time yourself over a measured course and divide distance in feet by time in seconds times 1.47. Walking 100 feet in 34 seconds is about 2.0 mph."}}, {"@type": "Question", "name": "How much product goes in each gallon of spray mix?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the label product rate per acre by your calibrated GPA. At 32 fluid ounces per acre and 20 GPA, each gallon of mix carries 1.6 fluid ounces of product."}}, {"@type": "Question", "name": "How often should I recalibrate?", "acceptedAnswer": {"@type": "Answer", "text": "Before the first use of the season, periodically through it, and every time nozzles, pressure, product type, operator, or pace changes. Each applicator calibrates individually, even on shared equipment."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830784435507158" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><a class="logo" href="https://pestpass.app/"><img src="https://pestpass.app/icon-192.png" alt="PestPass home">PestPass</a><a class="btn" href="https://pestpass.app/">Open the free app</a></header>
+<div class="hero"><div class="slides"><img src="../img/card-sprayer-calibration-guide.webp" alt="" aria-hidden="true"></div><div class="scrim"></div><div class="hin"><span class="eyebrow">Study guide</span><h1>Sprayer Calibration Guide: The 1/128 Method and GPA Math</h1><p class="byline">By PestPass &middot; Last reviewed December 2026</p>
+<p class="lede">Calibration is the difference between applying the labeled rate and hoping you did. Here is how output, speed and swath set your gallons per acre — and how the 1/128 method makes the math read itself out.</p></div></div>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://pestpass.app/">PestPass</a><span>›</span><a href="https://pestpass.app/resources/">Resources</a><span>›</span><span aria-current="page">Sprayer Calibration Guide: The 1/128 Method and GPA Math</span></nav>
+
+<div class="facts"><div class="fact"><b>340 sq ft = 1/128 acre</b><span>Calibration course</span></div><div class="fact"><b>Ounces caught = GPA</b><span>The 1/128 shortcut</span></div><div class="fact"><b>Within about 5% of target</b><span>Accuracy goal</span></div><div class="fact"><b>Reject tips 10% off</b><span>Nozzle check</span></div></div>
+<figure class="photo"><img src="../img/card-sprayer-calibration-guide.webp" alt="A tractor-mounted boom sprayer applying spray across green crop rows, with nozzles spaced along the boom." width="900" height="600"><figcaption>Output, speed and swath width set the rate on every sprayer, from a backpack to a boom rig. Photo: Jeff Vanuga, USDA Natural Resources Conservation Service, public domain, via Wikimedia Commons.</figcaption></figure>
+<article>
+
+<h2>Why calibrate at all?</h2>
+<p>Calibration is how you prove that the sprayer in your hands is putting down the rate the label calls for — not roughly that rate, and not the rate the sprayer put down last season with a different nozzle, a different operator, or a different walking pace. The primary purpose of calibrating pesticide equipment is to apply precisely the labeled rate of pesticide. Without calibration you cannot verify that the correct amount was applied, and every other decision you make — product choice, tank mix, coverage, cost — is built on a guess.</p>
+<p>Guesswork fails in both directions. Under-application wastes the trip: the pest survives, the customer calls back, and the surviving population has now been exposed to a sublethal dose, which is exactly how resistance gets selected. Over-application wastes product, can injure turf and ornamentals, increases runoff and drift exposure, and can put you outside the label — and the label is the law. Extension guidance is blunt about the consequences of skipping calibration: misapplication, repeat applications, damaged nontarget plants, excess costs, and environmental concerns. None of those are exotic risks. They are what happens when output is assumed instead of measured.</p>
+<p>Calibration also personalizes the equipment. Two applicators with the same backpack sprayer rarely apply at the same rate, because walking speed, wand height, sweep width, and pumping rhythm all differ. If one applicator puts down twice as much spray mixture per area as another, the first applicator must put half as much product in each gallon to deliver the same dose per acre. That is why each applicator calibrates individually, even on shared equipment, and why a calibration number written on the tank by somebody else is not your number.</p>
+<p>Finally, calibration is a diagnostic. The output check that starts every calibration catches worn nozzles, clogged strainers, leaking seals, a weak pump, and a pressure regulator that no longer holds pressure — before those faults turn into streaks, skips, and callbacks. A sprayer that will not calibrate is telling you something is wrong with it.</p>
+
+<h2>The three variables you control</h2>
+<p>Every liquid application rate comes down to three variables: <strong>nozzle output</strong> (how much liquid leaves the tip per minute), <strong>travel speed</strong> (how fast you cover ground), and <strong>swath width</strong> (how wide a band each pass treats). Change any one of them and the gallons per acre change. Raise output or slow down and the rate goes up; widen the swath or speed up and the rate goes down. Calibration is simply measuring those three things honestly, doing one division, and adjusting until the result matches the label.</p>
+<p>Two rate terms must stay separate in your head. The <strong>application rate</strong> is the total spray mixture — water, product, and adjuvants together — applied to a given area, usually expressed in gallons per acre (GPA) or gallons per 1,000 square feet. The <strong>product rate</strong> (or dosage) is the amount of pesticide itself per area, written on the label as fluid ounces, pints, or quarts per acre for liquids and ounces or pounds per acre for dry products. Calibration finds your application rate; then simple division tells you how much product goes in each gallon so the product rate lands where the label wants it. Confusing those two rates is the single most common calibration error on exams and in the field.</p>
+
+<h2>Before you measure: prepare the sprayer</h2>
+<p>Calibration will not be worthwhile if the equipment is not properly prepared, so start with inspection, using clean water only. Check the pump, wand, strainers, pressure gauge, pressure regulator, and hoses for damage, obstructions, and leaks. Clean the nozzle and screens with soapy water and a soft brush — never a knife or wire, which enlarges and distorts the orifice and permanently changes the output you are trying to measure. If the sprayer has a pressure regulator, confirm it holds constant pressure, because constant pressure is what makes a consistent application rate possible. On a hand-pumped sprayer without a regulator, fairly even pressure comes from pumping at a constant number of strokes per minute — another reason the calibration has to match how you actually work.</p>
+<p>Then read the label of the product you will apply and record what it specifies: the application rate in gallons per acre if given, the nozzle type and droplet size or pattern (flat fan, even fan, solid cone, hollow cone), the nozzle pressure in psi, and the type of application — broadcast, band, or spot. The label sets the target; calibration is how you hit it. Wear the protective equipment the label requires whenever you handle product, and calibrate with water whenever possible. If you must calibrate with the actual mixture, do it on a site the label approves, in low wind, with full PPE.</p>
+
+<h2>Output and flow checks</h2>
+<p>The flow check is the heart of calibration: catch what the nozzle delivers and measure it against time. Fill the tank with water, set the pressure to the level you will spray at, and collect the output from the nozzle in a container marked in fluid ounces for a timed interval — one minute is convenient. That gives ounces per minute (OPM). Convert to gallons per minute (GPM) by dividing by 128, because a gallon contains 128 fluid ounces. Extension also gives the shortcut for shorter catches: discharge rate in GPM equals ounces collected divided by (collection time in seconds × 2.13). Check the shortcut against the definition and it holds: ounces per second × 60 seconds ÷ 128 ounces per gallon is the same as ounces ÷ (seconds × 2.13).</p>
+<p>Compare what you caught with the manufacturer's table for that nozzle size at that pressure. Reject any nozzle with a bad pattern, or with output 10 percent more or less than the manufacturer's recommended rate. On a boom, check every nozzle for the same length of time and reject any tip whose output is 10 percent above or below the average of all the nozzles — a single worn tip on a boom lays down a heavy stripe on every pass, and a single clogged tip leaves a skip. Nozzles wear gradually, and output creeps upward as the orifice enlarges, so this check belongs at the start of the season and periodically through it, not only when something looks wrong.</p>
+<p>Look at the pattern while you are at it. A flat fan should be an even sheet, a cone an even cone, with no streaks, gaps, or heavy edges. Pattern defects that a flow number alone will not show — a nicked tip throwing a streamer, a partially blocked screen starving one side — show up instantly when you spray water onto dry pavement and watch it wet.</p>
+
+<h2>Nozzle selection</h2>
+<p>Nozzle choice sets both the output and the droplet spectrum, so it is selected from the manufacturer's charts, not by habit. Work backward from the job: you know the target application rate from the label, your travel speed, and your swath width or nozzle spacing, so you can calculate the discharge rate each nozzle must deliver:</p>
+<p><strong>Discharge rate (GPM) = [application rate (GPA) × ground speed (mph) × swath width (inches)] ÷ 5,940</strong></p>
+<p>Then pick the nozzle size whose charted output at your operating pressure matches that GPM, in the pattern type the label calls for. Flat-fan tips suit broadcast work where overlapping passes even out the tapered edges of each fan. Even-fan tips put down a uniform band and suit band applications where overlap is not wanted. Cone nozzles — hollow cone for foliage coverage, solid cone where a filled pattern is needed — are common on backpack wands. Whatever the pattern, the swath width you use in the math must be the effective width treated: for a single-nozzle backpack that is the full width you actually spray as you walk, including your sweep and the overlap between passes; for a boom it is the spacing between nozzles.</p>
+<p>Pressure is a fine adjustment, not a coarse one. Flow through a nozzle rises with the square root of pressure, so doubling pressure increases output by only about 41 percent — while also producing finer droplets that drift more readily. Extension guidance draws the line clearly: if your measured rate is within about 10 percent of target, adjust pressure; if the error is greater than 10 percent, change nozzle size — larger for a higher rate, smaller for a lower one. Cranking pressure to fix a badly undersized nozzle buys you drift, not accuracy.</p>
+
+<h2>Walking speed: the variable applicators lie about</h2>
+<p>Travel speed is the variable most likely to drift between calibration and the job, because it lives in your legs. The fix is to choose a comfortable pace you can hold all day, measure it, and then refuse to use speed as an adjustment. Walking slowly makes the job take longer; walking fast is tiring and hard to sustain evenly. Extension advice for backpack work is explicit: establish a comfortable, repeatable pace, maintain it, and do not change speed to adjust output — adjust pressure or nozzle size instead.</p>
+<p>Measure speed on ground like the ground you will treat, with the sprayer on your back and the tank about half full, because load and terrain change your pace. Time yourself over a measured course and calculate:</p>
+<p><strong>Ground speed (mph) = distance (feet) ÷ [time (seconds) × 1.47]</strong></p>
+<p>The 1.47 converts miles per hour to feet per second (1 mph is about 1.47 feet per second). Worked example: you walk 100 feet in 34 seconds. Speed = 100 ÷ (34 × 1.47) = 100 ÷ 49.98 ≈ 2.0 mph. That matches the standard ground-speed chart — 100 feet in 34 seconds is 2.0 mph, in 23 seconds is 3.0 mph, in 17 seconds is 4.0 mph. Walk the course at least twice, ideally once in each direction, and average the times; a single timed pass over uneven ground is a sample of one.</p>
+<p>Speed errors translate directly into rate errors, in inverse proportion. Walk 10 percent faster than your calibrated pace and you apply roughly 10 percent less per acre; slow down on a slope or in thick turf and the rate climbs. This is why the calibration course should resemble the job, and why fatigue late in the day quietly changes application rates on crews that never re-check.</p>
+
+<h2>The 1/128-acre method, explained</h2>
+<p>The 1/128-acre method — also called the ounces-to-gallons method — is the simplest calibration in the business, because the arithmetic cancels itself out. It rests on two facts. First, one acre is 43,560 square feet, so 1/128 of an acre is 43,560 ÷ 128 = 340.3, about <strong>340 square feet</strong>. Second, one gallon is <strong>128 fluid ounces</strong>. So if you spray exactly 1/128 of an acre and measure the fluid ounces you used, the number of ounces is numerically equal to the gallons you would apply to a full acre. Spray 20 ounces onto 340 square feet and you are applying 20 gallons per acre — same coverage, scaled down by 128 in both area and volume.</p>
+<p>That is the whole trick, and it is why the method is a favorite on licensing exams: there is no conversion step to fumble. The PestPass bank keys it the same way — collect 16 fluid ounces over a 1/128-acre course and your application rate is 16 gallons per acre. If a question gives you ounces caught over 340 square feet, the answer in GPA is the same number.</p>
+
+<h2>The 1/128 method, step by step with worked math</h2>
+<ol>
+<li><strong>Measure your swath width.</strong> Spray water on pavement or short turf at your normal wand height and sweep, and measure the effective width treated, accounting for overlap between passes. Say your effective swath is 4 feet, which is 48 inches.</li>
+<li><strong>Calculate the course length.</strong> The course must cover 340 square feet, so length = 340 ÷ swath width in feet = 340 ÷ 4 = 85 feet. The equivalent formula in inches is spray distance (feet) = 4,084 ÷ spray width (inches) — the 4,084 is 340 square feet × 12 inches per foot. Check: 4,084 ÷ 48 = 85.1 feet. Same course.</li>
+<li><strong>Mark the course and time your walk.</strong> Flag both ends. With the sprayer on your back and the tank about half full, walk the 85 feet at your normal spraying pace without spraying, and time it. Walk it at least twice and average. Say your average is 30 seconds. (That is 85 ÷ (30 × 1.47) ≈ 1.9 mph — a believable working pace.)</li>
+<li><strong>Catch the output for the same time.</strong> Standing still, at the same pressure and pumping rhythm you spray with, run the nozzle into a measuring container for exactly 30 seconds. Say you collect 20 fluid ounces.</li>
+<li><strong>Read the rate directly.</strong> Twenty ounces over 1/128 acre equals <strong>20 gallons per acre</strong>. No further math. That is your application rate at that nozzle, pressure, swath, and pace.</li>
+<li><strong>Compare with the target and adjust.</strong> If the label work calls for about 20 GPA, you are calibrated — extension's standard is to be within about 5 percent of the recommended rate. If you had caught 26 ounces instead, you would be at 26 GPA, 30 percent heavy: too far for a pressure tweak, so fit a smaller nozzle and repeat. If you caught 21 ounces, a small pressure reduction brings you in.</li>
+<li><strong>Repeat and average.</strong> Run the catch at least three times. Each run should fall within about 10 percent of the others; if the spread is wider, your pace or pumping is not repeatable yet — practice and recalibrate. Use the average rate for your mixing math.</li>
+</ol>
+<p>An equivalent version sprays the course instead of timing it: fill the sprayer to a mark, spray the full 340-square-foot area at your normal pace and technique, then measure the ounces needed to refill to the mark. Ounces used equals GPA, by the same logic. Either way, what you are really measuring is volume per known area — the 1/128 scaling just makes the answer read itself out.</p>
+
+<h2>GPA calculations you will actually use</h2>
+<p>Once you know your GPA, four calculations cover nearly every job and nearly every exam question.</p>
+<p><strong>1. Gallons per 1,000 square feet.</strong> Turf labels often speak in 1,000-square-foot units. There are 43.56 thousands in an acre (43,560 ÷ 1,000), so divide GPA by 43.56. At 20 GPA: 20 ÷ 43.56 ≈ 0.46 gallon per 1,000 square feet. Going the other way, multiply gallons per 1,000 by 43.56 to get GPA.</p>
+<p><strong>2. Product per gallon of mix.</strong> Divide the label product rate per acre by your GPA. If the label calls for 32 fluid ounces of product per acre and you apply 20 GPA, each gallon of spray mix must carry 32 ÷ 20 = 1.6 fluid ounces of product. This is the calculation that makes calibration personal: a faster walker applying 10 GPA needs 3.2 ounces per gallon to deliver the same 32 ounces per acre.</p>
+<p><strong>3. Product per tank and area per tank.</strong> A 4-gallon backpack at 20 GPA covers 4 ÷ 20 = 0.2 acre, which is 0.2 × 43,560 = 8,712 square feet. Product per tank is 1.6 ounces per gallon × 4 gallons = 6.4 fluid ounces — or, equivalently, the per-acre rate × acres per tank: 32 × 0.2 = 6.4 ounces. Both routes must agree; if they do not, you have made an arithmetic error, and catching it on paper is the point of doing it two ways.</p>
+<p><strong>4. The general GPA formula.</strong> For booms and vehicle sprayers, where output, speed, and spacing are measured separately: <strong>GPA = (GPM × 5,940) ÷ (mph × W)</strong>, where GPM is gallons per minute from one nozzle and W is the effective coverage per nozzle in inches — nozzle spacing for broadcast, band width for banding. Worked example: a nozzle delivering 0.40 GPM, traveling 2.5 mph, on 20-inch spacing gives (0.40 × 5,940) ÷ (2.5 × 20) = 2,376 ÷ 50 = 47.5 GPA. Rearranged, it also sizes nozzles: to apply 40 GPA at 3 mph on 20-inch spacing you need GPM = (40 × 3 × 20) ÷ 5,940 = 2,400 ÷ 5,940 ≈ 0.40 GPM per nozzle, which is 0.40 × 128 ≈ 52 ounces per minute in the catch container. The 5,940 is a constant that folds together the acre, the mile, the hour, and the inch — you do not derive it on the exam, you use it.</p>
+<p>Sanity-check every result against the job. A backpack applying 20 GPA empties a 4-gallon tank over about 8,700 square feet; if your math says a tank covers half an acre at that rate, a decimal point has moved. Exam questions are built with the same traps — ounces versus gallons, per acre versus per 1,000 square feet, swath in feet where the formula wants inches — and the defense is writing units next to every number and cancelling them as you go.</p>
+
+<h2>When to recalibrate</h2>
+<p>Calibrate before the first use of the season, check periodically through it, and recalibrate every time anything in the system changes: a different nozzle or nozzle size, a pressure change, a different product type, a new operator, or a change in walking pace or terrain. Worn tips, a weakening pump, and a regulator going soft all move output slowly enough that you will not notice without measuring. Keep a short record — date, nozzle, pressure, pace, ounces caught, GPA — because the record is what turns a one-time measurement into a program, and because application records are part of professional practice in every state PestPass covers.</p>
+
+<h2>The exam angle</h2>
+<p>Calibration math is guaranteed material wherever lawn and ornamental or general-standards content is tested, because it is the math of applying the labeled rate. Expect the 1/128 method (ounces caught over 340 square feet equals GPA), the acre's 43,560 square feet and the 43.56 conversion to per-1,000 rates, tank-coverage and product-per-tank problems, and questions that test judgment rather than arithmetic: adjust pressure for small errors and change nozzle size for large ones; reject a nozzle 10 percent off the average; hold a repeatable pace instead of speeding up or slowing down to fix a rate. The worked examples above are the shapes those questions take. Drill them until the unit conversions are automatic, in <a href="https://pestpass.app/">the free PestPass app</a>, and work the companion <a href="/resources/pesticide-math-practice/">pesticide math practice</a> page for dilutions, rates, and area problems step by step.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="http://content.ces.ncsu.edu/calibrating-a-backpack-sprayer">Calibrating a Backpack Sprayer — NC State Extension</a> — Equipment preparation, the 5,940 discharge formula, ground-speed equation, the 1/128-acre method, and the pressure-versus-nozzle-size adjustment rules used in this guide.</li>
+<li><a href="https://extension.psu.edu/backpack-sprayer-calibration-for-woodland-applications">Backpack Sprayer Calibration for Woodland Applications — Penn State Extension</a> — The ounces-to-gallons explanation of the 1/128 method, per-applicator calibration, and repeating runs for a reliable average.</li>
+<li><a href="https://extension.msstate.edu/newsletters/turf-tips-newsletter/2013/simple-steps-accurate-sprayer-calibration-02-04-13?page=4">Simple Steps to Accurate Sprayer Calibration — Mississippi State University Extension</a> — The 1/128 method applied to turf booms and single-nozzle sprayers, including the 10-percent nozzle-uniformity check.</li>
+</ul>
+
+</article>
+<div class="cta"><h2 style="margin:0;color:#fff">Study free in PestPass</h2><p>4,700+ questions &middot; 2,200+ flashcards &middot; photo ID drills</p><a href="https://pestpass.app/">Open the free app</a></div>
+<h2>Common questions</h2>
+<div class="faq"><h3>What is the primary purpose of calibrating a sprayer?</h3><p>To apply precisely the labeled rate of pesticide. Calibration measures your actual output so you can verify the correct amount is being applied, instead of assuming it.</p><h3>How does the 1/128-acre method work?</h3><p>You spray or time a course covering 1/128 of an acre — about 340 square feet — and measure the fluid ounces used or collected. Because a gallon is 128 ounces, the ounces measured equal the application rate in gallons per acre. Sixteen ounces collected means 16 GPA.</p><h3>Why is the calibration course 340 square feet?</h3><p>One acre is 43,560 square feet, and 43,560 divided by 128 is about 340. Using 1/128 of an acre makes ounces convert directly to gallons per acre.</p><h3>How do I find the course length for my swath?</h3><p>Divide 340 by your swath width in feet, or use spray distance in feet equals 4,084 divided by spray width in inches. A 4-foot (48-inch) swath gives an 85-foot course.</p><h3>How do I convert gallons per acre to gallons per 1,000 square feet?</h3><p>Divide GPA by 43.56, the number of 1,000-square-foot units in an acre. Twenty GPA is about 0.46 gallon per 1,000 square feet.</p><h3>My rate is 30 percent too high. Should I lower the pressure?</h3><p>No. Pressure is for small corrections — extension guidance uses pressure when the error is under about 10 percent and a nozzle-size change when it is greater. A 30 percent error calls for a smaller nozzle, then recalibration.</p><h3>When should a nozzle be replaced?</h3><p>When its pattern is bad or its output is 10 percent more or less than the manufacturer&#x27;s rate for that size, or 10 percent above or below the average of the other nozzles on a boom.</p><h3>How do I calculate my walking speed in mph?</h3><p>Time yourself over a measured course and divide distance in feet by time in seconds times 1.47. Walking 100 feet in 34 seconds is about 2.0 mph.</p><h3>How much product goes in each gallon of spray mix?</h3><p>Divide the label product rate per acre by your calibrated GPA. At 32 fluid ounces per acre and 20 GPA, each gallon of mix carries 1.6 fluid ounces of product.</p><h3>How often should I recalibrate?</h3><p>Before the first use of the season, periodically through it, and every time nozzles, pressure, product type, operator, or pace changes. Each applicator calibrates individually, even on shared equipment.</p></div>
+<section class="related" aria-label="Related pages">
+<h2>Related pages</h2>
+<div class="res"><a class="rcard" href="/resources/pesticide-math-practice/"><span class="k">Study guide</span><h3>Pesticide Math Practice</h3><p>Dilutions, rates and area, worked step by step.</p></a><a class="rcard" href="/resources/how-to-read-a-pesticide-label/"><span class="k">Study guide</span><h3>How to Read a Pesticide Label</h3><p>Rates, PPE, signal words and the parts of the label exams test.</p></a><a class="rcard" href="/resources/lawn-and-ornamental-pest-control-guide/"><span class="k">Study guide</span><h3>Lawn and Ornamental Pest Control Guide</h3><p>Turf and shrub pests, thresholds and program timing.</p></a><a class="rcard" href="/resources/weed-control-guide/"><span class="k">Study guide</span><h3>Weed Control Guide</h3><p>Preemergence and postemergence herbicide programs.</p></a></div>
+</section>
+</main>
+<nav class="pages"><div><b>More free practice pages:</b><br><a href="/about/">About &amp; Contact</a><a href="/resources/">Study Resources</a><a href="/pest-control-license-exam-practice-questions/">All practice questions</a><a href="/georgia-certified-operator-practice-test/">Georgia Certified Operator</a><a href="/georgia-registered-technician-exam/">Georgia Registered Technician</a><a href="/florida-certified-operator-exam-prep/">Florida Certified Operator</a></div></nav>
+<footer>PestPass is a free study tool for pest control licensing exams. It is not affiliated with the Georgia Department of Agriculture, the Georgia Structural Pest Control Commission, FDACS, or any testing provider. Exam rules change — always confirm current requirements with your state regulator.<br><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a><br>PestPass is an independent, unofficial study tool and is not affiliated with, endorsed by, or sponsored by any state agriculture department or licensing board.</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PestPass", "item": "https://pestpass.app/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://pestpass.app/resources/"}, {"@type": "ListItem", "position": 3, "name": "Sprayer Calibration Guide: The 1/128 Method and GPA Math", "item": "https://pestpass.app/resources/sprayer-calibration-guide/"}]}</script>
+</body>
+</html>
