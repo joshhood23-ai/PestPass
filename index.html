@@ -2597,6 +2597,14 @@ body.track-dnr .track-co-only, body.track-mosq .track-co-only, body.track-lno .t
 .pp-landing-stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;}
 .pp-landing-stat{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--text2);}
 .pp-landing-stat b{color:var(--text);font-size:15px;}
+.pp-landing-showcase{display:flex;gap:26px;align-items:center;margin:0 0 28px;}
+.pp-landing-phone{flex:none;width:218px;margin:0;border:3px solid #1b212c;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(10,14,20,.18);line-height:0;}
+.pp-landing-phone img{width:100%;height:auto;display:block;}
+.pp-landing-showcase .pp-landing-list{flex:1;margin:0;}
+.pp-landing-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 28px;}
+.pp-landing-strip figure{margin:0;}
+.pp-landing-strip img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:12px;border:1px solid var(--border);background:var(--bg2);}
+.pp-landing-strip figcaption{margin-top:5px;font-size:11px;font-weight:600;line-height:1.3;text-align:center;color:var(--text2);}
 .pp-landing-list{list-style:none;margin:0 0 28px;padding:0;}
 .pp-landing-list li{display:flex;gap:11px;padding:9px 0;border-top:1px solid var(--border);font-size:14.5px;line-height:1.5;color:var(--text2);}
 .pp-landing-list li:first-child{border-top:none;}
@@ -2619,6 +2627,11 @@ body.track-dnr .track-co-only, body.track-mosq .track-co-only, body.track-lno .t
 @media (min-width:760px){
   .pp-landing-inner{padding-top:64px;}
   .pp-landing-h1{font-size:36px;}
+}
+@media (max-width:640px){
+  .pp-landing-showcase{flex-direction:column;gap:22px;}
+  .pp-landing-phone{width:212px;}
+  .pp-landing-showcase .pp-landing-list{width:100%;}
 }
 
 
@@ -3846,14 +3859,23 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <div class="pp-landing-stat"><b>2,200+</b> flashcards</div>
       <div class="pp-landing-stat"><b>4</b> states: GA &middot; FL &middot; TX &middot; NC</div>
     </div>
-    <ul class="pp-landing-list">
+    <div class="pp-landing-showcase">
+      <figure class="pp-landing-phone"><img src="/img/landing-app-quiz.webp" width="520" height="1041" alt="PestPass Visual ID quiz question: a real insect photograph with a true-to-size inch scale bar and four answer choices" fetchpriority="high"></figure>
+      <ul class="pp-landing-list">
       <li><span class="pp-landing-check" aria-hidden="true">&#10003;</span><span><b>An explanation for every answer</b> &mdash; plain English, right or wrong, and your misses are saved to drill until they stick.</span></li>
       <li><span class="pp-landing-check" aria-hidden="true">&#10003;</span><span><b>Flashcards</b> for every category, with spaced review.</span></li>
       <li><span class="pp-landing-check" aria-hidden="true">&#10003;</span><span><b>Visual ID drills</b> with real photos and true-to-size scale bars.</span></li>
       <li><span class="pp-landing-check" aria-hidden="true">&#10003;</span><span><b>Mock exams graded at the real pass mark</b> &mdash; timed, and graded at your state&rsquo;s real pass mark.</span></li>
       <li><span class="pp-landing-check" aria-hidden="true">&#10003;</span><span><b>Study guides for every category</b>, built from the official state rules.</span></li>
       <li><span class="pp-landing-check" aria-hidden="true">&#10003;</span><span><b>Math drills with worked steps</b> &mdash; dilution, ratios and label math, shown line by line.</span></li>
-    </ul>
+      </ul>
+    </div>
+    <div class="pp-landing-strip">
+      <figure><img src="/img/landing-bug-termite.webp" width="320" height="320" loading="lazy" alt="Eastern subterranean termite workers and soldiers"><figcaption>Subterranean termite</figcaption></figure>
+      <figure><img src="/img/landing-bug-german-cockroach.webp" width="320" height="320" loading="lazy" alt="German cockroach showing the two dark stripes behind its head"><figcaption>German cockroach</figcaption></figure>
+      <figure><img src="/img/landing-bug-fire-ant.webp" width="320" height="320" loading="lazy" alt="Red imported fire ant worker"><figcaption>Red imported fire ant</figcaption></figure>
+      <figure><img src="/img/landing-bug-carpenter-ant.webp" width="320" height="320" loading="lazy" alt="Carpenter ants"><figcaption>Carpenter ant</figcaption></figure>
+    </div>
     <p class="pp-landing-pick">Pick your state to start</p>
     <div class="pp-landing-states">
       <button type="button" class="pp-landing-state" onclick="ppLandingEnter('ga')">Georgia</button>
