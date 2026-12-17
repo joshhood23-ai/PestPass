@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Ingredient Math Practice: Percent AI, Pounds AI and Dilutions | PestPass</title>
+<meta name="description" content="Worked active-ingredient math for the licensing exam: percent AI to pounds AI, product needed for a pounds-AI rate, pounds AI per gallon, finished-spray dilution, and comparing formulations.">
+<link rel="canonical" href="https://pestpass.app/resources/active-ingredient-math-practice/">
+<meta property="og:title" content="Active Ingredient Math Practice: Percent AI, Pounds AI and Dilutions | PestPass">
+<meta property="og:description" content="Worked active-ingredient math for the licensing exam: percent AI to pounds AI, product needed for a pounds-AI rate, pounds AI per gallon, finished-spray dilution, and comparing formulations.">
+<meta property="og:url" content="https://pestpass.app/resources/active-ingredient-math-practice/">
+<meta property="og:image" content="https://pestpass.app/resources/img/bg-math.webp">
+<meta name="twitter:image" content="https://pestpass.app/resources/img/bg-math.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Active Ingredient Math Practice: Percent AI, Pounds AI and Dilutions | PestPass">
+<meta name="twitter:description" content="Worked active-ingredient math for the licensing exam: percent AI to pounds AI, product needed for a pounds-AI rate, pounds AI per gallon, finished-spray dilution, and comparing formulations.">
+<meta property="og:type" content="article">
+<style>
+/* PestPass content pages — shared modern design system (2026-11-25 redesign) */
+:root{
+  --bg:#f6f7f4; --surface:#ffffff; --ink:#14231f; --mut:#5c6b64; --line:#e4e9e2;
+  --teal:#0f766e; --teald:#0b5a54; --deep:#072a34; --deep2:#0a3644; --gold:#f2b544;
+  --good:#e9f7f1; --goodline:#bfe6d6; --radius:18px;
+  --shadow:0 1px 2px rgba(7,42,52,.05),0 8px 24px -12px rgba(7,42,52,.18);
+  --shadow-lg:0 2px 4px rgba(7,42,52,.06),0 20px 44px -16px rgba(7,42,52,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teald)}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo img{width:34px;height:34px;border-radius:9px}
+.btn{background:var(--teal);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;display:inline-block;transition:transform .15s,background .15s}
+.btn:hover{background:var(--teald);transform:translateY(-1px)}
+.btn.big{padding:14px 26px;font-size:16.5px}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.hero{background:radial-gradient(120% 160% at 85% -20%,#14655a 0%,transparent 55%),linear-gradient(160deg,var(--deep) 0%,var(--deep2) 100%);color:#eafaf5}
+.hero .hin{max-width:880px;margin:0 auto;padding:46px 20px 40px}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em;color:#fff}
+.hero p.lede{font-size:18px;color:#bfe3d8;margin:0;max-width:62ch}
+.hero p.lede b{color:#fff}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(242,181,68,.12);border:1px solid rgba(242,181,68,.35);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:26px 0 4px}
+.hero .fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px}
+.hero .fact b{display:block;font-size:19px;color:#fff}
+.hero .fact span{color:#9fc9bb;font-size:13.5px}
+.stats{display:flex;margin-top:30px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;flex-wrap:wrap}
+.stat{padding-right:28px;margin-right:28px;border-right:1px solid rgba(255,255,255,.14)}
+.stat:last-child{border-right:none;margin-right:0;padding-right:0}
+.stat b{display:block;font-size:26px;color:#fff;letter-spacing:-.02em}
+.stat span{font-size:13.5px;color:#9fc9bb}
+main{max-width:880px;margin:0 auto;padding:14px 20px 10px}
+main.wide{max-width:1080px}
+h2{font-size:clamp(23px,3.4vw,29px);letter-spacing:-.02em;line-height:1.25;margin:36px 0 10px}
+h2:first-child{margin-top:22px}
+p.lede{font-size:18px;color:#333d4d}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.fact b{display:block;font-size:20px;color:var(--teald)}
+.fact span{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.track{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s}
+.track:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.track .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:999px;background:#e7f6f0;color:var(--teald);margin-bottom:10px}
+.track .tag.fl{background:#e8f1fb;color:#1d4f91}
+.track h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.track p{margin:0;color:var(--mut);font-size:14.5px}
+.track .go{display:inline-block;margin-top:12px;font-weight:700;color:var(--teald);font-size:14.5px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0}
+.res .rcard{display:block;background:linear-gradient(150deg,#ffffff,#f0f7f3);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s}
+a.rcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.res .k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.res h3{margin:6px 0 6px;font-size:18px}
+.res p{margin:0;color:var(--mut);font-size:14.5px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+.q .cat{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.q h3{margin:5px 0 10px;font-size:18px;line-height:1.4}
+.q ol{list-style:none;margin:0;padding:0}
+.q ol li{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;background:#fafbfa;font-size:15px}
+.ans{background:var(--good);border:1px solid var(--goodline);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+.ans b{color:var(--teald)}
+.cta{background:linear-gradient(150deg,var(--teal),var(--teald));border-radius:22px;color:#fff;padding:30px 24px;text-align:center;margin:36px 0 10px;box-shadow:var(--shadow-lg)}
+.cta h2{color:#fff;margin:0 0 6px}
+.cta a{background:#fff;color:var(--teald);padding:12px 24px;border-radius:999px;font-weight:800;text-decoration:none;display:inline-block;margin-top:12px}
+.cta p{margin:4px 0;color:#d8f3ea}
+.faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 22px 14px;box-shadow:var(--shadow);margin:16px 0}
+.faq h3{margin:16px 0 4px;font-size:16.5px}
+.faq p{color:#33473f;margin:0 0 6px}
+nav.pages{background:var(--surface);border-top:1px solid var(--line);padding:20px;margin-top:40px}
+nav.pages div{max-width:880px;margin:0 auto;line-height:2}
+nav.pages a{color:var(--teald);text-decoration:none;margin-right:16px;font-size:15px;white-space:nowrap;font-weight:600}
+nav.pages div{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}
+nav.pages div b{flex:0 0 100%}
+nav.pages a{margin-right:0;white-space:normal}
+
+nav.pages a:hover{text-decoration:underline}
+footer{max-width:880px;margin:0 auto;padding:16px 20px 36px;color:var(--mut);font-size:14px}
+article p{font-size:16.5px}
+article h2{font-size:24px}
+article li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#eef4f0}
+
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
+.fig figcaption{color:var(--mut);font-size:13.5px;margin-top:12px}
+.fig h3{margin:0 0 12px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.step{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
+.step b{display:block;font-size:15px;margin-bottom:4px}
+.step p{margin:0;font-size:13.5px;color:var(--mut)}
+.chipwrap{display:flex;flex-wrap:wrap;gap:10px}
+.wchip{background:#eef6f2;border:1.5px solid #bcd8cc;color:var(--deep);font-weight:700;font-size:14.5px;border-radius:999px;padding:9px 16px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+.cmp .col{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfdfb}
+.cmp .col h4{margin:0 0 10px;font-size:15px;color:var(--deep)}
+.cmp .row{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.cmp .row svg{flex:0 0 54px}
+.cmp .row p{margin:0;font-size:14px}
+.cmp .row b{color:var(--ink)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stage{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:center}
+.stage svg{width:84px;height:64px}
+.stage b{display:block;margin-top:8px;font-size:15px}
+.stage p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.boxn{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.boxn .k{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.boxn .v{font-size:16.5px;font-weight:700}
+.boxn p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+
+/* ===== v2 modern layer (2026-11-26) ===== */
+:root{--radius:20px;--shadow:0 2px 4px rgba(7,42,52,.05),0 16px 36px -14px rgba(7,42,52,.22);--shadow-lg:0 4px 8px rgba(7,42,52,.06),0 28px 56px -20px rgba(7,42,52,.30)}
+body{font-size:17px;line-height:1.65}
+main{padding-top:26px}
+h1{font-size:clamp(34px,5.4vw,50px)}
+h2{font-size:clamp(26px,3.8vw,33px);margin:44px 0 12px}
+.hero{background:radial-gradient(720px 340px at 88% -60px,rgba(242,181,68,.20),transparent 60%),radial-gradient(120% 160% at 85% -20%,#14655a 0%,transparent 55%),linear-gradient(160deg,var(--deep) 0%,var(--deep2) 100%)}
+.btn{box-shadow:0 6px 18px rgba(15,118,110,.25)}
+.cta{background:radial-gradient(500px 240px at 90% -40px,rgba(242,181,68,.28),transparent 60%),linear-gradient(150deg,var(--deep),var(--teald));padding:40px 28px}
+.cta a{background:var(--gold);color:#231a04}
+.cta a:hover{background:#ffc95e}
+.card,.rcard,.track,.sp{transition:transform .18s,box-shadow .18s}
+a.card:hover,.res a.rcard:hover,a.track:hover,a.sp:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+footer{background:var(--deep);color:#9db8ad;max-width:none;margin:26px 0 0;padding:36px max(20px,calc(50% - 440px)) 40px;text-align:center}
+footer a{color:var(--gold)}
+.photo{margin:22px 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{color:var(--mut);font-size:13.5px;padding:10px 16px 12px}
+.crumbs{font-size:.85rem;color:#5b6b72;margin:0 0 8px}.crumbs a{color:#0e6e6e;text-decoration:none;display:inline-block;padding:5px 2px}.crumbs a:hover{text-decoration:underline}.crumbs span{margin:0 .35em;color:#5c6b64}.hero{position:relative;overflow:hidden}.hero .slides{position:absolute;inset:0;z-index:0}.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero .scrim{position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,rgba(7,42,52,.93) 30%,rgba(7,42,52,.62) 62%,rgba(7,42,52,.28))}.hero>*{position:relative;z-index:1}.byline{font-size:13.5px;color:#9fc9bb;margin:10px 0 0;letter-spacing:.01em}
+.related{margin-top:6px}
+:focus-visible{outline:3px solid #0f766e;outline-offset:2px}.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#0b5a54;padding:10px 14px;border-radius:0 0 8px 0;font-weight:700;z-index:99}.skip:focus{left:0}/*pp-a11y-r4*/main p a:not(.btn),main li a:not(.btn),.card p a:not(.btn){text-decoration:underline;text-underline-offset:2px}nav.pages a,footer a{display:inline-block;padding-top:6px;padding-bottom:6px;min-height:24px}.btn,.logo{min-height:44px}.vthumb:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Active Ingredient Math Practice: Percent AI, Pounds AI and Dilutions", "description": "Worked active-ingredient math for the licensing exam: percent AI to pounds AI, product needed for a pounds-AI rate, pounds AI per gallon, finished-spray dilution, and comparing formulations.", "author": {"@type": "Organization", "name": "PestPass"}, "publisher": {"@type": "Organization", "name": "PestPass"}, "mainEntityOfPage": "https://pestpass.app/resources/active-ingredient-math-practice/", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "image": "https://pestpass.app/resources/img/bg-math.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert percent AI to pounds of AI?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the percent by 100 to get the fraction, then multiply by the product amount. A 25-pound bag at 0.2 percent AI contains 25 \u00d7 0.002 = 0.05 pound of AI."}}, {"@type": "Question", "name": "How much product do I need for a pounds-AI-per-acre rate?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the AI rate by the AI fraction. For 0.1 pound of AI per acre from a 2 percent product: 0.1 \u00f7 0.02 = 5 pounds of product per acre."}}, {"@type": "Question", "name": "What does pounds AI per gallon mean?", "acceptedAnswer": {"@type": "Answer", "text": "It states AI weight directly, so no percent conversion is needed. Needing 0.25 pound of AI from a 4-pounds-per-gallon concentrate means 0.25 \u00f7 4 = 0.0625 gallon, or 8 fluid ounces."}}, {"@type": "Question", "name": "How does the dilution formula work?", "acceptedAnswer": {"@type": "Answer", "text": "C1 \u00d7 V1 = C2 \u00d7 V2, with both volumes in the same unit. Diluting a 10 percent concentrate to 0.05 percent in 256 fluid ounces takes (0.05 \u00d7 256) \u00f7 10 = 1.28 fluid ounces of concentrate."}}, {"@type": "Question", "name": "Why compare formulations by AI instead of product?", "acceptedAnswer": {"@type": "Answer", "text": "Product rates mislead: 2 pounds of a 20 percent product delivers 0.4 pound of AI, while 6 pounds of a 5 percent product delivers 0.3 pound. Label maximums in pounds of AI add up across products."}}]}</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830784435507158" crossorigin="anonymous"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="logo" href="https://pestpass.app/"><img src="https://pestpass.app/pp-tile-96.png" alt="PestPass home" width="96" height="96" decoding="async">PestPass</a><a class="btn" href="https://pestpass.app/">Open the free app</a></header>
+<div class="hero"><div class="slides"><img src="../img/bg-math.webp" alt="" aria-hidden="true" width="900" height="632" fetchpriority="high" decoding="async"></div><div class="scrim"></div><div class="hin"><span class="eyebrow">Exam math</span><h1>Active Ingredient Math Practice: Percent AI, Pounds AI and Dilutions</h1><p class="byline">By PestPass &middot; First published December 17, 2026 &middot; Last reviewed December 2026</p>
+<p class="lede">Labels speak two languages: product per acre and pounds of active ingredient per acre. Percent AI is the translator. Six worked problems, numbered steps, and the traps that turn 0.05 pounds into 5.</p></div></div>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://pestpass.app/">PestPass</a><span>›</span><a href="https://pestpass.app/resources/">Resources</a><span>›</span><span aria-current="page">Active Ingredient Math Practice: Percent AI, Pounds AI and Dilutions</span></nav>
+<div class="facts"><div class="fact"><b>Percent AI ÷ 100</b><span>First step, every time</span></div><div class="fact"><b>Product × AI fraction = AI</b><span>Pounds AI in hand</span></div><div class="fact"><b>AI needed ÷ AI fraction = product</b><span>Product to measure</span></div><div class="fact"><b>C1 × V1 = C2 × V2</b><span>Finished-spray dilution</span></div></div>
+
+<article>
+<h2>Where this page fits</h2><p>PestPass already publishes a <a href="/resources/pesticide-math-practice/">general math practice page</a>, a <a href="/resources/pesticide-math-worksheet/">16-problem worksheet</a>, a <a href="/resources/pesticide-dilution-calculator/">dilution calculator</a> and a <a href="/resources/spray-coverage-calculator/">coverage calculator</a>. This page is the companion for one category inside that material: active-ingredient math. It is the set of calculations that starts from the ingredient statement — the name and percentage by weight of each active ingredient, which EPA requires on the label, with active and other ingredients summing to 100 percent — and ends with how much product to measure, how much AI a rate actually delivers, or whether two formulations are really equivalent. Every problem below is original, worked in numbered steps, and built around the decimal-point traps that cost exam points. The label for the actual product in your hand always governs; these are practice numbers, not directions.</p><h2>The three formulas behind every problem</h2><p>Active-ingredient math is three formulas wearing different clothes. Learn to recognize which question is being asked and the arithmetic is short.</p><table><tr><th scope="col">Question the label asks</th><th scope="col">Formula</th><th scope="col">Watch out for</th></tr><tr><td>How much AI is in this product?</td><td>Product amount × (percent AI ÷ 100)</td><td>Multiplying by the percent instead of the fraction</td></tr><tr><td>How much product gives the AI rate?</td><td>AI needed ÷ (percent AI ÷ 100)</td><td>Dividing by the percent; answer 100× too small</td></tr><tr><td>What dilution makes the finished spray?</td><td>C1 × V1 = C2 × V2</td><td>Mixing gallons with fluid ounces on one side</td></tr></table><h2>Problem 1: AI in a bag of granules</h2><p>A 25-pound bag of granules lists 0.2 percent active ingredient. How many pounds of AI are in the bag, and how many ounces is that? Step 1: convert the percent to a fraction — 0.2 ÷ 100 = 0.002. Step 2: multiply product by the fraction — 25 × 0.002 = 0.05 pound of AI. Step 3: convert to ounces — 0.05 × 16 = 0.8 ounce of AI in the whole bag. The trap answer is 5 pounds, from multiplying 25 × 0.2 and forgetting the percent conversion. Sanity check: 0.2 percent is one part in 500, so the AI in a 25-pound bag should be a small fraction of a pound. It is.</p><h2>Problem 2: product needed for a pounds-AI rate</h2><p>A label rate calls for 0.1 pound of AI per acre, and the product is 2 percent AI. How much product per acre, and how much for 3.5 acres? Step 1: fraction — 2 ÷ 100 = 0.02. Step 2: divide AI needed by the fraction — 0.1 ÷ 0.02 = 5 pounds of product per acre. Step 3: scale to the job — 5 × 3.5 = 17.5 pounds for 3.5 acres. Check by reversing: 17.5 pounds × 0.02 = 0.35 pound of AI, and 3.5 acres × 0.1 = 0.35 pound. The two routes agree, which is the habit to build: every division answer gets multiplied back before it is trusted.</p><h2>Problem 3: pounds AI per gallon in a liquid</h2><p>A liquid concentrate contains 4 pounds of AI per gallon. A job needs 0.25 pound of AI. How much concentrate is that? Step 1: the rate is AI per volume, so divide — 0.25 ÷ 4 = 0.0625 gallon. Step 2: convert to fluid ounces — 0.0625 × 128 = 8 fluid ounces. Notice what did not appear: a percent. Pounds-AI-per-gallon labels have already done the percent work for you, and hunting for a percent to convert is its own trap. The companion trap is the reverse problem — 8 fluid ounces of a 4-pound-per-gallon product contains 8 ÷ 128 × 4 = 0.25 pound of AI — where candidates divide by 16 (dry ounces) instead of 128 (fluid ounces per gallon).</p><h2>Problem 4: diluting concentrate to a finished spray</h2><p>A concentrate is 10 percent AI and the finished spray must be 0.05 percent AI. How much concentrate goes into a 2-gallon tank? Use C1 × V1 = C2 × V2, keeping volumes in the same unit. Step 1: convert the tank to fluid ounces — 2 × 128 = 256 fluid ounces. Step 2: solve for concentrate volume — V1 = (C2 × V2) ÷ C1 = (0.05 × 256) ÷ 10 = 1.28 fluid ounces. Step 3: sanity-check the ratio — 10 percent down to 0.05 percent is a 200-to-1 dilution, and 256 ÷ 200 = 1.28. That 1.28 is worth remembering: it is 1 percent of a gallon, and it appears whenever a percent-of-spray calculation meets a gallon tank. The trap is mixing units — gallons on one side, fluid ounces on the other — which produces answers off by a factor of 128.</p><h2>Problem 5: comparing two formulations honestly</h2><p>Product A is 20 percent AI applied at 2 pounds per acre. Product B is 5 percent AI applied at 6 pounds per acre. Which delivers more AI? Step 1: A delivers 2 × 0.20 = 0.4 pound of AI per acre. Step 2: B delivers 6 × 0.05 = 0.3 pound of AI per acre. Step 3: A delivers more AI despite the lower product rate. This is the comparison exam stems love, because the bigger product number feels like the bigger dose. It is also the comparison that matters against a label maximum stated in pounds of AI per acre per year: applications of different products containing the same AI add up in AI pounds, not in product pounds.</p><h2>Problem 6: AI maximum converted to product per 1,000 square feet</h2><p>A label caps applications at 0.2 pound of AI per acre, and the granular product is 0.2 percent AI. What is the maximum product per 1,000 square feet? Step 1: fraction — 0.2 ÷ 100 = 0.002. Step 2: product per acre at the cap — 0.2 ÷ 0.002 = 100 pounds per acre. Step 3: convert acres to thousands of square feet — an acre is 43,560 square feet, or 43.56 thousands, so 100 ÷ 43.56 = about 2.3 pounds per 1,000 square feet. This is the full chain in one problem: percent to fraction, AI rate to product rate, acre to 1,000-square-foot units. Each step is easy; the exam difficulty is doing all three in the right order without dropping a conversion.</p><h2>A checking routine that catches the traps</h2><p>Run these three checks on every AI problem, in the exam room and at the mixing tank. They take seconds and they catch the errors that actually happen.</p><div class="steps"><div class="step"><span class="n">1</span><b>Convert the percent first</b><p>Write 0.2% as 0.002 before any other arithmetic. Most AI errors are born in this step.</p></div><div class="step"><span class="n">2</span><b>Keep units attached</b><p>Pounds, ounces, gallons and fluid ounces travel with every number. A bare number is how 8 fluid ounces becomes 8 gallons.</p></div><div class="step"><span class="n">3</span><b>Sanity-check the size</b><p>AI is always less than product, and a dilute finished spray always needs less concentrate than the tank volume. If not, the decimal moved.</p></div></div><h2>How to drill this category</h2><p>Work the six problems again with the numbers covered, saying each conversion out loud: percent to fraction, AI to product or product to AI, then unit conversion last. Then mix this category with the area and coverage problems on the companion page, because real stems chain them — an area first, then a rate, then an AI cap. Inside PestPass, math questions sit inside the state tracks rather than in a separate silo, so drill them in <a href="https://pestpass.app/">the app</a> under your own state and credential, and use the <a href="/resources/pesticide-dilution-calculator/">dilution calculator</a> to check practice answers after you have worked them by hand.</p>
+<div class="card"><h3 style="margin:0 0 6px;font-size:18px">How this page was verified</h3><p style="margin:0">Factual claims on this page were checked against the primary and authoritative sources linked below — state rules, agency and EPA publications, product labels and university extension research — rather than written from memory or copied from another prep site. Content is maintained under the <a href="/editorial-standards/">PestPass editorial standards</a>; if you spot an error, <a href="/contact/">report it</a> and it will be checked against the source and corrected.</p></div>
+<h2>Sources</h2>
+<ul><li><a href="https://www.epa.gov/sites/default/files/2017-10/documents/chap-05-may-2012.pdf">Label Review Manual, Chapter 5: Ingredient Statement — U.S. EPA</a> — Ingredient statement lists each active ingredient as a percentage by weight; active plus other ingredients sum to 100 percent.</li><li><a href="https://extension.colostate.edu/resource/the-preparation-of-small-spray-quantities-of-pesticides/">Preparation of Small Spray Quantities of Pesticides — Colorado State University Extension</a> — Rate-per-volume versus rate-per-area mixing, calibration requirement, and liquid conversion factors.</li></ul>
+</article>
+<div class="cta"><h2 style="margin:0;color:#fff">Study free in PestPass</h2><p>4,700+ questions &middot; 2,200+ flashcards &middot; photo ID drills</p><a href="https://pestpass.app/">Open the free app</a></div>
+<h2>Common questions</h2>
+<div class="faq"><h3>How do I convert percent AI to pounds of AI?</h3><p>Divide the percent by 100 to get the fraction, then multiply by the product amount. A 25-pound bag at 0.2 percent AI contains 25 × 0.002 = 0.05 pound of AI.</p><h3>How much product do I need for a pounds-AI-per-acre rate?</h3><p>Divide the AI rate by the AI fraction. For 0.1 pound of AI per acre from a 2 percent product: 0.1 ÷ 0.02 = 5 pounds of product per acre.</p><h3>What does pounds AI per gallon mean?</h3><p>It states AI weight directly, so no percent conversion is needed. Needing 0.25 pound of AI from a 4-pounds-per-gallon concentrate means 0.25 ÷ 4 = 0.0625 gallon, or 8 fluid ounces.</p><h3>How does the dilution formula work?</h3><p>C1 × V1 = C2 × V2, with both volumes in the same unit. Diluting a 10 percent concentrate to 0.05 percent in 256 fluid ounces takes (0.05 × 256) ÷ 10 = 1.28 fluid ounces of concentrate.</p><h3>Why compare formulations by AI instead of product?</h3><p>Product rates mislead: 2 pounds of a 20 percent product delivers 0.4 pound of AI, while 6 pounds of a 5 percent product delivers 0.3 pound. Label maximums in pounds of AI add up across products.</p></div>
+<section class="related" aria-label="Related pages">
+<h2>Related pages</h2>
+<div class="res"><a class="rcard" href="/resources/pesticide-math-practice/"><span class="k">Exam math</span><h3>Pesticide Math Practice</h3><p>Dilutions, rates and area worked step by step.</p></a><a class="rcard" href="/resources/pesticide-dilution-calculator/"><span class="k">Exam math</span><h3>Pesticide Dilution Calculator</h3><p>Check tank-mix answers after working them by hand.</p></a><a class="rcard" href="/resources/area-and-coverage-math-practice/"><span class="k">Exam math</span><h3>Area and Coverage Math Practice</h3><p>Square feet, acres, bands and gallons per acre.</p></a><a class="rcard" href="/resources/how-to-read-a-pesticide-label/"><span class="k">Study guide</span><h3>How to Read a Pesticide Label</h3><p>Where the ingredient statement and rates live on the label.</p></a><a class="rcard" href="/resources/pest-control-glossary/"><span class="k">Study guide</span><h3>Pest Control Glossary: 65 IPM and Licensing Terms Defined</h3><p>65 pest control and IPM terms — REI, PHI, signal word, harborage, threshold, formulation and more — defined in…</p></a></div>
+</section>
+</main>
+<nav class="pages" aria-label="More PestPass pages"><div><b>More free practice pages:</b><br><a href="/about/">About &amp; Contact</a><a href="/resources/">Study Resources</a><a href="/pest-control-license-exam-practice-questions/">All practice questions</a><a href="/georgia-certified-operator-practice-test/">Georgia Certified Operator</a><a href="/georgia-registered-technician-exam/">Georgia Registered Technician</a><a href="/florida-certified-operator-exam-prep/">Florida Certified Operator</a><a href="/texas-certified-applicator-practice-test/">Texas Certified Applicator</a><a href="/north-carolina-certified-applicator-exam-prep/">North Carolina Certified Applicator</a></div></nav><footer>PestPass is a free study tool for pest control licensing exams. It is not affiliated with the North Carolina Department of Agriculture &amp; Consumer Services, the Georgia Department of Agriculture, the Georgia Structural Pest Control Commission, FDACS, the Texas Department of Agriculture, or any testing provider. Exam rules change — always confirm current requirements with your state regulator.<br><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/editorial-standards/">Editorial Standards</a> · <a href="/corrections/">Corrections</a><br>PestPass is an independent, unofficial study tool and is not affiliated with, endorsed by, or sponsored by any state agriculture department or licensing board.</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PestPass", "item": "https://pestpass.app/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://pestpass.app/resources/"}, {"@type": "ListItem", "position": 3, "name": "Active Ingredient Math Practice: Percent AI, Pounds AI and Dilutions", "item": "https://pestpass.app/resources/active-ingredient-math-practice/"}]}</script>
+</body>
+</html>

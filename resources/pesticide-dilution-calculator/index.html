@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesticide Dilution Calculator: Tank Mix, Percent Mix and Area Rates | PestPass</title>
+<meta name="description" content="Free pesticide dilution calculator with steps shown: concentrate for a tank mix, percent mix to ounces per gallon (×1.28), and product for an area at a label rate per 1,000 sq ft.">
+<link rel="canonical" href="https://pestpass.app/resources/pesticide-dilution-calculator/">
+<meta property="og:title" content="Pesticide Dilution Calculator: Tank Mix, Percent Mix and Area Rates | PestPass">
+<meta property="og:description" content="Free pesticide dilution calculator with steps shown: concentrate for a tank mix, percent mix to ounces per gallon (×1.28), and product for an area at a label rate per 1,000 sq ft.">
+<meta property="og:url" content="https://pestpass.app/resources/pesticide-dilution-calculator/">
+<meta property="og:image" content="https://pestpass.app/img/pesticide-math-knapsack-sprayer.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pesticide Dilution Calculator: Tank Mix, Percent Mix and Area Rates | PestPass">
+<meta name="twitter:description" content="Free pesticide dilution calculator with steps shown: concentrate for a tank mix, percent mix to ounces per gallon (×1.28), and product for an area at a label rate per 1,000 sq ft.">
+<meta name="twitter:image" content="https://pestpass.app/img/pesticide-math-knapsack-sprayer.webp">
+<meta property="og:type" content="article">
+<style>
+/* PestPass content pages — shared modern design system (2026-11-25 redesign) */
+:root{
+  --bg:#f6f7f4; --surface:#ffffff; --ink:#14231f; --mut:#5c6b64; --line:#e4e9e2;
+  --teal:#0f766e; --teald:#0b5a54; --deep:#072a34; --deep2:#0a3644; --gold:#f2b544;
+  --good:#e9f7f1; --goodline:#bfe6d6; --radius:18px;
+  --shadow:0 1px 2px rgba(7,42,52,.05),0 8px 24px -12px rgba(7,42,52,.18);
+  --shadow-lg:0 2px 4px rgba(7,42,52,.06),0 20px 44px -16px rgba(7,42,52,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teald)}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo img{width:34px;height:34px;border-radius:9px}
+.btn{background:var(--teal);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;display:inline-block;transition:transform .15s,background .15s}
+.btn:hover{background:var(--teald);transform:translateY(-1px)}
+.btn.big{padding:14px 26px;font-size:16.5px}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.hero{background:radial-gradient(120% 160% at 85% -20%,#14655a 0%,transparent 55%),linear-gradient(160deg,var(--deep) 0%,var(--deep2) 100%);color:#eafaf5}
+.hero .hin{max-width:880px;margin:0 auto;padding:46px 20px 40px}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em;color:#fff}
+.hero p.lede{font-size:18px;color:#bfe3d8;margin:0;max-width:62ch}
+.hero p.lede b{color:#fff}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(242,181,68,.12);border:1px solid rgba(242,181,68,.35);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:26px 0 4px}
+.hero .fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px}
+.hero .fact b{display:block;font-size:19px;color:#fff}
+.hero .fact span{color:#9fc9bb;font-size:13.5px}
+.stats{display:flex;margin-top:30px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;flex-wrap:wrap}
+.stat{padding-right:28px;margin-right:28px;border-right:1px solid rgba(255,255,255,.14)}
+.stat:last-child{border-right:none;margin-right:0;padding-right:0}
+.stat b{display:block;font-size:26px;color:#fff;letter-spacing:-.02em}
+.stat span{font-size:13.5px;color:#9fc9bb}
+main{max-width:880px;margin:0 auto;padding:14px 20px 10px}
+main.wide{max-width:1080px}
+h2{font-size:clamp(23px,3.4vw,29px);letter-spacing:-.02em;line-height:1.25;margin:36px 0 10px}
+h2:first-child{margin-top:22px}
+p.lede{font-size:18px;color:#333d4d}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.fact b{display:block;font-size:20px;color:var(--teald)}
+.fact span{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.track{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s}
+.track:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.track .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:999px;background:#e7f6f0;color:var(--teald);margin-bottom:10px}
+.track .tag.fl{background:#e8f1fb;color:#1d4f91}
+.track h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.track p{margin:0;color:var(--mut);font-size:14.5px}
+.track .go{display:inline-block;margin-top:12px;font-weight:700;color:var(--teald);font-size:14.5px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0}
+.res .rcard{display:block;background:linear-gradient(150deg,#ffffff,#f0f7f3);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s}
+a.rcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.res .k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.res h3{margin:6px 0 6px;font-size:18px}
+.res p{margin:0;color:var(--mut);font-size:14.5px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+.q .cat{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.q h3{margin:5px 0 10px;font-size:18px;line-height:1.4}
+.q ol{list-style:none;margin:0;padding:0}
+.q ol li{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;background:#fafbfa;font-size:15px}
+.ans{background:var(--good);border:1px solid var(--goodline);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+.ans b{color:var(--teald)}
+.cta{background:linear-gradient(150deg,var(--teal),var(--teald));border-radius:22px;color:#fff;padding:30px 24px;text-align:center;margin:36px 0 10px;box-shadow:var(--shadow-lg)}
+.cta h2{color:#fff;margin:0 0 6px}
+.cta a{background:#fff;color:var(--teald);padding:12px 24px;border-radius:999px;font-weight:800;text-decoration:none;display:inline-block;margin-top:12px}
+.cta p{margin:4px 0;color:#d8f3ea}
+.faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 22px 14px;box-shadow:var(--shadow);margin:16px 0}
+.faq h3{margin:16px 0 4px;font-size:16.5px}
+.faq p{color:#33473f;margin:0 0 6px}
+nav.pages{background:var(--surface);border-top:1px solid var(--line);padding:20px;margin-top:40px}
+nav.pages div{max-width:880px;margin:0 auto;line-height:2}
+nav.pages a{color:var(--teald);text-decoration:none;margin-right:16px;font-size:15px;white-space:nowrap;font-weight:600}
+nav.pages div{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}
+nav.pages div b{flex:0 0 100%}
+nav.pages a{margin-right:0;white-space:normal}
+
+nav.pages a:hover{text-decoration:underline}
+footer{max-width:880px;margin:0 auto;padding:16px 20px 36px;color:var(--mut);font-size:14px}
+article p{font-size:16.5px}
+article h2{font-size:24px}
+article li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#eef4f0}
+
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
+.fig figcaption{color:var(--mut);font-size:13.5px;margin-top:12px}
+.fig h3{margin:0 0 12px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.step{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
+.step b{display:block;font-size:15px;margin-bottom:4px}
+.step p{margin:0;font-size:13.5px;color:var(--mut)}
+.chipwrap{display:flex;flex-wrap:wrap;gap:10px}
+.wchip{background:#eef6f2;border:1.5px solid #bcd8cc;color:var(--deep);font-weight:700;font-size:14.5px;border-radius:999px;padding:9px 16px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+.cmp .col{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfdfb}
+.cmp .col h4{margin:0 0 10px;font-size:15px;color:var(--deep)}
+.cmp .row{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.cmp .row svg{flex:0 0 54px}
+.cmp .row p{margin:0;font-size:14px}
+.cmp .row b{color:var(--ink)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stage{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:center}
+.stage svg{width:84px;height:64px}
+.stage b{display:block;margin-top:8px;font-size:15px}
+.stage p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.boxn{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.boxn .k{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.boxn .v{font-size:16.5px;font-weight:700}
+.boxn p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+
+/* ===== v2 modern layer (2026-11-26) ===== */
+:root{--radius:20px;--shadow:0 2px 4px rgba(7,42,52,.05),0 16px 36px -14px rgba(7,42,52,.22);--shadow-lg:0 4px 8px rgba(7,42,52,.06),0 28px 56px -20px rgba(7,42,52,.30)}
+body{font-size:17px;line-height:1.65}
+main{padding-top:26px}
+h1{font-size:clamp(34px,5.4vw,50px)}
+h2{font-size:clamp(26px,3.8vw,33px);margin:44px 0 12px}
+.hero{background:radial-gradient(720px 340px at 88% -60px,rgba(242,181,68,.20),transparent 60%),radial-gradient(120% 160% at 85% -20%,#14655a 0%,transparent 55%),linear-gradient(160deg,var(--deep) 0%,var(--deep2) 100%)}
+.btn{box-shadow:0 6px 18px rgba(15,118,110,.25)}
+.cta{background:radial-gradient(500px 240px at 90% -40px,rgba(242,181,68,.28),transparent 60%),linear-gradient(150deg,var(--deep),var(--teald));padding:40px 28px}
+.cta a{background:var(--gold);color:#231a04}
+.cta a:hover{background:#ffc95e}
+.card,.rcard,.track,.sp{transition:transform .18s,box-shadow .18s}
+a.card:hover,.res a.rcard:hover,a.track:hover,a.sp:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+footer{background:var(--deep);color:#9db8ad;max-width:none;margin:26px 0 0;padding:36px max(20px,calc(50% - 440px)) 40px;text-align:center}
+footer a{color:var(--gold)}
+.photo{margin:22px 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{color:var(--mut);font-size:13.5px;padding:10px 16px 12px}
+.crumbs{font-size:.85rem;color:#5b6b72;margin:0 0 8px}.crumbs a{color:#0e6e6e;text-decoration:none;display:inline-block;padding:5px 2px}.crumbs a:hover{text-decoration:underline}.crumbs span{margin:0 .35em;color:#5c6b64}.hero{position:relative;overflow:hidden}.hero .slides{position:absolute;inset:0;z-index:0}.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero .scrim{position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,rgba(7,42,52,.93) 30%,rgba(7,42,52,.62) 62%,rgba(7,42,52,.28))}.hero>*{position:relative;z-index:1}.byline{font-size:13.5px;color:#9fc9bb;margin:10px 0 0;letter-spacing:.01em}
+.related{margin-top:6px}
+:focus-visible{outline:3px solid #0f766e;outline-offset:2px}.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#0b5a54;padding:10px 14px;border-radius:0 0 8px 0;font-weight:700;z-index:99}.skip:focus{left:0}
+.bars{margin:14px 0}
+.barrow{display:grid;grid-template-columns:minmax(130px,220px) 1fr 86px;gap:10px;align-items:center;margin:7px 0;font-size:14.5px}
+.barrow .bl{font-weight:600}
+.bartrack{background:#e7eee9;border-radius:999px;height:16px;overflow:hidden}
+.barfill{height:100%;background:linear-gradient(90deg,var(--teal),#14a08a);border-radius:999px}
+.barfill.gold{background:linear-gradient(90deg,#d99a26,var(--gold))}
+.barrow .bv{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.barrow{grid-template-columns:110px 1fr 70px;font-size:13px}}
+.tblwrap{overflow-x:auto;margin:14px 0}
+.tblwrap table{margin:0;min-width:560px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:18px 0;box-shadow:var(--shadow)}
+.calc h3{margin:0 0 4px;font-size:19px}
+.calc .sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.calc .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.calc label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+.calc input,.calc select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;background:#fbfdfb;color:var(--ink)}
+.calc input:focus,.calc select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.calc .out{background:var(--good);border:1px solid var(--goodline);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:16px}
+.calc .out b.big{font-size:22px;color:var(--teald)}
+.calc .steps{margin:10px 0 0;padding-left:20px;color:#33473f;font-size:15px}
+.calc .err{background:#fdf0ec;border:1px solid #f2c4b3;color:#8a3b1d;border-radius:12px;padding:12px 14px;margin-top:16px;display:none}
+.preset{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.preset button{background:#eef6f2;border:1.5px solid #bcd8cc;color:var(--deep);font-weight:700;font-size:13.5px;border-radius:999px;padding:7px 13px;cursor:pointer}
+.preset button:hover{background:#e0f0e7}
+.method{background:#f4f8f5;border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin:18px 0}
+.method h3{margin:0 0 8px}
+.snapshot{background:linear-gradient(150deg,#ffffff,#f0f7f3);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
+.snapshot h2{margin:0 0 8px;font-size:22px}
+/*pp-a11y-r4*/main p a:not(.btn),main li a:not(.btn),.card p a:not(.btn){text-decoration:underline;text-underline-offset:2px}nav.pages a,footer a{display:inline-block;padding-top:6px;padding-bottom:6px;min-height:24px}.btn,.logo{min-height:44px}.vthumb:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pesticide Dilution Calculator", "description": "Free pesticide dilution calculator with steps shown: concentrate for a tank mix, percent mix to ounces per gallon (\u00d71.28), and product for an area at a label rate per 1,000 sq ft.", "image": "https://pestpass.app/img/pesticide-math-knapsack-sprayer.webp", "author": {"@type": "Organization", "name": "PestPass"}, "publisher": {"@type": "Organization", "name": "PestPass"}, "mainEntityOfPage": "https://pestpass.app/resources/pesticide-dilution-calculator/", "dateModified": "2026-12-17", "datePublished": "2026-12-17"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much concentrate goes in a tank at 0.5 oz per gallon?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the rate by the tank size: 0.5 fl oz per gallon in a 2-gallon sprayer is 1 fl oz total; in a 50-gallon tank at 1 oz per gallon it is 50 fl oz. The first calculator on this page does this scaling with the steps shown."}}, {"@type": "Question", "name": "How do I convert a percent mix to ounces per gallon?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the percent by 1.28, because 1% of a 128-fl-oz gallon is 1.28 fl oz. A 0.06% finished spray needs about 0.077 fl oz per gallon; a 0.5% mix needs 0.64 fl oz per gallon."}}, {"@type": "Question", "name": "How much product treats 2,000 sq ft at 0.5 fl oz per 1,000 sq ft?", "acceptedAnswer": {"@type": "Answer", "text": "Convert the job to label units first: 2,000 \u00f7 1,000 = 2 label-units. Then 0.5 \u00d7 2 = 1 fl oz of product, carried in 2 gallons at a 1-gallon-per-1,000-sq-ft carrier volume."}}, {"@type": "Question", "name": "Can I mix stronger than the label if the infestation is severe?", "acceptedAnswer": {"@type": "Answer", "text": "No. The label rate is a legal maximum as well as a direction; mixing at double strength is a label violation. Compare your planned rate with the label maximum and any annual maximum before mixing."}}, {"@type": "Question", "name": "Does the exam test this kind of math?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 112 math-flagged questions sit inside the PestPass bank's science categories, and dilution and rate problems are the most repeated type. The method on this page (convert to label units, scale the ratio) is the method the worked explanations use."}}]}</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830784435507158" crossorigin="anonymous"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="logo" href="https://pestpass.app/"><img src="https://pestpass.app/pp-tile-96.png" alt="PestPass home" width="96" height="96" decoding="async">PestPass</a><a class="btn" href="https://pestpass.app/">Open the free app</a></header>
+<div class="hero"><div class="slides"><img fetchpriority="high" src="../../img/pesticide-math-knapsack-sprayer.webp" alt="" aria-hidden="true" width="1200" height="900" decoding="async"></div><div class="scrim"></div><div class="hin"><span class="eyebrow">Free calculator</span><h1>Pesticide Dilution Calculator</h1><p class="byline">By PestPass &middot; Last reviewed December 2026</p>
+<p class="lede">Three mix calculations, worked the way the exam expects: <b>tank concentrate, percent mix, and product for an area</b> — each with the steps shown so the method sticks, not just the answer.</p></div></div>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://pestpass.app/">PestPass</a><span>›</span><a href="https://pestpass.app/resources/">Resources</a><span>›</span><span aria-current="page">Pesticide Dilution Calculator</span></nav>
+<figure class="photo"><img loading="lazy" src="../../img/pesticide-math-knapsack-sprayer.webp" alt="A motorized knapsack sprayer with a white tank, red cap and long spray wand resting on a black plastic pallet." width="1200" height="900" decoding="async" fetchpriority="high"><figcaption>Every mix calculation starts with the tank: know its true capacity and measure the concentrate against it. Photo: 玄史生 / Wikimedia Commons, CC0.</figcaption></figure>
+<article>
+
+<h2>What this calculator does</h2>
+<p>Almost every pesticide mix problem — on the licensing exam and on the truck — is one of three shapes: a label rate in ounces per gallon scaled to your tank, a percent mix converted to ounces, or a label rate per 1,000 square feet scaled to the job. This page does all three, and shows every step the way the exam expects you to work it, so the calculator teaches the method instead of replacing it. There are 112 math-flagged questions in the PestPass bank, and dilutions are the single most repeated type: if you can work these three shapes without hesitating, you have covered the core of exam math.</p>
+<div class="calc" id="calc-tank">
+<h3>1. Concentrate for a tank mix</h3>
+<p class="sub">Label says ounces per gallon; you need ounces for the whole tank.</p>
+<div class="preset"><button type="button" data-preset="tank1">Example: 0.5 oz/gal in a 2-gal sprayer</button><button type="button" data-preset="tank2">Example: 1 oz/gal in a 50-gal tank</button></div>
+<div class="fields">
+<div><label for="rateOz">Label rate (fl oz per gallon)</label><input id="rateOz" type="number" inputmode="decimal" min="0" step="any" value="0.5"></div>
+<div><label for="tankGal">Tank size (gallons of finished spray)</label><input id="tankGal" type="number" inputmode="decimal" min="0" step="any" value="2"></div>
+</div>
+<div class="out" id="tankOut" aria-live="polite"></div>
+<div class="err" id="tankErr">Enter a rate and tank size greater than zero.</div>
+</div>
+<h2>How the tank-mix math works</h2>
+<p>The label rate is a ratio: so much concentrate riding in each gallon of finished spray. Scaling a ratio is one multiplication — rate per gallon times gallons in the tank. The exam trap is never the multiplication; it is mixing up which number is the rate and which is the tank, or answering in gallons when the question asked for ounces. Write the units beside every number, exactly as the steps above do, and the trap disappears. The same shape covers a 1-gallon hand sprayer and a 100-gallon rig; only the tank number changes.</p>
+<div class="calc" id="calc-pct">
+<h3>2. Percent mix to ounces per gallon</h3>
+<p class="sub">Labels and exam questions that state a finished-spray percentage, converted to a measure you can pour.</p>
+<div class="preset"><button type="button" data-preset="pct1">Example: 0.06% finished spray</button><button type="button" data-preset="pct2">Example: 0.5% in a 3-gal tank</button></div>
+<div class="fields">
+<div><label for="pct">Finished-spray concentration (%)</label><input id="pct" type="number" inputmode="decimal" min="0" step="any" value="0.06"></div>
+<div><label for="pctTank">Tank size (gallons, optional)</label><input id="pctTank" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
+</div>
+<div class="out" id="pctOut" aria-live="polite"></div>
+<div class="err" id="pctErr">Enter a percentage greater than zero.</div>
+</div>
+<h2>Why 1.28 is the number to remember</h2>
+<p>A gallon holds 128 fluid ounces, so one percent of a gallon is 1.28 fluid ounces. That single fact converts any percent mix into ounces per gallon: multiply the percent by 1.28. A 0.06% finished spray needs 0.06 × 1.28 ≈ 0.077 fl oz per gallon; a 0.5% mix needs 0.64 fl oz per gallon. Exam questions love this conversion because it looks like chemistry and is really just the definition of percent applied to a gallon. Note what it does not do: it converts a finished-spray percentage, not the concentrate's own strength — if a label states a dilution ratio instead, use the tank-mix calculator above with the label's ounces-per-gallon figure.</p>
+<div class="calc" id="calc-area">
+<h3>3. Product for an area at a label rate</h3>
+<p class="sub">Label rate per 1,000 sq ft, scaled to the job — plus the water to carry it.</p>
+<div class="preset"><button type="button" data-preset="area1">Example: 0.5 fl oz/1,000 sq ft over 2,000 sq ft</button><button type="button" data-preset="area2">Example: 1 fl oz/1,000 sq ft over 10,000 sq ft</button></div>
+<div class="fields">
+<div><label for="areaRate">Label rate (fl oz per 1,000 sq ft)</label><input id="areaRate" type="number" inputmode="decimal" min="0" step="any" value="0.5"></div>
+<div><label for="areaSqft">Area to treat (sq ft)</label><input id="areaSqft" type="number" inputmode="decimal" min="0" step="any" value="2000"></div>
+<div><label for="carrier">Carrier volume (gal per 1,000 sq ft)</label><input id="carrier" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
+</div>
+<div class="out" id="areaOut" aria-live="polite"></div>
+<div class="err" id="areaErr">Enter a rate, area and carrier volume greater than zero.</div>
+</div>
+<h2>Convert to the label's units first — always</h2>
+<p>Area problems are where good applicators produce wrong answers, and the failure is almost always units. The label speaks in thousands of square feet; the job arrives as a perimeter, a lawn, a warehouse floor. The reliable sequence is the one the steps above follow: divide the job area by 1,000 to get how many label-units it contains, then multiply by the label rate. Two thousand square feet is two label-units, so at 0.5 fl oz per unit the job needs 1 fl oz — no memorized formula, just the ratio scaled. The carrier volume works the same way and answers the second question every mix raises: how much finished spray you will actually carry.</p>
+<h2>Checking your work against the label maximum</h2>
+<p>A calculator gives you a number; the label decides whether that number is legal. Before mixing, compare the rate you are about to apply with the label's maximum rate and any annual maximum — the same check the exam tests when it asks what rate was actually applied. Work it in reverse when needed: total product divided by area in thousands of square feet is the applied rate per 1,000 sq ft, and if that figure beats the label maximum, the application is over the label no matter how carefully it was mixed. Mixing at double strength because an infestation looks severe is a label violation, not a judgment call.</p>
+<h2>How this maps to the exam</h2>
+<p>Math questions are woven through the science categories rather than fenced into a math section — 22 in General Knowledge, 22 in Lawn &amp; Ornamental, 18 in HPC and 17 in WDO in the PestPass bank. They arrive dressed as label questions, so the skill being tested is translation before calculation: find the rate, find the job size, convert to the label's units, scale the ratio. Practice the three shapes on this page until the translation is automatic, then drill them under time pressure in <a href="https://pestpass.app/">the free app</a>, where a calculator is available on math questions and explanations use this same step format. For the worked-example version of this material, see <a href="/resources/pesticide-math-practice/">Pesticide Math Practice</a>; for output, speed and coverage, use the <a href="/resources/spray-coverage-calculator/">spray coverage calculator</a>.</p>
+<h2>Sources &amp; official references</h2>
+<ul><li><a href="https://www.epa.gov/pesticide-labels/introduction-pesticide-labels">EPA — Introduction to Pesticide Labels</a> — How label rates and directions are structured; the label is the law for every mix.</li><li><a href="https://npic.orst.edu/health/readlabel.html">NPIC — Reading the Pesticide Label</a> — Plain-language guide to the label sections these calculations come from.</li></ul>
+<script>
+
+function ppNum(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?null:v;}
+function ppFmt(x,d){if(x===null||!isFinite(x))return '—';var s=x.toFixed(d===undefined?2:d);if(s.indexOf('.')>-1)s=s.replace(/0+$/,'').replace(/\.$/,'');return s;}
+function ppShow(outId,errId,html){var o=document.getElementById(outId),e=document.getElementById(errId);if(html){o.innerHTML=html;o.style.display='block';e.style.display='none';}else{o.style.display='none';e.style.display='block';}}
+
+function calcTank(){
+  var r=ppNum('rateOz'),t=ppNum('tankGal');
+  if(r===null||t===null||r<=0||t<=0){ppShow('tankOut','tankErr',null);return;}
+  var oz=r*t;
+  ppShow('tankOut','tankErr','<b class="big">'+ppFmt(oz)+' fl oz</b> of concentrate for '+ppFmt(t)+' gallon(s) of finished spray.'+
+   '<ol class="steps"><li>Label rate: '+ppFmt(r)+' fl oz in every gallon.</li><li>Scale the ratio: '+ppFmt(r)+' × '+ppFmt(t)+' gal = '+ppFmt(oz)+' fl oz.</li><li>Fill the tank partway, add the concentrate, then top up to '+ppFmt(t)+' gal and agitate.</li></ol>');
+}
+function calcPct(){
+  var p=ppNum('pct'),t=ppNum('pctTank');
+  if(p===null||p<=0){ppShow('pctOut','pctErr',null);return;}
+  var perGal=p*1.28, html='<b class="big">'+ppFmt(perGal,3)+' fl oz per gallon</b> for a '+ppFmt(p)+'% finished spray.';
+  var steps='<li>One gallon = 128 fl oz, so 1% of a gallon = 1.28 fl oz.</li><li>'+ppFmt(p)+'% × 1.28 = '+ppFmt(perGal,3)+' fl oz per gallon.</li>';
+  if(t!==null&&t>0&&t!==1){steps+='<li>For '+ppFmt(t)+' gallons: '+ppFmt(perGal,3)+' × '+ppFmt(t)+' = '+ppFmt(perGal*t,3)+' fl oz total.</li>';}
+  ppShow('pctOut','pctErr',html+'<ol class="steps">'+steps+'</ol>');
+}
+function calcArea(){
+  var r=ppNum('areaRate'),a=ppNum('areaSqft'),c=ppNum('carrier');
+  if(r===null||a===null||c===null||r<=0||a<=0||c<=0){ppShow('areaOut','areaErr',null);return;}
+  var units=a/1000, prod=r*units, water=c*units;
+  ppShow('areaOut','areaErr','<b class="big">'+ppFmt(prod)+' fl oz</b> of product in <b class="big">'+ppFmt(water)+' gallon(s)</b> of finished spray.'+
+   '<ol class="steps"><li>Convert the job to label units: '+ppFmt(a,0)+' sq ft ÷ 1,000 = '+ppFmt(units)+' label-units.</li><li>Product: '+ppFmt(r)+' fl oz × '+ppFmt(units)+' = '+ppFmt(prod)+' fl oz.</li><li>Carrier: '+ppFmt(c)+' gal × '+ppFmt(units)+' = '+ppFmt(water)+' gal of finished spray.</li><li>Check the rate against the label maximum before mixing.</li></ol>');
+}
+function setVal(id,v){document.getElementById(id).value=v;}
+var PRESETS={tank1:function(){setVal('rateOz',0.5);setVal('tankGal',2);calcTank();},
+ tank2:function(){setVal('rateOz',1);setVal('tankGal',50);calcTank();},
+ pct1:function(){setVal('pct',0.06);setVal('pctTank',1);calcPct();},
+ pct2:function(){setVal('pct',0.5);setVal('pctTank',3);calcPct();},
+ area1:function(){setVal('areaRate',0.5);setVal('areaSqft',2000);setVal('carrier',1);calcArea();},
+ area2:function(){setVal('areaRate',1);setVal('areaSqft',10000);setVal('carrier',1);calcArea();}};
+document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){PRESETS[b.getAttribute('data-preset')]();});});
+['rateOz','tankGal'].forEach(function(id){document.getElementById(id).addEventListener('input',calcTank);});
+['pct','pctTank'].forEach(function(id){document.getElementById(id).addEventListener('input',calcPct);});
+['areaRate','areaSqft','carrier'].forEach(function(id){document.getElementById(id).addEventListener('input',calcArea);});
+calcTank();calcPct();calcArea();
+</script>
+
+</article>
+<div class="cta"><h2 style="margin:0;color:#fff">Study free in PestPass</h2><p>4,700+ questions &middot; 2,200+ flashcards &middot; photo ID drills</p><a href="https://pestpass.app/">Open the free app</a></div>
+<h2>Common questions</h2>
+<div class="faq"><h3>How much concentrate goes in a tank at 0.5 oz per gallon?</h3><p>Multiply the rate by the tank size: 0.5 fl oz per gallon in a 2-gallon sprayer is 1 fl oz total; in a 50-gallon tank at 1 oz per gallon it is 50 fl oz. The first calculator on this page does this scaling with the steps shown.</p><h3>How do I convert a percent mix to ounces per gallon?</h3><p>Multiply the percent by 1.28, because 1% of a 128-fl-oz gallon is 1.28 fl oz. A 0.06% finished spray needs about 0.077 fl oz per gallon; a 0.5% mix needs 0.64 fl oz per gallon.</p><h3>How much product treats 2,000 sq ft at 0.5 fl oz per 1,000 sq ft?</h3><p>Convert the job to label units first: 2,000 ÷ 1,000 = 2 label-units. Then 0.5 × 2 = 1 fl oz of product, carried in 2 gallons at a 1-gallon-per-1,000-sq-ft carrier volume.</p><h3>Can I mix stronger than the label if the infestation is severe?</h3><p>No. The label rate is a legal maximum as well as a direction; mixing at double strength is a label violation. Compare your planned rate with the label maximum and any annual maximum before mixing.</p><h3>Does the exam test this kind of math?</h3><p>Yes — 112 math-flagged questions sit inside the PestPass bank's science categories, and dilution and rate problems are the most repeated type. The method on this page (convert to label units, scale the ratio) is the method the worked explanations use.</p></div>
+<section class="related" aria-label="Related pages">
+<h2>Related pages</h2>
+<div class="res"><a class="rcard" href="/resources/spray-coverage-calculator/"><span class="k">Calculator</span><h3>Spray Coverage Calculator</h3><p>Area, output, speed and tank counts for a spray job, steps shown.</p></a><a class="rcard" href="/resources/pesticide-math-practice/"><span class="k">Study guide</span><h3>Pesticide Math Practice</h3><p>Five standard problems worked step by step in exam format.</p></a><a class="rcard" href="/resources/sprayer-calibration-guide/"><span class="k">Guide</span><h3>Sprayer Calibration Guide</h3><p>Output, speed and nozzle math that make rates real.</p></a><a class="rcard" href="/resources/how-to-read-a-pesticide-label/"><span class="k">Study guide</span><h3>How to Read a Pesticide Label</h3><p>Signal words, PPE, directions and the rate sections these calculations come from.</p></a><a class="rcard" href="/resources/exam-topic-weight-analysis/"><span class="k">Data</span><h3>Exam Topic-Weight Analysis</h3><p>Where the 112 math questions sit across states and categories.</p></a></div>
+</section>
+</main>
+<nav class="pages" aria-label="More PestPass pages"><div><b>More free practice pages:</b><br><a href="/about/">About &amp; Contact</a><a href="/resources/">Study Resources</a><a href="/pest-control-license-exam-practice-questions/">All practice questions</a><a href="/georgia-certified-operator-practice-test/">Georgia Certified Operator</a><a href="/georgia-registered-technician-exam/">Georgia Registered Technician</a><a href="/florida-certified-operator-exam-prep/">Florida Certified Operator</a><a href="/texas-certified-applicator-practice-test/">Texas Certified Applicator</a><a href="/north-carolina-certified-applicator-exam-prep/">North Carolina Certified Applicator</a></div></nav>
+<footer>PestPass is a free study tool for pest control licensing exams. It is not affiliated with the North Carolina Department of Agriculture &amp; Consumer Services, the Georgia Department of Agriculture, the Georgia Structural Pest Control Commission, FDACS, the Texas Department of Agriculture, or any testing provider. Exam rules change — always confirm current requirements with your state regulator.<br><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/editorial-standards/">Editorial Standards</a> · <a href="/corrections/">Corrections</a><br>PestPass is an independent, unofficial study tool and is not affiliated with, endorsed by, or sponsored by any state agriculture department or licensing board.</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PestPass", "item": "https://pestpass.app/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://pestpass.app/resources/"}, {"@type": "ListItem", "position": 3, "name": "Pesticide Dilution Calculator", "item": "https://pestpass.app/resources/pesticide-dilution-calculator/"}]}</script>
+</body>
+</html>
