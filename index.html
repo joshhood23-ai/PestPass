@@ -2655,6 +2655,19 @@ body:not(.light-mode) .pp-landing-nav a:hover{color:#5fd3c4;}
 .pp-landing-state:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.65);}
 .pp-landing-state:active{transform:scale(.98);}
 .pp-landing-states.pp-pick-attn .pp-landing-state{border-color:var(--lp-gold);box-shadow:0 0 0 2px rgba(242,181,68,.45);}
+.pp-landing-creds{display:none;max-width:640px;margin-bottom:12px;}
+.pp-landing-creds.open{display:grid;gap:10px;}
+.pp-landing-cred{text-align:left;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.07);color:#fff;font-family:inherit;cursor:pointer;padding:14px 16px;transition:background .15s,border-color .15s,transform .15s;width:100%;}
+.pp-landing-cred:hover{background:rgba(255,255,255,.14);border-color:var(--lp-gold);}
+.pp-landing-cred:active{transform:scale(.99);}
+.pp-landing-cred b{display:block;font-size:17px;font-weight:800;}
+.pp-landing-cred span{display:block;font-size:13.5px;color:#bfe3d8;margin-top:2px;line-height:1.45;}
+.pp-landing-credback{background:none;border:none;color:#bfe3d8;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:6px 2px;text-align:left;}
+.pp-landing-credback:hover{color:#fff;text-decoration:underline;}
+.exam-facts{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0 2px;padding:10px 14px;border:1px solid var(--border,rgba(128,128,128,.25));border-radius:12px;font-size:12.5px;color:var(--text2);line-height:1.5;}
+.exam-facts b{color:var(--text);font-weight:700;}
+.exam-facts a{color:var(--c-gen,#4ec9e1);font-weight:700;text-decoration:none;}
+.exam-facts a:hover{text-decoration:underline;}
 .pp-landing-pick.pp-pick-attn{color:var(--lp-gold);}
 .pp-landing-cta{display:block;width:100%;max-width:640px;min-height:56px;border:none;border-radius:999px;background:var(--lp-gold);color:#231a04;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;padding:14px 26px;box-shadow:0 10px 24px rgba(242,181,68,.28);transition:background .15s,transform .15s;}
 .pp-landing-cta:hover{background:#ffc95e;transform:translateY(-1px);}
@@ -2765,6 +2778,14 @@ body:not(.light-mode) .pp-landing-readgrid .go{color:#5fd3c4;}
 /* ── Hero — hidden after first visit ── */
 
 body.has-activity .hero{display:none;}
+/* First session (retention audit 2026-12-17): don't ask for a share
+   before the user has studied anything — the card returns once there
+   is activity, when the ask has something behind it. */
+body:not(.has-activity) #home-share{display:none !important;}
+/* First-session track hint: the default track is chosen silently, so
+   say what the switcher does until the user has activity. */
+.track-hint{display:none;font-size:11.5px;line-height:1.45;color:var(--text2);margin:8px 2px 0;}
+body:not(.has-activity) .track-hint{display:block;}
 body.has-activity .hero-compact{
   display:flex;align-items:center;justify-content:space-between;
   background:linear-gradient(165deg, var(--surface) 0%, var(--bg2) 100%);
@@ -3517,25 +3538,35 @@ var safeLS = (function(){
 
   function get(key){
     var k = nsKey(key);
+    // Memory overlay first: it holds values whose persistent write failed
+    // (quota/blocked) earlier this session — they are the newest copy.
+    if(Object.prototype.hasOwnProperty.call(memory, k)) return memory[k];
     if(available){
       try{ return window.localStorage.getItem(k); }catch(e){ available = false; }
     }
-    return Object.prototype.hasOwnProperty.call(memory, k) ? memory[k] : null;
+    return null;
   }
   function set(key, value){
     var k = nsKey(key);
     var str = String(value);
     if(available){
-      try{ window.localStorage.setItem(k, str); return; }catch(e){ available = false; }
+      try{ window.localStorage.setItem(k, str); delete memory[k]; return; }
+      catch(e){
+        // Quota-full or transient block: keep the value in the memory
+        // overlay and KEEP reading/writing the real store. Flipping
+        // `available` off here hid every saved key for the rest of the
+        // session — progress looked wiped until the next reload.
+        memory[k] = str; return;
+      }
     }
     memory[k] = str;
   }
   function remove(key){
     var k = nsKey(key);
-    if(available){
-      try{ window.localStorage.removeItem(k); return; }catch(e){ available = false; }
-    }
     delete memory[k];
+    if(available){
+      try{ window.localStorage.removeItem(k); return; }catch(e){ /* keep available; read path tolerates */ }
+    }
   }
   // Clears ONLY the active account's namespaced progress — used by
   // "Reset Progress". Other accounts on the device and shared device
@@ -3629,6 +3660,57 @@ window.shuffleInPlace = function(a){
   }
   return a;
 };
+// ── Unseen-first sampling (retention audit 2026-12-17) ──────────────
+// No seen-exclusion meant small pools repeated fast (Blitz ~3 rounds,
+// mocks where pool \u2248 sitting). ppOrder/ppSample deal unseen questions
+// first (shuffled), then least-recently-seen; seen stamps live in the
+// existing per-state\u00d7track storage (trackKey('seenQ'), {id:ts}), are
+// pruned to the newest 4000, and every write is quota-safe. Dealt =
+// seen. Pools still fill from seen questions when unseen runs out.
+window.ppSeenLoad = function(){
+  try{ return JSON.parse(safeLS.getItem(trackKey('seenQ')) || '{}') || {}; }catch(e){ return {}; }
+};
+window.ppSeenMark = function(items){
+  try{
+    var db = window.ppSeenLoad(), changed = false;
+    // Monotonic stamp: deals inside one millisecond must still order.
+    window._ppSeenSeq = Math.max(window._ppSeenSeq || 0, Date.now() * 1000);
+    (items || []).forEach(function(q, idx){
+      var id = q && (q.id || q.s);
+      if(id){ db[id] = ++window._ppSeenSeq; changed = true; }
+    });
+    if(!changed) return;
+    var keys = Object.keys(db);
+    if(keys.length > 4000){
+      keys.sort(function(a,b){ return db[a] - db[b]; });
+      keys.slice(0, keys.length - 4000).forEach(function(k){ delete db[k]; });
+    }
+    safeLS.setItem(trackKey('seenQ'), JSON.stringify(db));
+  }catch(e){}
+};
+window.ppOrder = function(pool){
+  var arr = (pool || []).slice();
+  if(arr.length < 2) return arr;
+  var seen = {};
+  try{ seen = window.ppSeenLoad(); }catch(e){}
+  var unseen = [], rest = [];
+  arr.forEach(function(q){
+    var id = q && (q.id || q.s);
+    if(id && seen[id]) rest.push(q); else unseen.push(q);
+  });
+  shuffleInPlace(unseen);
+  rest.sort(function(a,b){
+    var d = (seen[a.id || a.s] || 0) - (seen[b.id || b.s] || 0);
+    return d !== 0 ? d : (Math.random() - 0.5);
+  });
+  return unseen.concat(rest);
+};
+window.ppSample = function(pool, count){
+  var ordered = window.ppOrder(pool);
+  var dealt = ordered.slice(0, Math.min(count, ordered.length));
+  window.ppSeenMark(dealt);
+  return dealt;
+};
 </script>
 
 <script>
@@ -3662,7 +3744,8 @@ if('serviceWorker' in navigator){
     t.id = 'pp-update-toast';
     t.setAttribute('role', 'status');
     // Static strings only — no user data, nothing to escape.
-    t.innerHTML = '<span>New version available</span><button type="button" id="pp-update-btn">Refresh</button>';
+    t.innerHTML = '<span>New version available</span><button type="button" id="pp-update-btn">Refresh</button>'
+      + '<button type="button" id="pp-update-dismiss" aria-label="Dismiss update notice" style="background:none;border:0;color:#9fb3c8;font-size:18px;line-height:1;padding:6px 4px;cursor:pointer;">\u00d7</button>';
     document.body.appendChild(t);
     document.getElementById('pp-update-btn').addEventListener('click', function(){
       var btn = document.getElementById('pp-update-btn');
@@ -3671,6 +3754,13 @@ if('serviceWorker' in navigator){
       try{ if(worker) worker.postMessage({type:'SKIP_WAITING'}); }catch(e){}
       // Small delay so the waiting worker can activate before the reload.
       setTimeout(function(){ window.location.reload(); }, 350);
+    });
+    document.getElementById('pp-update-dismiss').addEventListener('click', function(){
+      // Snooze for this page load only — ppUpdateToastShown stays true so
+      // it cannot reappear mid-session; a still-waiting worker re-offers
+      // the refresh on the next launch.
+      t.classList.remove('show');
+      setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 350);
     });
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ t.classList.add('show'); }); });
   }
@@ -3947,11 +4037,12 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
         </div>
         <p class="pp-landing-pick">Pick your state to start</p>
         <div class="pp-landing-states">
-          <button type="button" class="pp-landing-state" onclick="ppLandingEnter('ga')">Georgia</button>
-          <button type="button" class="pp-landing-state" onclick="ppLandingEnter('fl')">Florida</button>
-          <button type="button" class="pp-landing-state" onclick="ppLandingEnter('tx')">Texas</button>
-          <button type="button" class="pp-landing-state" onclick="ppLandingEnter('nc')">North Carolina</button>
+          <button type="button" class="pp-landing-state" onclick="ppLandingPickState('ga')">Georgia</button>
+          <button type="button" class="pp-landing-state" onclick="ppLandingPickState('fl')">Florida</button>
+          <button type="button" class="pp-landing-state" onclick="ppLandingPickState('tx')">Texas</button>
+          <button type="button" class="pp-landing-state" onclick="ppLandingPickState('nc')">North Carolina</button>
         </div>
+        <div class="pp-landing-creds" id="pp-landing-creds" aria-live="polite"></div>
         <button type="button" class="pp-landing-cta" onclick="ppLandingEnter()">Start studying free</button>
         <p class="pp-landing-free">The PestPass app and its core study tools are free &mdash; no account, no sign-up. Optional printable cram sheets are available for purchase.</p>
       </div>
@@ -4093,7 +4184,55 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
   // state buttons instead of silently defaulting to Georgia. Entering marks
   // the landing (and the first-run tutorial — the landing replaces it as
   // the first gate; it stays replayable from the menu) as seen.
-  window.ppLandingEnter = function(state){
+  // Credential pick-step (retention audit 2026-12-17): state alone used
+  // to silently choose a credential — entry-level FL ID Cardholders and
+  // NC Registered Technicians landed on operator difficulty, GA operator
+  // aspirants on Registered Employee. After the state tap, show that
+  // state's credentials as big options with a one-line who-it's-for.
+  var PP_CREDS = {
+    ga: [['rt','Registered Employee','Starting out \u2014 the entry-level Georgia registration exam.'],
+         ['co','Certified Operator','Running the business \u2014 the Georgia operator exam (HPC/WDO).'],
+         ['dnr','DNR Nuisance Wildlife','Trapping and nuisance-wildlife control work.'],
+         ['mosq','Mosquito Control','Category 41 mosquito work.'],
+         ['lno','Lawn & Ornamental','Category 24 turf and ornamental work.']],
+    fl: [['rt','ID Cardholder','Starting out \u2014 Florida training credential, no state exam.'],
+         ['co','Certified Operator','The Florida operator exam, by category (incl. Lawn & Ornamental, WDO, fumigation).'],
+         ['mosq','Mosquito Control','Florida public-health mosquito work (Chapter 388).']],
+    tx: [['rt','Technician','Starting out \u2014 the Texas technician exam, by category.'],
+         ['co','Certified Applicator','The Texas applicator exam \u2014 General Standards plus your category.'],
+         ['agph','Ag Public Health','TDA Category 12 \u2014 government/district mosquito work.']],
+    nc: [['rt','Registered Technician','Starting out \u2014 North Carolina training credential, no state exam.'],
+         ['co','Certified Applicator','The NC applicator exam \u2014 Core plus Phase P, W or F.']]
+  };
+  var PP_STATE_NAMES = { ga:'Georgia', fl:'Florida', tx:'Texas', nc:'North Carolina' };
+  window.ppLandingPickState = function(state){
+    var creds = PP_CREDS[state];
+    if(!creds){ window.ppLandingEnter(state); return; }
+    var pickEl = document.querySelector('.pp-landing-pick');
+    var statesEl = document.querySelector('.pp-landing-states');
+    var box = document.getElementById('pp-landing-creds');
+    if(!box){ window.ppLandingEnter(state); return; }
+    if(pickEl) pickEl.textContent = 'Which ' + PP_STATE_NAMES[state] + ' credential are you studying for?';
+    if(statesEl) statesEl.style.display = 'none';
+    var html = '';
+    creds.forEach(function(c){
+      html += '<button type="button" class="pp-landing-cred" onclick="ppLandingEnter(\'' + state + '\',\'' + c[0] + '\')"><b>' + c[1] + '</b><span>' + c[2] + '</span></button>';
+    });
+    html += '<button type="button" class="pp-landing-credback" onclick="ppLandingBackToStates()">&larr; Different state</button>';
+    box.innerHTML = html;
+    box.classList.add('open');
+    var first = box.querySelector('.pp-landing-cred');
+    if(first && first.focus) first.focus();
+  };
+  window.ppLandingBackToStates = function(){
+    var pickEl = document.querySelector('.pp-landing-pick');
+    var statesEl = document.querySelector('.pp-landing-states');
+    var box = document.getElementById('pp-landing-creds');
+    if(pickEl) pickEl.textContent = 'Pick your state to start';
+    if(statesEl) statesEl.style.display = '';
+    if(box){ box.classList.remove('open'); box.innerHTML = ''; }
+  };
+  window.ppLandingEnter = function(state, track){
     // Gold CTA / back button with no state argument: a returning user
     // (saved state, or previewing via the reopened landing) enters their
     // saved state. A fresh visitor with NO saved state must pick one —
@@ -4121,6 +4260,9 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
     if(el){ el.classList.remove('pp-landing-open'); el.classList.remove('pp-landing-reopened'); }
     window.__ppLanding.show = false;
     try{
+      // Credential pick writes the track BEFORE the state, so
+      // setExamState's implicit-level preservation can't override it.
+      if(track) safeLS.setItem('examTrack', track);
       if(state && typeof setExamState === 'function') setExamState(state);
       // Attribute the visit to the picked state even when it equals the
       // GA default (setExamState only pings on a change; the counter
@@ -4392,6 +4534,9 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
         <button type="button" role="button" tabindex="0" class="track-switch-btn" id="track-btn-lno" onclick="setExamTrack('lno')">L&amp;O</button>
         <button type="button" role="button" tabindex="0" class="track-switch-btn" id="track-btn-lim" onclick="openCatHub('Limited Certification')">Limited</button>
       </div>
+
+      <p class="track-hint">Studying for a different credential? Tap your track above &mdash; your questions, flashcards and progress follow it.</p>
+      <div class="exam-facts" id="exam-facts" aria-label="Exam facts for your credential"></div>
 
       <!-- ── STATE SWITCHER (Georgia / Florida exam rules) ── -->
       <div class="track-switch" id="state-switch" style="margin-top:8px;">
@@ -6205,6 +6350,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
             <div id="quiz-review-list"></div>
           </div>
           <div class="res-btns">
+            <button class="res-btn rb-secondary" onclick="showScreen('home')">Home</button>
             <button class="res-btn rb-primary" onclick="exitQuiz()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> New Quiz</button>
             <button class="res-btn rb-secondary" onclick="retryQuiz()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><polyline points="18 3 18 7 14 7"/><polyline points="6 21 6 17 10 17"/></svg> Retry Same Set</button>
             <button class="res-btn rb-drill" id="drill-wrong-btn" style="display:none;" onclick="drillWrongAnswers()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-4-9-1 2-1 4-3 4-1-3 0-5-2-7-3 3-5 6-5 10 0 5 3 9 7 9z"/></svg> Drill Wrong Answers</button>
@@ -12452,6 +12598,26 @@ function clearMissed(qid){
   var db = loadMissed();
   if(db[qid]){ delete db[qid]; saveMissed(db); }
 }
+// ── Return-hook wiring (retention audit 2026-12-17) ─────────────
+// ANY study counts toward the daily streak + activity map, not just
+// quiz/SR answers: a day spent only on flashcards, Boss, Survival,
+// Blitz or a math drill used to leave the streak untouched, so it
+// silently broke overnight. Mode starts stamp a fresh session id
+// (ppNewStudySession); the first graded action of that session bumps
+// the activity day once, and every graded action touches the streak
+// (touchDailyStreak is itself once-per-day idempotent).
+window.ppNewStudySession = function(mode){
+  window._ppStudySessionId = (mode||'study') + ':' + Date.now() + ':' + Math.random().toString(36).slice(2,8);
+  return window._ppStudySessionId;
+};
+window.ppMarkStudied = function(){
+  if(typeof touchDailyStreak==='function') touchDailyStreak();
+  var sid = window._ppStudySessionId || window.ppNewStudySession('adhoc');
+  if(window._ppBumpedSessionId !== sid){
+    window._ppBumpedSessionId = sid;
+    if(typeof bumpActivityDay==='function') bumpActivityDay();
+  }
+};
 // Which QS/FC `cat` values belong to each track. SPCC tracks (RT/CO) share
 // the pest-control category set (RT further excludes Fumigation via
 // isTrackFiltered below); DNR Trapping is a completely separate credential
@@ -12592,6 +12758,39 @@ function stateAllowsQ(q){
 function stateRegsCat(){
   var _rs = getExamState(); return _rs==='fl' ? 'Florida Regulations' : _rs==='tx' ? 'Texas Regulations' : _rs==='nc' ? 'North Carolina Regulations' : 'Georgia Regulations';
 }
+function renderExamFacts(){
+  var track = getExamTrack();
+  // Exam-facts strip (retention audit 2026-12-17): fee/pass/format/
+  // retake/CE + agency link for the current state x track, on home.
+  // Verified facts only; training tracks state no exam exists.
+  var _ef = document.getElementById('exam-facts');
+  if(_ef){
+    var _st2 = getExamState();
+    var AGENCY = {
+      ga: ['Georgia Dept. of Agriculture', 'https://agr.georgia.gov/pesticide-applicator-license-categories'],
+      fl: ['FDACS', 'https://www.fdacs.gov/Business-Services/Pest-Control/Licensing-and-Certification'],
+      tx: ['Texas Dept. of Agriculture', 'https://www.texasagriculture.gov/spcs'],
+      nc: ['NCDA&CS', 'https://www.ncagr.gov/divisions/structural-pest-control-and-pesticides']
+    }[_st2];
+    var FACTS = {
+      'ga:rt': '<b>$45</b> exam fee \u00b7 <b>70%</b> to pass \u00b7 100 questions',
+      'ga:co': '<b>$45</b> exam fee \u00b7 <b>70%</b> to pass \u00b7 100 questions \u00b7 retake waits apply after 2 fails',
+      'ga:dnr': '<b>80%</b> to pass \u00b7 nuisance wildlife exam',
+      'ga:mosq': '<b>70%</b> to pass \u00b7 Category 41',
+      'ga:lno': '<b>70%</b> to pass \u00b7 Category 24',
+      'fl:rt': '<b>Training credential</b> \u00b7 no state exam \u00b7 ID card under s.482.091',
+      'fl:co': '<b>$300</b> per category \u00b7 <b>75%</b> to pass \u00b7 200 questions / 4 hrs per category \u00b7 CE to renew',
+      'fl:mosq': '<b>70%</b> to pass \u00b7 Chapter 388 public-health mosquito',
+      'tx:rt': '<b>$64</b> per exam \u00b7 <b>70%</b> to pass \u00b7 category exam',
+      'tx:co': '<b>$64</b> per exam \u00b7 <b>70%</b> to pass \u00b7 General Standards + category',
+      'tx:agph': '<b>70%</b> to pass \u00b7 Category 12, government/district only',
+      'nc:rt': '<b>Training credential</b> \u00b7 no state exam',
+      'nc:co': '<b>$25</b> per phase \u00b7 <b>70%</b> to pass \u00b7 Core + Phase P, W or F'
+    }[_st2 + ':' + track] || '';
+    _ef.innerHTML = FACTS + (AGENCY ? ' \u00b7 <a href="' + AGENCY[1] + '" target="_blank" rel="noopener">' + AGENCY[0] + ' \u2197</a>' : '');
+    _ef.style.display = FACTS ? 'flex' : 'none';
+  }
+}
 function applyExamState(){
   var st = getExamState();
   document.body.classList.toggle('state-fl', st==='fl');
@@ -12631,6 +12830,7 @@ function applyExamState(){
     var heroName = document.getElementById('hero-track-name');
     if(heroName) heroName.textContent = 'ID Cardholder';
     document.title = 'PestPass \u2014 Pest Control Exam Prep';
+  renderExamFacts();
   } else if(st==='fl' && track==='co'){
     document.title = 'PestPass \u2014 Pest Control Exam Prep';
   }
@@ -12742,6 +12942,7 @@ function applyExamTrack(){
   // Applicator.
   if(getExamState()==='nc' && (getExamTrack()==='dnr' || getExamTrack()==='lno' || getExamTrack()==='mosq' || getExamTrack()==='agph')){ safeLS.setItem(EXAM_TRACK_KEY, 'co'); }
   var track = getExamTrack();
+  if(typeof renderExamFacts==='function') renderExamFacts();
   document.body.classList.toggle('track-rt', track==='rt');
   document.body.classList.toggle('track-co', track==='co');
   document.body.classList.toggle('track-dnr', track==='dnr');
@@ -12810,7 +13011,7 @@ function applyExamTrack(){
     if(cathubEl && cathubEl.classList.contains('active')) openCatHub(_catHubCurrent);
   }
 }
-let cards=FC.filter(function(c){ return trackAllowsCategory(c.cat) && stateAllowsQ(c); }), cardIdx=0, flipped=false;
+let cards=FC.filter(function(c){ return (trackAllowsCategory(c.cat) || (c.cat === stateRegsCat() && (getExamTrack() === 'co' || getExamTrack() === 'rt'))) && stateAllowsQ(c); }), cardIdx=0, flipped=false;
 
 
 // ═══════════════════════════════════════════════════════════
@@ -13093,7 +13294,8 @@ window.homeCtaAction = function(){
   var cta = document.getElementById('home-cta');
   var type = cta ? cta.getAttribute('data-cta-type') : 'flashcard';
   var act = loadActivity();
-  if(type==='sr'){ showScreen('sr'); }
+  if(type==='warmup'){ startQuiz('General Knowledge', 10); }
+  else if(type==='sr'){ showScreen('sr'); }
   else if(type==='quiz'){
     var qp = loadQuizProgress();
     if(qp && resumeQuizProgress(qp)){ /* dropped back into the exact question */ }
@@ -13399,14 +13601,23 @@ function openCatHub(cat){
   // 'Insect ID' isn't a real hub category — it's an HPC/WDO drill — so route it back to HPC
   // 'Georgia Regulations' → General Knowledge hub, 'Inspection Procedures' → WDO hub, 'Visual ID' → HPC hub
   // (otherwise "Continue" from the home screen after one of these sessions opens a broken hub).
-  var QS_CAT_NORMALIZE = { GEN:'General Knowledge', FUM:'Fumigation', 'Insect ID':'HPC', 'Georgia Regulations':'General Knowledge', 'Florida Regulations':'General Knowledge', 'Texas Regulations':'General Knowledge', 'North Carolina Regulations':'General Knowledge', 'Inspection Procedures':'WDO', 'Texas WDO Inspection':'WDO', 'Visual ID':'HPC', LNO:'Lawn & Ornamental', LIM:'Limited Certification' };
+  var QS_CAT_NORMALIZE = { GEN:'General Knowledge', FUM:'Fumigation', WEED:'Weed Control', CORE:'General Standards', 'Household Pest Control':'HPC', 'Wood-Destroying Organisms':'WDO', 'Insect ID':'HPC', 'Georgia Regulations':'General Knowledge', 'Florida Regulations':'General Knowledge', 'Texas Regulations':'General Knowledge', 'North Carolina Regulations':'General Knowledge', 'Inspection Procedures':'WDO', 'Texas WDO Inspection':'WDO', 'Visual ID':'HPC', LNO:'Lawn & Ornamental', LIM:'Limited Certification' };
   if(QS_CAT_NORMALIZE[cat]) cat = QS_CAT_NORMALIZE[cat];
 
   // Stale-hub guard: a hub opened under one state x track must not
   // render (or serve its quiz/blitz/drills) under another where the
   // category is unreachable — e.g. Fumigation hub back-navigated to in
   // GA, or the WDO hub on the FL/NC training tracks. Send home instead.
-  if(!categoryIsReachable(cat)){ showScreen('home'); return; }
+  // Hide the Flashcards button on the way out: its pool gate below is
+  // unreachable on this path, so without this the stale hub kept a live
+  // 'flex' Flashcards button in the hidden DOM (A3, expfix 2026-12-10;
+  // regression caught by test-expfix-phase1, retention audit 2026-12-17).
+  if(!categoryIsReachable(cat)){
+    var staleFlashBtn = document.getElementById('cathub-btn-flash');
+    if(staleFlashBtn) staleFlashBtn.style.display = 'none';
+    showScreen('home');
+    return;
+  }
 
   _catHubCurrent = cat;
   window._catHubCombo = getExamState()+':'+getExamTrack();
@@ -18241,6 +18452,7 @@ function mdInit(){
 }
 
 function mdStartSet(){
+  if(typeof window.ppNewStudySession==='function') window.ppNewStudySession('mathdrill');
   if(typeof categoryIsReachable==='function' && !categoryIsReachable('WDO')){ if(typeof showScreen==='function') showScreen('home'); return; }
   window._mdEpoch = (typeof ppSessionEpoch==='function') ? ppSessionEpoch() : 0;
   mdSessionRecords = [];
@@ -18348,6 +18560,7 @@ function mdSelectAnswer(el, chosenVal){
   if(mdAnswered) return;
   if(typeof ppSessionStale==='function' && ppSessionStale(window._mdEpoch)){ showScreen('home'); return; }
   mdAnswered = true;
+  if(typeof window.ppMarkStudied==='function') window.ppMarkStudied();
   var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
   var elapsedMs = now - mdQuestionStartTime;
 
@@ -19059,6 +19272,7 @@ function hmdInit(){
 }
 
 function hmdStartSet(){
+  if(typeof window.ppNewStudySession==='function') window.ppNewStudySession('hpcmath');
   if(getExamTrack()!=='co'){ if(typeof showScreen==='function') showScreen('home'); return; }
   window._hmdEpoch = (typeof ppSessionEpoch==='function') ? ppSessionEpoch() : 0;
   hmdSessionRecords = [];
@@ -19166,6 +19380,7 @@ function hmdSelectAnswer(el, chosenVal){
   if(hmdAnswered) return;
   if(typeof ppSessionStale==='function' && ppSessionStale(window._hmdEpoch)){ showScreen('home'); return; }
   hmdAnswered = true;
+  if(typeof window.ppMarkStudied==='function') window.ppMarkStudied();
   var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
   var elapsedMs = now - hmdQuestionStartTime;
 
@@ -19770,6 +19985,7 @@ function filterFC(cat) {
   // A category unreachable in this combo (stale chip/entry after a
   // switch) falls back to All instead of dealing an empty deck.
   if(cat !== 'All' && typeof categoryIsReachable === 'function' && !categoryIsReachable(cat)) cat = 'All';
+  if(typeof window.ppNewStudySession==='function') window.ppNewStudySession('flashcard');
   saveActivity('flashcard', cat==='All'?null:cat, 'flashcards');
   if(typeof trackUsage==='function') trackUsage('flashcard'); // once per session start, matching every other mode — not per-card (see gradeCard)
   // Show category chips when filtering directly
@@ -19785,7 +20001,7 @@ function filterFC(cat) {
     if((cat==='All'&&t==='All')||(cat!=='All'&&t===cat.split(' ')[0])||(cat==='General Knowledge'&&t==='GEN')||(cat==='Fumigation'&&t==='FUM')||(cat==='Lawn & Ornamental'&&t==='L&O')||(cat==='Limited Certification'&&t==='LTD')||(cat==='Georgia Regulations'&&t==='GA LAW')||(cat==='Texas Regulations'&&t==='TX LAW')||(cat==='North Carolina Regulations'&&t==='NC LAW')||(cat==='Insect ID'&&t==='INSECT ID')||(cat==='Visual ID'&&t==='VISUAL ID')) c.classList.add('active');
     if(cat==='All'&&t==='All') c.classList.add('active');
   });
-  cards=cat==='All'?[...FC].filter(c=>trackAllowsCategory(c.cat) && stateAllowsQ(c)):FC.filter(c=>c.cat===cat && categoryIsReachable(c.cat) && stateAllowsQ(c));
+  cards=cat==='All'?[...FC].filter(c=>(trackAllowsCategory(c.cat) || (c.cat===stateRegsCat() && (getExamTrack()==='co' || getExamTrack()==='rt'))) && stateAllowsQ(c)):FC.filter(c=>c.cat===cat && categoryIsReachable(c.cat) && stateAllowsQ(c));
   cardIdx=0; flipped=false; renderCard();
 }
 function renderCard(){
@@ -19793,7 +20009,7 @@ function renderCard(){
   var cardScene = document.getElementById('card-scene');
   var btnsRow = document.getElementById('fc-btns-row');
   if(cards.length && (!categoryIsReachable(cards[0].cat) || cards.some(function(c){ return !stateAllowsQ(c); }))){
-    cards = FC.filter(function(c){ return trackAllowsCategory(c.cat) && stateAllowsQ(c); });
+    cards = FC.filter(function(c){ return (trackAllowsCategory(c.cat) || (c.cat === stateRegsCat() && (getExamTrack() === 'co' || getExamTrack() === 'rt'))) && stateAllowsQ(c); });
     cardIdx = 0;
     // The deck just reset to All — the chip row must say so too, instead
     // of leaving a hidden stale chip as the only active one.
@@ -19848,15 +20064,11 @@ function renderCard(){
   }
 }
 function updateStreak(correct){
+  // In-session flashcard streak only. It must NOT write #streak-display /
+  // #streakKPI — those are the DAILY streak's surfaces (renderDailyStreak),
+  // and overwriting them made 3 "Got It" grades look like a 3-day streak.
   if(correct){ streak++; if(streak>bestStreak) bestStreak=streak; }
   else { streak=0; }
-  const sd=document.getElementById('streak-display');
-  if(streak>=3){ sd.style.display='inline-flex'; document.getElementById('streak-num').textContent=streak; }
-  // refresh streak KPI
-  const sk2=document.getElementById('streakKPI');
-  if(sk2 && typeof animateCounter==='function') animateCounter(sk2, streak, '', 400);
-  else if(sk2) sk2.textContent = streak > 0 ? streak : '—';
-  else { sd.style.display='none'; }
 }
 function flipCard(){
   flipped=!flipped;
@@ -19867,6 +20079,7 @@ function flipCard(){
 }
 function gradeCard(knew){
   updateStreak(knew);
+  if(typeof window.ppMarkStudied==='function') window.ppMarkStudied();
   // Save grade for current card BEFORE advancing
   var cur = cards[cardIdx];
   if(cur && cur.q) {
@@ -19936,7 +20149,7 @@ function renderPicker(){
 function selectQCat(cat){
   if(cat && cat!=='all' && typeof categoryIsReachable==='function' && !categoryIsReachable(cat)) cat='all';
   selectedQCat=cat;
-  const pool=cat==='all'?QS.filter(q=>((trackAllowsCategory(q.cat) && !isDrillOnlyCat(q.cat)) || (q.cat===stateRegsCat() && (getExamTrack()==='co' || getExamTrack()==='rt'))) && stateAllowsQ(q)):QS.filter(q=>q.cat===cat && stateAllowsQ(q));
+  const pool=cat==='all'?QS.filter(q=>q.cat!=='Limited Certification' && ((trackAllowsCategory(q.cat) && !isDrillOnlyCat(q.cat)) || (q.cat===stateRegsCat() && (getExamTrack()==='co' || getExamTrack()==='rt'))) && stateAllowsQ(q)):QS.filter(q=>q.cat===cat && stateAllowsQ(q));
   const total=pool.length;
   const label=cat==='all'?'All Categories':cat;
   const col=cat==='all'?'var(--c-gen)':(CAT_COLOR_BY_NAME[cat]||'var(--c-gen)');
@@ -19949,6 +20162,7 @@ function selectQCat(cat){
   const sg=document.getElementById('size-grid');
   sg.innerHTML='';
   const opts=[
+    {n:10,cls:'sz10',icon:'<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',name:'Warm-Up',desc:'10 questions · ~5 min', timed:false},
     {n:25,cls:'sz25',icon:'<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',name:'Quick Quiz',desc:'25 questions · ~15 min', timed:false},
     {n:50,cls:'sz50',icon:'<path d="M8 3h8v4a4 4 0 0 1-8 0V3z"/><path d="M8 4H4v2a4 4 0 0 0 4 4M16 4h4v2a4 4 0 0 1-4 4"/><path d="M12 11v4M9 20h6M9 20l1-3h4l1 3"/>',name:(typeof isTrainingTrack==='function' && isTrainingTrack()) ? 'Practice Quiz' : 'Practice Exam',desc:'50 questions · ~30 min', timed:false},
     {n:100,cls:'sz100',icon:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8" fill="currentColor" stroke="none"/>',name:'Full Drill',desc:'100 questions · ~60 min', timed:false},
@@ -19965,7 +20179,7 @@ function selectQCat(cat){
     // (e.g. a 16-question DNR category), and since Quick/Practice/Full/Timed
     // all also get skipped when they don't have enough questions, that left
     // zero options rendered at all — a totally blank size-picker screen.
-    if(o.cls==='sz-all' && (total===25 || total===50 || total===100)) return;
+    if(o.cls==='sz-all' && (total===10 || total===25 || total===50 || total===100)) return;
     const div=document.createElement('div');
     div.className=`size-opt ${o.cls}`;
     div.style.animationDelay=(oi*0.06)+'s';
@@ -20024,6 +20238,7 @@ function startQuiz(category,count,poolOverride){
   window._quizIsTimed=false;
   window._quizIsMock=false;
   window._dailyStreakTouched=false;
+  if(typeof window.ppNewStudySession==='function') window.ppNewStudySession('quiz');
   trackUsage('quiz'); saveActivity('quiz', CAT_FULL_NAME[CAT_KEY[category]]||category, 'quiz');
   if(typeof studyTimerStart==='function') studyTimerStart(); wrongAnswers=[];qSessionRecords=[];isDrillMode=false;
   if(typeof examTimerInterval!=='undefined' && examTimerInterval){ clearInterval(examTimerInterval); examTimerInterval=null; }
@@ -20032,8 +20247,8 @@ function startQuiz(category,count,poolOverride){
   if(examWrap) examWrap.style.display='none';
   // poolOverride lets hub drills (e.g. hub-scoped Insect ID) pass a
   // pre-filtered pool; otherwise build from the category as before.
-  let pool=poolOverride||(category==='all'?QS.filter(q=>((trackAllowsCategory(q.cat) && !isDrillOnlyCat(q.cat)) || (q.cat===stateRegsCat() && (getExamTrack()==='co' || getExamTrack()==='rt'))) && stateAllowsQ(q)):QS.filter(q=>q.cat===category && stateAllowsQ(q)));
-  pool=shuffleInPlace(pool).slice(0,Math.min(count,pool.length));
+  let pool=poolOverride||(category==='all'?QS.filter(q=>q.cat!=='Limited Certification' && ((trackAllowsCategory(q.cat) && !isDrillOnlyCat(q.cat)) || (q.cat===stateRegsCat() && (getExamTrack()==='co' || getExamTrack()==='rt'))) && stateAllowsQ(q)):QS.filter(q=>q.cat===category && stateAllowsQ(q)));
+  pool=(typeof ppSample==='function') ? ppSample(pool, count) : shuffleInPlace(pool).slice(0,Math.min(count,pool.length));
   qPool=pool; qIdx=0; qScore=0; qTotal=pool.length; qAnswered=false;
   window._quizEpoch = (typeof ppSessionEpoch==='function') ? ppSessionEpoch() : 0;
   showScreen('quiz');
@@ -20205,7 +20420,7 @@ function answerQ(chosen,btn){
   });
   const correct = chosen===correctDisplay;
   if(typeof recordMastery==='function') recordMastery(q.q, correct, q.cat, q.id);
-  if(!window._dailyStreakTouched){ window._dailyStreakTouched=true; if(typeof touchDailyStreak==='function') touchDailyStreak(); if(typeof bumpActivityDay==='function') bumpActivityDay(); }
+  if(typeof window.ppMarkStudied==='function') window.ppMarkStudied();
   if(correct){ qScore++; if(typeof clearMissed==='function') clearMissed(q.id); }
   // For wrong answers log, use original opts for display
   const chosenOrigIdx = q._shuffledOpts ? q._shuffledOpts[chosen] : chosen;
@@ -20255,18 +20470,18 @@ function showResults(){
   circ.style.strokeDashoffset=cl-(cl*pct/100);
   circ.className='ring-fill '+(pass?'ring-pass':'ring-fail');
   document.querySelector('.results-ring').style.setProperty('--ring-glow', pass ? 'rgba(77,214,140,0.18)' : 'rgba(248,113,113,0.18)');
-  document.getElementById('res-title').textContent=pass?'Excellent work!':'Keep studying!';
+  document.getElementById('res-title').textContent=pass?'Excellent work!':(pct>=50?'Good progress — keep going!':'Every expert started here');
   document.getElementById('res-sub').textContent=`You answered ${qScore} of ${qTotal} correctly`;
-  if(typeof showQuizModal === 'function') showQuizModal(pct, qScore, qTotal, selectedQCat);
+  if(typeof showQuizModal === 'function' && (pass || window._quizIsMock)) showQuizModal(pct, qScore, qTotal, selectedQCat);
   const v=document.getElementById('res-verdict');
-  v.textContent=training?('TRAINING SCORE — '+pct+'% · No exam pass mark for this credential'):(pass?('✓ PASSING SCORE — '+passThreshold()+'%+ Required'):'✗ BELOW PASSING — Study More!');
+  v.textContent=training?('TRAINING SCORE — '+pct+'% · No exam pass mark for this credential'):(pass?('✓ PASSING SCORE — '+passThreshold()+'%+ Required'):('Getting closer — '+passThreshold()+'% is the pass mark. Drill your misses below.'));
   v.className='verdict-badge '+(training?(pct>=70?'vb-pass':'vb-study'):pass?'vb-pass':'vb-fail');
   // Mock Exam framing — exam-style verdict, simulation disclaimer, best/latest save
   var mockNote=document.getElementById('res-mock-note');
   if(window._quizIsMock){
     const th=passThreshold();
-    document.getElementById('res-title').textContent=pass?'Mock Exam Passed':'Mock Exam Failed';
-    v.textContent=pass?('✓ MOCK EXAM PASSED — '+th+'%+ required'):('✗ MOCK EXAM FAILED — '+th+'%+ required');
+    document.getElementById('res-title').textContent=pass?'Mock Exam Passed':'Mock Exam — Not Yet';
+    v.textContent=pass?('✓ MOCK EXAM PASSED — '+th+'%+ required'):('Below the '+th+'% pass mark this time — review below, then retry.');
     if(mockNote){
       var _msn={ga:'Georgia',fl:'Florida',tx:'Texas',nc:'North Carolina'}[getExamState()]||'Georgia';
       if(getExamState()==='fl' && getExamTrack()==='co' && selectedQCat==='Limited Certification'){
@@ -20353,6 +20568,8 @@ function startMissedDrill(){
   var pool = ids.map(function(id){ return qById[id]; }).filter(function(q){ return q && stateAllowsQ(q) && categoryIsReachable(q.cat); });
   if(!pool.length) return;
   window._quizEpoch = (typeof ppSessionEpoch==='function') ? ppSessionEpoch() : 0;
+  if(typeof window.ppNewStudySession==='function') window.ppNewStudySession('missed');
+  if(typeof studyTimerStart==='function') studyTimerStart();
   isDrillMode = true;
   window._quizIsTimed = false;
   window._quizIsMock = false;
@@ -20438,6 +20655,8 @@ function drillWrongAnswers(){
   }).filter(function(q){ return q && stateAllowsQ(q) && categoryIsReachable(q.cat); });
   if(!drillPool.length) return;
   window._quizEpoch = (typeof ppSessionEpoch==='function') ? ppSessionEpoch() : 0;
+  if(typeof window.ppNewStudySession==='function') window.ppNewStudySession('drill');
+  if(typeof studyTimerStart==='function') studyTimerStart();
   isDrillMode = true;
   window._quizIsTimed = false;
   window._quizIsMock = false;
@@ -20586,7 +20805,7 @@ function dumpMockSpec(category){
   // sittings allow 2 hours for 50 questions (Rule 5E-13.040 / UF-IFAS
   // PI292); every other mirrored exam runs 1.2 minutes per question.
   var pace = (getExamState() === 'fl' && getExamTrack() === 'mosq') ? 2.4 : 1.2;
-  function poolFor(c){ return shuffleInPlace(mockBankPool(c)); }
+  function poolFor(c){ return (typeof ppOrder==='function') ? ppOrder(mockBankPool(c)) : shuffleInPlace(mockBankPool(c)); }
   if(category && category !== 'all'){
     if(cats.indexOf(category) === -1) return null;
     var pool = poolFor(category);
@@ -20626,6 +20845,7 @@ function startMockExam(category,count,minutes){
   // Mock exams run on the verified question bank (Josh, 2026-11-26).
   var spec = dumpMockSpec(category);
   if(!spec) return;
+  if(typeof ppSeenMark==='function') ppSeenMark(spec.pool.slice(0, spec.count));
   startTimedExam(category, spec.count, spec.minutes, spec.pool);
   window._quizIsMock=true;
   var sub=document.getElementById('mock-entry-splash-sub');
@@ -21989,10 +22209,9 @@ function makeStatements(cat){
   var bank = (TFB_BANK[cat]||[]).filter(stateAllowsQ);
   if(!bank || bank.length === 0) return [];
   // Shuffle a copy
-  var arr = bank.slice();
-  shuffleInPlace(arr);
+  var arr = (typeof ppSample==='function') ? ppSample(bank, TFB_COUNT) : shuffleInPlace(bank.slice()).slice(0, TFB_COUNT);
   // Map to expected format and cap at TFB_COUNT
-  return arr.slice(0, TFB_COUNT).map(function(item){
+  return arr.map(function(item){
     return { statement: item.s, isTrue: item.t, cat: cat };
   });
 }
@@ -22022,6 +22241,7 @@ window.tfbInit = function(cat){
 };
 
 window.tfbStart = function(){
+  if(typeof window.ppNewStudySession==='function') window.ppNewStudySession('blitz');
   if(tfbCat && tfbCat!=='all' && typeof categoryIsReachable==='function' && !categoryIsReachable(tfbCat)){ if(typeof showScreen==='function') showScreen('home'); return; }
   tfbPool = makeStatements(tfbCat);
   tfbIdx = 0; tfbScore = 0; tfbStreak = 0; tfbBestStreak = 0;
@@ -22114,6 +22334,7 @@ window.tfbAnswer = function(userSaysTrue){
 
   var item = tfbPool[tfbIdx];
   var correct = (userSaysTrue === item.isTrue);
+  if(typeof window.ppMarkStudied==='function') window.ppMarkStudied();
   tfbRecords.push({q:item.statement, yourAns:(userSaysTrue?'True':'False'), correctAns:(item.isTrue?'True':'False'), exp:'', correct:correct, img:null});
 
   // Visual feedback
@@ -22393,12 +22614,12 @@ function classifyFumCard(c){
       'what color are'])) return 'proc';
     if (fcHas(t, ['certif','licens','record','georgia','contract','management plan','notif','reregist',
       'directions for use','label is the law','compliance','permit','legal requirement',
-      'dot ','hazmat','transport'])) return 'law';
+      'dot ','hazmat','transport','notice','waiv','warning sign','skull','vault','guard','committee','division','rule 5e','02 ncac','complaint'])) return 'law';
     if (fcHas(t, ['sulfuryl','vikane','fluoride','chloropicrin','warning agent','heavier than air',
       'methyl bromide','phosphine','aluminum phosphide','magnesium phosphide','fumigant',
       'odor','residue','kills insects'])) return 'chem';
     return null;
-  }) || 'scenario';
+  }) || 'proc'; // fallback must be a real FUM block key — 'scenario' had no block, orphaning 16/50 NC + 4 FL fumigation cards from FC-home blocks (retention audit 2026-12-17)
 }
 function classifyDNRRegsCard(c){
   var t = fcTextFull(c);
@@ -22632,7 +22853,7 @@ var FC_BLOCKS = {
       { title: 'Governmental & Private',  sub: 'Own-employer work · Structural · L&O', range: [0, 14],  icon:'<path d="M4 21h16M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>' },
       { title: 'Landscape Maintenance',  sub: 'LCLM · Plant beds · Scope limits',      range: [15, 26], icon:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/>' },
       { title: 'Urban Fertilizer & GI-BMP', sub: 'Fertilizer only · BMP training',      range: [27, 38], icon:'<path d="M12 22V8"/><path d="M12 8C12 5 10 3 7 3c0 3 2 5 5 5zM12 8c0-3 2-5 5-5 0 3-2 5-5 5z"/>' },
-      { title: 'Wildlife & The Map',      sub: 'Rodent trapping · All four certs',       range: [39, 49], icon:'<circle cx="12" cy="9" r="5.2"/><path d="M9.2 13.2 7.6 21l4.4-2.4 4.4 2.4-1.6-7.8"/>' }
+      { title: 'Wildlife & The Map',      sub: 'Rodent trapping · All four certs',       range: [39, 53], icon:'<circle cx="12" cy="9" r="5.2"/><path d="M9.2 13.2 7.6 21l4.4-2.4 4.4 2.4-1.6-7.8"/>' }
     ]
   },
   'REGS': {
@@ -22735,7 +22956,7 @@ function resumeFlashcardPosition(act){
     window._fcCurrentCat = act.cat;
     window._fcCurrentBlock = null;
   } else {
-    cards = FC.filter(function(c){ return trackAllowsCategory(c.cat) && stateAllowsQ(c); });
+    cards = FC.filter(function(c){ return (trackAllowsCategory(c.cat) || (c.cat === stateRegsCat() && (getExamTrack() === 'co' || getExamTrack() === 'rt'))) && stateAllowsQ(c); });
     window._fcCurrentCat = 'All';
     window._fcCurrentBlock = null;
   }
@@ -22891,8 +23112,7 @@ function renderFCHome() {
     // HPC hub only (photo bank is household pests, not WDO): exclude WDO visual IDs.
     var pool = QS.filter(function(q){ return q && q.cat==='Visual ID' && q.img && WDO_VISUAL_IDS.indexOf(q.id)===-1 && stateAllowsQ(q); });
     if(pool.length < 4) return;
-    shuffleInPlace(pool);
-    frzPool = pool.slice(0, Math.min(FRZ_COUNT, pool.length));
+    frzPool = (typeof ppSample==='function') ? ppSample(pool, FRZ_COUNT) : shuffleInPlace(pool).slice(0, Math.min(FRZ_COUNT, pool.length));
     frzIdx=0; frzScore=0; frzStreak=0; frzCorrect=0; frzAnswered=false; frzActive=true; frzRecords=[];
     var bests = loadBest();
     frzBest = bests[window._frzCat||'ALL'] || 0;
@@ -23062,7 +23282,8 @@ function renderFCHome() {
     if(typeof categoryIsReachable==='function' && !categoryIsReachable(_catHubCurrent)){ if(typeof showScreen==='function') showScreen('home'); return; }
     var pool = QS.filter(function(q){ return q && q.cat===_catHubCurrent && stateAllowsQ(q); });
     if(pool.length < 4) return;
-    shuffleInPlace(pool);
+    pool = (typeof ppOrder==='function') ? ppOrder(pool) : shuffleInPlace(pool);
+    if(typeof ppSeenMark==='function') ppSeenMark(pool.slice(0, 25));
     clkPool=pool; clkIdx=0; clkScore=0; clkStreak=0; clkCorrect=0; clkAnswered=0; clkRecords=[];
     clkSecsLeft=CLK_SECS; clkActive=true;
     var bests=loadBest(); clkBest=bests[getExamTrack()]||0;
@@ -23077,7 +23298,7 @@ function renderFCHome() {
 
   function clkShowQ(){
     if(!clkActive) return;
-    if(clkIdx >= clkPool.length){ shuffleInPlace(clkPool); clkIdx=0; }
+    if(clkIdx >= clkPool.length){ clkPool = (typeof ppOrder==='function') ? ppOrder(clkPool) : shuffleInPlace(clkPool); clkIdx=0; }
     var q = clkPool[clkIdx];
     clkAnsweredQ = false;
     document.getElementById('clk-cat-badge').textContent = q.cat;
@@ -23239,8 +23460,9 @@ function renderFCHome() {
     // Trick-question bank is the survival pool — fall back to the full bank only if
     // a category doesn't have enough trick questions yet to sustain a run.
     var pool = trickPool.length >= 3 ? trickPool.slice() : (cat ? QS.filter(function(q){ return q.cat===cat && trackAllowsCategory(q.cat) && stateAllowsQ(q); }) : QS.filter(function(q){ return trackAllowsCategory(q.cat) && stateAllowsQ(q); }));
-    // Shuffle
-    shuffleInPlace(pool);
+    // Unseen-first order (retention audit): fresh questions lead the run.
+    pool = (typeof ppOrder==='function') ? ppOrder(pool) : shuffleInPlace(pool);
+    if(typeof ppSeenMark==='function') ppSeenMark(pool.slice(0, 25));
     return pool;
   }
 
@@ -23273,6 +23495,7 @@ function renderFCHome() {
     document.getElementById('surv-best-n').textContent = survBest;
     document.getElementById('surv-streak-n').textContent = 0;
     survSyncScoreHud();
+    if(typeof window.ppNewStudySession==='function') window.ppNewStudySession('survival');
     if(typeof trackUsage==='function') trackUsage('survival');
     if(typeof saveActivity==='function') saveActivity('survival', cat, 'survival');
     survRenderQ();
@@ -23774,6 +23997,7 @@ function renderFCHome() {
     bossRecords=[];
 
     var stats=loadStats(); stats.attempts=(stats.attempts||0)+1; saveStats(stats);
+    if(typeof window.ppNewStudySession==='function') window.ppNewStudySession('boss');
     if(typeof trackUsage==='function') trackUsage('boss');
     if(typeof saveActivity==='function') saveActivity('boss', cat, 'boss');
 
@@ -24179,17 +24403,33 @@ function updateHomeCTA(){
 
   var due = getSRDueCount();
 
+  if(due > 0 && !act){
+    label.textContent = 'Due for Review';
+    title.textContent = due + ' card' + (due===1?'':'s') + ' ready for Spaced Review';
+    sub.textContent = 'Tap to review now';
+    if(icon){ icon.className='home-cta-icon cta-sr';
+      icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>'; }
+    var ctaDue = document.getElementById('home-cta');
+    if(ctaDue) ctaDue.setAttribute('data-cta-type','sr');
+    document.body.classList.add('has-activity');
+    return;
+  }
+
   if(!act){
-    // First visit — push toward flashcards
+    // First visit — straight to a first question. A 10-question
+    // General Knowledge warm-up (core material on every track) beats
+    // sending a brand-new user to browse the flashcard library:
+    // one tap to Q1, explanations after every answer, and the
+    // missed-questions drill starts collecting from minute one.
     document.body.classList.remove('has-activity');
     var cta0 = document.getElementById('home-cta');
-    if(cta0) cta0.setAttribute('data-cta-type','flashcard');
+    if(cta0) cta0.setAttribute('data-cta-type','warmup');
     label.textContent = 'Get Started';
-    title.textContent = 'Begin with Flashcards';
+    title.textContent = 'Start a 10-Question Warm-Up';
     var fcSectionCount = (typeof FC_BLOCKS !== 'undefined')
       ? Object.keys(FC_BLOCKS).filter(function(k){ return categoryIsReachable(FC_BLOCKS[k].cat) && FC.some(function(c){ return c.cat === FC_BLOCKS[k].cat && stateAllowsQ(c); }); }).length
       : trackCategoryKeys().length;
-    sub.textContent = 'Browse all ' + fcSectionCount + ' categories';
+    sub.textContent = 'General Knowledge · ~5 min · explanations after every answer';
     if(icon){ icon.className='home-cta-icon cta-flash';
       icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="18" rx="2"/><path d="M8 2h12a2 2 0 0 1 2 2v14"/></svg>'; }
     return;
@@ -24254,9 +24494,13 @@ function updateSWCards(){
   var scores = keys.map(function(k){ return {k:k, v:bestScores[k]||0}; }).filter(function(x){ return x.v>0; });
   var swRow = document.getElementById('sw-row');
   if(!swRow) return;
-  if(scores.length < 2){ swRow.style.display='none'; return; }
+  if(scores.length < 1){ swRow.style.display='none'; return; }
   scores.sort(function(a,b){ return a.v-b.v; });
   var weak = scores[0], best = scores[scores.length-1];
+  // One scored category so far (typical day-2): show Needs Work alone
+  // instead of hiding the whole row until a second category is scored.
+  var bestCard = document.getElementById('sw-best');
+  if(bestCard) bestCard.style.display = scores.length < 2 ? 'none' : '';
   var abbr = {GEN:'GEN',HPC:'HPC',WDO:'WDO',FUM:'FUM',LNO:'L&O',WEED:'WEED',CORE:'CORE', LIM:'LTD',DNRREG:'REGS',DNRPROC:'PROC',MOSBIO:'BIO',LARV:'LARV',ADULT:'ADULT',MOSLAW:'LAW'};
   document.getElementById('sw-best-cat').textContent = abbr[best.k];
   document.getElementById('sw-best-score').textContent = best.v+'%';
@@ -24583,7 +24827,7 @@ window.showQuizModal = function(pct, score, total, catKey){
     : '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
   document.getElementById('quiz-modal-pct').textContent     = pct + '%';
   document.getElementById('quiz-modal-pct').style.color     = pass ? 'var(--green)' : 'var(--red)';
-  document.getElementById('quiz-modal-verdict').textContent = training ? 'TRAINING SCORE' : pass ? 'PASSING SCORE' : 'BELOW PASSING';
+  document.getElementById('quiz-modal-verdict').textContent = training ? 'TRAINING SCORE' : pass ? 'PASSING SCORE' : 'NOT YET — KEEP GOING';
   document.getElementById('quiz-modal-verdict').style.color = pass ? 'var(--green)' : 'var(--red)';
   document.getElementById('quiz-modal-score').textContent   = training ? (score + ' of ' + total + ' correct · training credential — no exam pass mark') : (score + ' of ' + total + ' correct · ' + passThreshold() + '% required to pass');
 
@@ -25451,6 +25695,7 @@ window.addEventListener('load', function(){
   };
 
   window.srStartSession = function(newOnly) {
+    if(typeof window.ppNewStudySession==='function') window.ppNewStudySession('sr');
     trackUsage('sr'); saveActivity('sr', null, 'sr');
     var db = loadSR();
     var now = Date.now();
@@ -25536,7 +25781,7 @@ window.addEventListener('load', function(){
     var db = loadSR();
     db[item.qid] = scheduleCard(getCard(db,item.qid), rating);
     saveSR(db);
-    if(!window._dailyStreakTouched){ window._dailyStreakTouched=true; if(typeof touchDailyStreak==='function') touchDailyStreak(); if(typeof bumpActivityDay==='function') bumpActivityDay(); }
+    if(typeof window.ppMarkStudied==='function') window.ppMarkStudied();
     if(rating===0){
       srCounts.again++;
       item._retries = (item._retries||0)+1;
@@ -25638,6 +25883,15 @@ window.addEventListener('load', function(){
     // brings it right back.
     if(correct){ db[key].correct++; db[key].streak++; } else { db[key].streak = 0; }
     saveMastery(db);
+    // Missed Questions collects/clears from EVERY bank-question mode
+    // (quiz, Boss, Survival, Photo Frenzy, Beat the Clock), matching
+    // the home card's promise — previously only the quiz engine fed
+    // it, so game misses never collected and game clears never cleared.
+    if(qid){
+      if(correct){ if(typeof clearMissed==='function') clearMissed(qid); }
+      else if(typeof addMissed==='function') addMissed({id:qid, cat:cat||''});
+    }
+    if(typeof window.ppMarkStudied==='function') window.ppMarkStudied();
   };
   // Exposed so the home-screen progress tiles can compute per-category
   // question coverage (distinct bank questions answered) from the same DB.
@@ -25863,7 +26117,12 @@ window.addEventListener('load', function(){
 
   window.getDailyStreak = function(){
     var ds = loadDS();
-    return ds ? ds.count : 0;
+    if(!ds || !ds.count) return 0;
+    // A streak last touched before yesterday is already broken — report
+    // 0 instead of advertising a count the next study session resets to 1.
+    var yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
+    var yd = yesterday.getFullYear()+'-'+String(yesterday.getMonth()+1).padStart(2,'0')+'-'+String(yesterday.getDate()).padStart(2,'0');
+    return (ds.lastDate === today() || ds.lastDate === yd) ? ds.count : 0;
   };
 
   // ── Per-day activity log (powers the home Activity strip) ──
@@ -25886,7 +26145,7 @@ window.addEventListener('load', function(){
   window.renderDailyStreak = function(){
     var ds = loadDS() || {count:0, lastDate:null};
     var t = today();
-    var count = ds.count;
+    var count = window.getDailyStreak(); // 0 when the streak is already broken
     var practicedToday = ds.lastDate === t;
 
     // Update streak badge on home (reuse existing element)
@@ -25918,6 +26177,8 @@ window.addEventListener('load', function(){
       }
       } else {
         badge.style.display = 'none';
+        var tb0 = document.getElementById('studied-today-badge');
+        if(tb0) tb0.style.display = 'none';
       }
     }
 
@@ -26097,7 +26358,12 @@ window.bmSaveNote = function(textarea){
   }catch(e){ /* matchMedia unavailable — assume not standalone, harmless either way */ }
   // Only ever show this if the user hasn't permanently dismissed it
   var dismissed = safeLS.getItem('pwaBannerDismissed') === '1';
-  if(!isIOS || !isSafari || isStandalone || dismissed) return;
+  // First session: don't stack a 3-step install ask on top of picking
+  // a state and finding a first question. The banner shows from the
+  // second visit on (landing_seen_v1 is set when a fresh visitor
+  // first enters the app, so its absence here means first session).
+  var firstSession = safeLS.getItem('landing_seen_v1') !== '1';
+  if(!isIOS || !isSafari || isStandalone || dismissed || firstSession) return;
 
   var banner = document.getElementById('pwa-banner');
   if(!banner) return;
