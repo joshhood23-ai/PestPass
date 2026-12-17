@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /cal-work/
 
 Sitemap: https://pestpass.app/sitemap.xml

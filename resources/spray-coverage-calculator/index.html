@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spray Coverage Calculator: Gallons, Time, Speed and Tanks | PestPass</title>
+<meta name="description" content="Free spray coverage calculator with steps shown: total gallons for an area at a label carrier rate, trigger time from sprayer output, coverage speed, tank counts and concentrate totals. Acres supported.">
+<link rel="canonical" href="https://pestpass.app/resources/spray-coverage-calculator/">
+<meta property="og:title" content="Spray Coverage Calculator: Gallons, Time, Speed and Tanks | PestPass">
+<meta property="og:description" content="Free spray coverage calculator with steps shown: total gallons for an area at a label carrier rate, trigger time from sprayer output, coverage speed, tank counts and concentrate totals. Acres supported.">
+<meta property="og:url" content="https://pestpass.app/resources/spray-coverage-calculator/">
+<meta property="og:image" content="https://pestpass.app/img/boom-sprayer-pesticide-application.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spray Coverage Calculator: Gallons, Time, Speed and Tanks | PestPass">
+<meta name="twitter:description" content="Free spray coverage calculator with steps shown: total gallons for an area at a label carrier rate, trigger time from sprayer output, coverage speed, tank counts and concentrate totals. Acres supported.">
+<meta name="twitter:image" content="https://pestpass.app/img/boom-sprayer-pesticide-application.webp">
+<meta property="og:type" content="article">
+<style>
+/* PestPass content pages — shared modern design system (2026-11-25 redesign) */
+:root{
+  --bg:#f6f7f4; --surface:#ffffff; --ink:#14231f; --mut:#5c6b64; --line:#e4e9e2;
+  --teal:#0f766e; --teald:#0b5a54; --deep:#072a34; --deep2:#0a3644; --gold:#f2b544;
+  --good:#e9f7f1; --goodline:#bfe6d6; --radius:18px;
+  --shadow:0 1px 2px rgba(7,42,52,.05),0 8px 24px -12px rgba(7,42,52,.18);
+  --shadow-lg:0 2px 4px rgba(7,42,52,.06),0 20px 44px -16px rgba(7,42,52,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teald)}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo img{width:34px;height:34px;border-radius:9px}
+.btn{background:var(--teal);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:700;display:inline-block;transition:transform .15s,background .15s}
+.btn:hover{background:var(--teald);transform:translateY(-1px)}
+.btn.big{padding:14px 26px;font-size:16.5px}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.hero{background:radial-gradient(120% 160% at 85% -20%,#14655a 0%,transparent 55%),linear-gradient(160deg,var(--deep) 0%,var(--deep2) 100%);color:#eafaf5}
+.hero .hin{max-width:880px;margin:0 auto;padding:46px 20px 40px}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em;color:#fff}
+.hero p.lede{font-size:18px;color:#bfe3d8;margin:0;max-width:62ch}
+.hero p.lede b{color:#fff}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(242,181,68,.12);border:1px solid rgba(242,181,68,.35);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:26px 0 4px}
+.hero .fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 14px}
+.hero .fact b{display:block;font-size:19px;color:#fff}
+.hero .fact span{color:#9fc9bb;font-size:13.5px}
+.stats{display:flex;margin-top:30px;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;flex-wrap:wrap}
+.stat{padding-right:28px;margin-right:28px;border-right:1px solid rgba(255,255,255,.14)}
+.stat:last-child{border-right:none;margin-right:0;padding-right:0}
+.stat b{display:block;font-size:26px;color:#fff;letter-spacing:-.02em}
+.stat span{font-size:13.5px;color:#9fc9bb}
+main{max-width:880px;margin:0 auto;padding:14px 20px 10px}
+main.wide{max-width:1080px}
+h2{font-size:clamp(23px,3.4vw,29px);letter-spacing:-.02em;line-height:1.25;margin:36px 0 10px}
+h2:first-child{margin-top:22px}
+p.lede{font-size:18px;color:#333d4d}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.fact b{display:block;font-size:20px;color:var(--teald)}
+.fact span{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:18px 0}
+.track{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s}
+.track:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.track .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:999px;background:#e7f6f0;color:var(--teald);margin-bottom:10px}
+.track .tag.fl{background:#e8f1fb;color:#1d4f91}
+.track h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.track p{margin:0;color:var(--mut);font-size:14.5px}
+.track .go{display:inline-block;margin-top:12px;font-weight:700;color:var(--teald);font-size:14.5px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0}
+.res .rcard{display:block;background:linear-gradient(150deg,#ffffff,#f0f7f3);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s}
+a.rcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.res .k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.res h3{margin:6px 0 6px;font-size:18px}
+.res p{margin:0;color:var(--mut);font-size:14.5px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+.q .cat{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.q h3{margin:5px 0 10px;font-size:18px;line-height:1.4}
+.q ol{list-style:none;margin:0;padding:0}
+.q ol li{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;background:#fafbfa;font-size:15px}
+.ans{background:var(--good);border:1px solid var(--goodline);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+.ans b{color:var(--teald)}
+.cta{background:linear-gradient(150deg,var(--teal),var(--teald));border-radius:22px;color:#fff;padding:30px 24px;text-align:center;margin:36px 0 10px;box-shadow:var(--shadow-lg)}
+.cta h2{color:#fff;margin:0 0 6px}
+.cta a{background:#fff;color:var(--teald);padding:12px 24px;border-radius:999px;font-weight:800;text-decoration:none;display:inline-block;margin-top:12px}
+.cta p{margin:4px 0;color:#d8f3ea}
+.faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 22px 14px;box-shadow:var(--shadow);margin:16px 0}
+.faq h3{margin:16px 0 4px;font-size:16.5px}
+.faq p{color:#33473f;margin:0 0 6px}
+nav.pages{background:var(--surface);border-top:1px solid var(--line);padding:20px;margin-top:40px}
+nav.pages div{max-width:880px;margin:0 auto;line-height:2}
+nav.pages a{color:var(--teald);text-decoration:none;margin-right:16px;font-size:15px;white-space:nowrap;font-weight:600}
+nav.pages div{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}
+nav.pages div b{flex:0 0 100%}
+nav.pages a{margin-right:0;white-space:normal}
+
+nav.pages a:hover{text-decoration:underline}
+footer{max-width:880px;margin:0 auto;padding:16px 20px 36px;color:var(--mut);font-size:14px}
+article p{font-size:16.5px}
+article h2{font-size:24px}
+article li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#eef4f0}
+
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
+.fig figcaption{color:var(--mut);font-size:13.5px;margin-top:12px}
+.fig h3{margin:0 0 12px;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.step{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
+.step b{display:block;font-size:15px;margin-bottom:4px}
+.step p{margin:0;font-size:13.5px;color:var(--mut)}
+.chipwrap{display:flex;flex-wrap:wrap;gap:10px}
+.wchip{background:#eef6f2;border:1.5px solid #bcd8cc;color:var(--deep);font-weight:700;font-size:14.5px;border-radius:999px;padding:9px 16px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.cmp{grid-template-columns:1fr}}
+.cmp .col{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfdfb}
+.cmp .col h4{margin:0 0 10px;font-size:15px;color:var(--deep)}
+.cmp .row{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.cmp .row svg{flex:0 0 54px}
+.cmp .row p{margin:0;font-size:14px}
+.cmp .row b{color:var(--ink)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stage{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:center}
+.stage svg{width:84px;height:64px}
+.stage b{display:block;margin-top:8px;font-size:15px}
+.stage p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.boxn{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.boxn .k{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.boxn .v{font-size:16.5px;font-weight:700}
+.boxn p{margin:4px 0 0;font-size:13.5px;color:var(--mut)}
+
+/* ===== v2 modern layer (2026-11-26) ===== */
+:root{--radius:20px;--shadow:0 2px 4px rgba(7,42,52,.05),0 16px 36px -14px rgba(7,42,52,.22);--shadow-lg:0 4px 8px rgba(7,42,52,.06),0 28px 56px -20px rgba(7,42,52,.30)}
+body{font-size:17px;line-height:1.65}
+main{padding-top:26px}
+h1{font-size:clamp(34px,5.4vw,50px)}
+h2{font-size:clamp(26px,3.8vw,33px);margin:44px 0 12px}
+.hero{background:radial-gradient(720px 340px at 88% -60px,rgba(242,181,68,.20),transparent 60%),radial-gradient(120% 160% at 85% -20%,#14655a 0%,transparent 55%),linear-gradient(160deg,var(--deep) 0%,var(--deep2) 100%)}
+.btn{box-shadow:0 6px 18px rgba(15,118,110,.25)}
+.cta{background:radial-gradient(500px 240px at 90% -40px,rgba(242,181,68,.28),transparent 60%),linear-gradient(150deg,var(--deep),var(--teald));padding:40px 28px}
+.cta a{background:var(--gold);color:#231a04}
+.cta a:hover{background:#ffc95e}
+.card,.rcard,.track,.sp{transition:transform .18s,box-shadow .18s}
+a.card:hover,.res a.rcard:hover,a.track:hover,a.sp:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+footer{background:var(--deep);color:#9db8ad;max-width:none;margin:26px 0 0;padding:36px max(20px,calc(50% - 440px)) 40px;text-align:center}
+footer a{color:var(--gold)}
+.photo{margin:22px 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{color:var(--mut);font-size:13.5px;padding:10px 16px 12px}
+.crumbs{font-size:.85rem;color:#5b6b72;margin:0 0 8px}.crumbs a{color:#0e6e6e;text-decoration:none;display:inline-block;padding:5px 2px}.crumbs a:hover{text-decoration:underline}.crumbs span{margin:0 .35em;color:#5c6b64}.hero{position:relative;overflow:hidden}.hero .slides{position:absolute;inset:0;z-index:0}.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero .scrim{position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,rgba(7,42,52,.93) 30%,rgba(7,42,52,.62) 62%,rgba(7,42,52,.28))}.hero>*{position:relative;z-index:1}.byline{font-size:13.5px;color:#9fc9bb;margin:10px 0 0;letter-spacing:.01em}
+.related{margin-top:6px}
+:focus-visible{outline:3px solid #0f766e;outline-offset:2px}.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#0b5a54;padding:10px 14px;border-radius:0 0 8px 0;font-weight:700;z-index:99}.skip:focus{left:0}
+.bars{margin:14px 0}
+.barrow{display:grid;grid-template-columns:minmax(130px,220px) 1fr 86px;gap:10px;align-items:center;margin:7px 0;font-size:14.5px}
+.barrow .bl{font-weight:600}
+.bartrack{background:#e7eee9;border-radius:999px;height:16px;overflow:hidden}
+.barfill{height:100%;background:linear-gradient(90deg,var(--teal),#14a08a);border-radius:999px}
+.barfill.gold{background:linear-gradient(90deg,#d99a26,var(--gold))}
+.barrow .bv{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.barrow{grid-template-columns:110px 1fr 70px;font-size:13px}}
+.tblwrap{overflow-x:auto;margin:14px 0}
+.tblwrap table{margin:0;min-width:560px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:18px 0;box-shadow:var(--shadow)}
+.calc h3{margin:0 0 4px;font-size:19px}
+.calc .sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.calc .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.calc label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+.calc input,.calc select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;background:#fbfdfb;color:var(--ink)}
+.calc input:focus,.calc select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.calc .out{background:var(--good);border:1px solid var(--goodline);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:16px}
+.calc .out b.big{font-size:22px;color:var(--teald)}
+.calc .steps{margin:10px 0 0;padding-left:20px;color:#33473f;font-size:15px}
+.calc .err{background:#fdf0ec;border:1px solid #f2c4b3;color:#8a3b1d;border-radius:12px;padding:12px 14px;margin-top:16px;display:none}
+.preset{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.preset button{background:#eef6f2;border:1.5px solid #bcd8cc;color:var(--deep);font-weight:700;font-size:13.5px;border-radius:999px;padding:7px 13px;cursor:pointer}
+.preset button:hover{background:#e0f0e7}
+.method{background:#f4f8f5;border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin:18px 0}
+.method h3{margin:0 0 8px}
+.snapshot{background:linear-gradient(150deg,#ffffff,#f0f7f3);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
+.snapshot h2{margin:0 0 8px;font-size:22px}
+/*pp-a11y-r4*/main p a:not(.btn),main li a:not(.btn),.card p a:not(.btn){text-decoration:underline;text-underline-offset:2px}nav.pages a,footer a{display:inline-block;padding-top:6px;padding-bottom:6px;min-height:24px}.btn,.logo{min-height:44px}.vthumb:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Spray Coverage Calculator", "description": "Free spray coverage calculator with steps shown: total gallons for an area at a label carrier rate, trigger time from sprayer output, coverage speed, tank counts and concentrate totals. Acres supported.", "image": "https://pestpass.app/img/boom-sprayer-pesticide-application.webp", "author": {"@type": "Organization", "name": "PestPass"}, "publisher": {"@type": "Organization", "name": "PestPass"}, "mainEntityOfPage": "https://pestpass.app/resources/spray-coverage-calculator/", "dateModified": "2026-12-17", "datePublished": "2026-12-17"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much spray covers 10,000 sq ft at 1 gallon per 1,000 sq ft?", "acceptedAnswer": {"@type": "Answer", "text": "10,000 sq ft is 10 label-units, so 10 \u00d7 1 = 10 gallons of finished spray. At 0.5 gallons per minute output that is 20 minutes of trigger time, covering 500 sq ft per minute."}}, {"@type": "Question", "name": "How many gallons does one acre need?", "acceptedAnswer": {"@type": "Answer", "text": "An acre is 43,560 sq ft, so at 1 gallon per 1,000 sq ft it needs 43.56 gallons; at 2 gallons per 1,000 sq ft, 87.12 gallons. The calculator converts acres for you and reports tank counts if you enter a tank size."}}, {"@type": "Question", "name": "How do I find coverage speed from sprayer output?", "acceptedAnswer": {"@type": "Answer", "text": "Invert the carrier ratio: output in gallons per minute divided by the carrier rate in gallons per 1,000 sq ft, times 1,000. Half a gallon per minute at 1 gallon per 1,000 sq ft covers 500 sq ft per minute."}}, {"@type": "Question", "name": "Why measure sprayer output instead of using the spec sheet?", "acceptedAnswer": {"@type": "Answer", "text": "Output changes with pressure, nozzle wear and hose length. If measured output is 0.4 gpm instead of 0.5, coverage speed drops by a fifth and a label-rate job becomes an under-application. Time the sprayer filling a known container at working pressure."}}, {"@type": "Question", "name": "How do I check a finished job against the label?", "acceptedAnswer": {"@type": "Answer", "text": "Divide gallons applied by area in thousands of square feet. Three gallons on 600 sq ft is 5 gallons per 1,000 sq ft \u2014 over a label maximum of 4. The same check applies to product rate versus the label maximum."}}]}</script>
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8830784435507158" crossorigin="anonymous"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><a class="logo" href="https://pestpass.app/"><img src="https://pestpass.app/pp-tile-96.png" alt="PestPass home" width="96" height="96" decoding="async">PestPass</a><a class="btn" href="https://pestpass.app/">Open the free app</a></header>
+<div class="hero"><div class="slides"><img fetchpriority="high" src="../../img/boom-sprayer-pesticide-application.webp" alt="" aria-hidden="true" width="1000" height="656" decoding="async"></div><div class="scrim"></div><div class="hin"><span class="eyebrow">Free calculator</span><h1>Spray Coverage Calculator</h1><p class="byline">By PestPass &middot; Last reviewed December 2026</p>
+<p class="lede">How much spray, how long, how many tanks? Enter the area, carrier rate and sprayer output — <b>coverage, time and speed</b> come back with the steps shown in exam format.</p></div></div>
+<main id="main" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://pestpass.app/">PestPass</a><span>›</span><a href="https://pestpass.app/resources/">Resources</a><span>›</span><span aria-current="page">Spray Coverage Calculator</span></nav>
+<figure class="photo"><img loading="lazy" src="../../img/boom-sprayer-pesticide-application.webp" alt="A tractor-mounted boom sprayer applying pesticide across an open field in a wide, even swath." width="1000" height="656" decoding="async" fetchpriority="high"><figcaption>Coverage math is one ratio viewed four ways: gallons, minutes, speed and tanks. Photo: Zeynel Cebeci / Wikimedia Commons, CC BY-SA 4.0.</figcaption></figure>
+<article>
+
+<h2>What this calculator does</h2>
+<p>Coverage math answers the questions that decide whether a spray job works: how much finished spray does this area need, how long will it take at my sprayer's output, how fast am I covering ground, and how many tanks is that? Those four numbers are one ratio viewed from four sides, and the licensing exam tests all of them — output-versus-area problems are a standard shape among the 112 math-flagged questions in the PestPass bank. Enter your job below and the steps are shown in exam format, so you learn the moves while you get the answer.</p>
+<div class="calc" id="calc-cov">
+<h3>Coverage, time and tanks for a spray job</h3>
+<p class="sub">Area and label carrier rate give total spray; sprayer output gives time and coverage speed.</p>
+<div class="preset"><button type="button" data-preset="cov1">Example: 10,000 sq ft at 1 gal/1,000, 0.5 gpm</button><button type="button" data-preset="cov2">Example: 1 acre at 2 gal/1,000, 1 gpm, 50-gal tank</button></div>
+<div class="fields">
+<div><label for="covArea">Area to treat</label><input id="covArea" type="number" inputmode="decimal" min="0" step="any" value="10000"></div>
+<div><label for="covUnit">Area unit</label><select id="covUnit"><option value="sqft" selected>square feet</option><option value="acre">acres</option></select></div>
+<div><label for="covRate">Carrier rate (gal per 1,000 sq ft)</label><input id="covRate" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
+<div><label for="covGpm">Sprayer output (gallons per minute)</label><input id="covGpm" type="number" inputmode="decimal" min="0" step="any" value="0.5"></div>
+<div><label for="covTank">Tank size (gallons, optional)</label><input id="covTank" type="number" inputmode="decimal" min="0" step="any" value=""></div>
+<div><label for="covOz">Concentrate (fl oz per gallon, optional)</label><input id="covOz" type="number" inputmode="decimal" min="0" step="any" value=""></div>
+</div>
+<div class="out" id="covOut" aria-live="polite"></div>
+<div class="err" id="covErr">Enter an area, carrier rate and sprayer output greater than zero.</div>
+</div>
+<h2>The four numbers are one ratio</h2>
+<p>Start from the label's carrier rate — gallons of finished spray per 1,000 square feet. Divide the job area by 1,000 and you have label-units; multiply by the carrier rate and you have total gallons. Divide total gallons by sprayer output and you have minutes of trigger time. Invert the same ratio and you have coverage speed: at 1 gallon per 1,000 square feet, a sprayer putting out half a gallon a minute covers 500 square feet a minute — half the output, half the area, same minute. That inversion is the exact move exam questions test when they ask how much area a given output covers, and it needs no formula beyond the ratio itself.</p>
+<h2>Acres, and the conversion that catches people</h2>
+<p>One acre is 43,560 square feet, so an acre at 1 gallon per 1,000 square feet needs 43.56 gallons of finished spray — a number worth sanity-checking against your tank before you start, which is why the calculator reports tank counts when you give it a tank size. The common exam error is treating an acre as 40,000 or 10,000 square feet; the common field error is discovering mid-job that the area needs three tanks, not one. Both are the same failure: skipping the unit conversion. Convert first, in writing, every time.</p>
+<h2>Output is measured, not assumed</h2>
+<p>Every number on this page is only as honest as the output figure you enter. Sprayer output changes with pressure, nozzle wear and hose length, which is why calibration — timing how long the sprayer takes to fill a known container at working pressure — is an exam topic in its own right. If your measured output is 0.4 gallons per minute instead of the 0.5 on the spec sheet, coverage speed drops by a fifth and a job planned at the label rate quietly becomes an under-application. Measure output, then run the numbers; our <a href="/resources/sprayer-calibration-guide/">sprayer calibration guide</a> covers the bucket test and the other standard methods.</p>
+<h2>Checking the finished job against the label</h2>
+<p>The same ratio runs backward after the job: gallons actually applied, divided by area in thousands of square feet, is the applied carrier rate — and product applied divided the same way is the applied product rate to compare with the label maximum. If 3 gallons went onto 600 square feet, that is 5 gallons per 1,000 square feet; against a label permitting 4, the application was over the label. Running this check on paper before the job, with this calculator, is how the error gets caught while it is still arithmetic.</p>
+<h2>How this maps to the exam</h2>
+<p>Coverage and output problems sit inside the science categories — General Knowledge, HPC, WDO and Lawn &amp; Ornamental carry most of the bank's 112 math questions — dressed as label and equipment questions. The reliable sequence is always the same: convert the area to the label's units, scale the ratio, then invert it if the question asks about time or speed. Drill that sequence here, work the five standard problems in <a href="/resources/pesticide-math-practice/">Pesticide Math Practice</a>, mix with the <a href="/resources/pesticide-dilution-calculator/">dilution calculator</a>, then test yourself under time pressure in <a href="https://pestpass.app/">the free app</a>.</p>
+<h2>Sources &amp; official references</h2>
+<ul><li><a href="https://www.epa.gov/pesticide-labels/introduction-pesticide-labels">EPA — Introduction to Pesticide Labels</a> — Label carrier rates and directions are the legal basis for every coverage number.</li><li><a href="https://npic.orst.edu/health/readlabel.html">NPIC — Reading the Pesticide Label</a> — Plain-language guide to finding rates and maximums on the label.</li></ul>
+<script>
+
+function ppNum(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?null:v;}
+function ppFmt(x,d){if(x===null||!isFinite(x))return '—';var s=x.toFixed(d===undefined?2:d);if(s.indexOf('.')>-1)s=s.replace(/0+$/,'').replace(/\.$/,'');return s;}
+function ppShow(outId,errId,html){var o=document.getElementById(outId),e=document.getElementById(errId);if(html){o.innerHTML=html;o.style.display='block';e.style.display='none';}else{o.style.display='none';e.style.display='block';}}
+
+function calcCov(){
+  var a=ppNum('covArea'),unit=document.getElementById('covUnit').value,r=ppNum('covRate'),g=ppNum('covGpm'),tank=ppNum('covTank'),oz=ppNum('covOz');
+  if(a===null||r===null||g===null||a<=0||r<=0||g<=0){ppShow('covOut','covErr',null);return;}
+  var sqft=unit==='acre'?a*43560:a;
+  var units=sqft/1000, gal=r*units, mins=gal/g, speed=g/r*1000;
+  var steps='';
+  if(unit==='acre')steps+='<li>Convert acres: '+ppFmt(a)+' × 43,560 = '+ppFmt(sqft,0)+' sq ft.</li>';
+  steps+='<li>Label-units: '+ppFmt(sqft,0)+' sq ft ÷ 1,000 = '+ppFmt(units)+'.</li>';
+  steps+='<li>Total finished spray: '+ppFmt(r)+' gal × '+ppFmt(units)+' = '+ppFmt(gal)+' gal.</li>';
+  steps+='<li>Trigger time: '+ppFmt(gal)+' gal ÷ '+ppFmt(g)+' gpm = '+ppFmt(mins,1)+' minutes.</li>';
+  steps+='<li>Coverage speed: '+ppFmt(g)+' gpm at '+ppFmt(r)+' gal/1,000 sq ft = '+ppFmt(speed,0)+' sq ft per minute.</li>';
+  var extra='';
+  if(tank!==null&&tank>0){var tanks=gal/tank;extra+=' That is <b>'+ppFmt(tanks,1)+' tank(s)</b> of '+ppFmt(tank)+' gal ('+Math.ceil(tanks)+' fill(s) with the last one partial).';
+    steps+='<li>Tanks: '+ppFmt(gal)+' gal ÷ '+ppFmt(tank)+' gal = '+ppFmt(tanks,1)+' tanks.</li>';}
+  if(oz!==null&&oz>0){extra+=' Concentrate needed: <b>'+ppFmt(oz*gal)+' fl oz</b> total.';
+    steps+='<li>Concentrate: '+ppFmt(oz)+' fl oz/gal × '+ppFmt(gal)+' gal = '+ppFmt(oz*gal)+' fl oz.</li>';}
+  ppShow('covOut','covErr','<b class="big">'+ppFmt(gal)+' gallons</b> of finished spray, about <b class="big">'+ppFmt(mins,1)+' minutes</b> of trigger time at '+ppFmt(speed,0)+' sq ft/min.'+extra+'<ol class="steps">'+steps+'</ol>');
+}
+function setVal(id,v){document.getElementById(id).value=v;}
+var PRESETS={cov1:function(){setVal('covArea',10000);setVal('covUnit','sqft');setVal('covRate',1);setVal('covGpm',0.5);setVal('covTank','');setVal('covOz','');calcCov();},
+ cov2:function(){setVal('covArea',1);setVal('covUnit','acre');setVal('covRate',2);setVal('covGpm',1);setVal('covTank',50);setVal('covOz','');calcCov();}};
+document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){PRESETS[b.getAttribute('data-preset')]();});});
+['covArea','covUnit','covRate','covGpm','covTank','covOz'].forEach(function(id){document.getElementById(id).addEventListener('input',calcCov);document.getElementById(id).addEventListener('change',calcCov);});
+calcCov();
+</script>
+
+</article>
+<div class="cta"><h2 style="margin:0;color:#fff">Study free in PestPass</h2><p>4,700+ questions &middot; 2,200+ flashcards &middot; photo ID drills</p><a href="https://pestpass.app/">Open the free app</a></div>
+<h2>Common questions</h2>
+<div class="faq"><h3>How much spray covers 10,000 sq ft at 1 gallon per 1,000 sq ft?</h3><p>10,000 sq ft is 10 label-units, so 10 × 1 = 10 gallons of finished spray. At 0.5 gallons per minute output that is 20 minutes of trigger time, covering 500 sq ft per minute.</p><h3>How many gallons does one acre need?</h3><p>An acre is 43,560 sq ft, so at 1 gallon per 1,000 sq ft it needs 43.56 gallons; at 2 gallons per 1,000 sq ft, 87.12 gallons. The calculator converts acres for you and reports tank counts if you enter a tank size.</p><h3>How do I find coverage speed from sprayer output?</h3><p>Invert the carrier ratio: output in gallons per minute divided by the carrier rate in gallons per 1,000 sq ft, times 1,000. Half a gallon per minute at 1 gallon per 1,000 sq ft covers 500 sq ft per minute.</p><h3>Why measure sprayer output instead of using the spec sheet?</h3><p>Output changes with pressure, nozzle wear and hose length. If measured output is 0.4 gpm instead of 0.5, coverage speed drops by a fifth and a label-rate job becomes an under-application. Time the sprayer filling a known container at working pressure.</p><h3>How do I check a finished job against the label?</h3><p>Divide gallons applied by area in thousands of square feet. Three gallons on 600 sq ft is 5 gallons per 1,000 sq ft — over a label maximum of 4. The same check applies to product rate versus the label maximum.</p></div>
+<section class="related" aria-label="Related pages">
+<h2>Related pages</h2>
+<div class="res"><a class="rcard" href="/resources/pesticide-dilution-calculator/"><span class="k">Calculator</span><h3>Pesticide Dilution Calculator</h3><p>Tank mix, percent mix and area-rate product amounts, steps shown.</p></a><a class="rcard" href="/resources/sprayer-calibration-guide/"><span class="k">Guide</span><h3>Sprayer Calibration Guide</h3><p>Output, speed and nozzle math that make rates real.</p></a><a class="rcard" href="/resources/pesticide-math-practice/"><span class="k">Study guide</span><h3>Pesticide Math Practice</h3><p>Five standard problems worked step by step in exam format.</p></a><a class="rcard" href="/resources/perimeter-treatment-guide/"><span class="k">Guide</span><h3>Perimeter Treatment Guide</h3><p>Band widths, rates and coverage for perimeter work.</p></a><a class="rcard" href="/resources/exam-topic-weight-analysis/"><span class="k">Data</span><h3>Exam Topic-Weight Analysis</h3><p>Where the 112 math questions sit across states and categories.</p></a><a class="rcard" href="/resources/pest-control-sprayer-types-and-equipment-guide/"><span class="k">Study guide</span><h3>Pest Control Sprayer Types and Calibration Equipment Guide</h3><p>Compressed-air, backpack, power, boom and airblast sprayers compared — what each does well, where each fails, and…</p></a><a class="rcard" href="/resources/area-and-coverage-math-practice/"><span class="k">Exam prep</span><h3>Area and Coverage Math Practice: Square Feet, Acres and Bands</h3><p>Worked area and coverage math for the licensing exam: rectangle and L-shaped areas, perimeter bands, acre…</p></a></div>
+</section>
+</main>
+<nav class="pages" aria-label="More PestPass pages"><div><b>More free practice pages:</b><br><a href="/about/">About &amp; Contact</a><a href="/resources/">Study Resources</a><a href="/pest-control-license-exam-practice-questions/">All practice questions</a><a href="/georgia-certified-operator-practice-test/">Georgia Certified Operator</a><a href="/georgia-registered-technician-exam/">Georgia Registered Technician</a><a href="/florida-certified-operator-exam-prep/">Florida Certified Operator</a><a href="/texas-certified-applicator-practice-test/">Texas Certified Applicator</a><a href="/north-carolina-certified-applicator-exam-prep/">North Carolina Certified Applicator</a></div></nav>
+<footer>PestPass is a free study tool for pest control licensing exams. It is not affiliated with the North Carolina Department of Agriculture &amp; Consumer Services, the Georgia Department of Agriculture, the Georgia Structural Pest Control Commission, FDACS, the Texas Department of Agriculture, or any testing provider. Exam rules change — always confirm current requirements with your state regulator.<br><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/editorial-standards/">Editorial Standards</a> · <a href="/corrections/">Corrections</a><br>PestPass is an independent, unofficial study tool and is not affiliated with, endorsed by, or sponsored by any state agriculture department or licensing board.</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PestPass", "item": "https://pestpass.app/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://pestpass.app/resources/"}, {"@type": "ListItem", "position": 3, "name": "Spray Coverage Calculator", "item": "https://pestpass.app/resources/spray-coverage-calculator/"}]}</script>
+</body>
+</html>
