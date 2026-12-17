@@ -2701,6 +2701,10 @@ body:not(.light-mode) .pp-landing-top{background:rgba(11,21,24,.9);}
 .pp-landing-nav a{color:var(--lp-ink);font-size:15px;font-weight:600;text-decoration:none;padding:8px 2px;}
 .pp-landing-nav a:hover{color:var(--lp-teald);text-decoration:underline;}
 body:not(.light-mode) .pp-landing-nav a:hover{color:#5fd3c4;}
+.pp-landing-openapp{background:var(--lp-teal,#0f766e);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:44px;}
+.pp-landing-openapp:hover{background:var(--lp-teald,#0b5a54);}
+.pp-landing-openapp:focus-visible{outline:3px solid #0f766e;outline-offset:2px;}
+@media(max-width:760px){.pp-landing-topin{flex-wrap:wrap;padding:10px 14px;row-gap:6px}.pp-landing-nav{flex-basis:100%;justify-content:flex-start;gap:2px 16px}.pp-landing-nav a{font-size:14px;padding:6px 2px}.pp-landing-openapp{margin-left:auto;padding:9px 14px;font-size:14.5px;min-height:40px}}
 .pp-landing-back{display:none;align-items:center;gap:7px;min-height:44px;margin:0 0 22px;padding:10px 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;}
 .pp-landing-back:hover{border-color:#fff;}
 .pp-landing-back:active{transform:scale(.98);}
@@ -4106,6 +4110,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
         <a href="/resources/">Resources</a>
         <a href="/exam-prep/">Exam Prep</a>
         <a href="/videos/">Videos</a>
+        <button type="button" class="pp-landing-openapp" onclick="ppLandingEnter()">Open the free app</button>
       </nav>
     </div>
   </header>
