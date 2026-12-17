@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="PestPass needs an internet connection to load. Reconnect and try again.">
 <title>PestPass — connection required</title>
 <style>
   html,body{margin:0;padding:0;height:100%;background:#0e1014;color:#f4f5f9;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
@@ -13,18 +15,18 @@
   h1{font-size:19px;margin:18px 0 8px;}
   p{font-size:14px;line-height:1.55;color:#b9bec9;margin:0 0 20px;}
   button{background:#4ec9e1;color:#08222b;border:0;border-radius:10px;font-size:15px;font-weight:700;padding:12px 26px;cursor:pointer;}
-</style>
+:focus-visible{outline:3px solid #0f766e;outline-offset:2px}.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#0b5a54;padding:10px 14px;border-radius:0 0 8px 0;font-weight:700;z-index:99}.skip:focus{left:0}/*pp-a11y-r4*/main p a:not(.btn),main li a:not(.btn),.card p a:not(.btn){text-decoration:underline;text-underline-offset:2px}nav.pages a,footer a{display:inline-block;padding-top:6px;padding-bottom:6px;min-height:24px}.btn,.logo{min-height:44px}.vthumb:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}</style>
 </head>
 <body>
-<div class="wrap"><div class="card">
+<main class="wrap" id="main"><div class="card">
   <div class="logo">Pest<span>Pass</span></div>
   <h1>You need an internet connection</h1>
   <p>PestPass lives on your home screen, but it runs online. Check your connection and try again — your progress is saved on this device and will be right where you left it.</p>
   <button onclick="location.reload()">Try again</button>
-</div></div>
+</div></main>
 <script>
   window.addEventListener('online', function(){ location.reload(); });
 </script>
-<footer style="max-width:880px;margin:0 auto;padding:16px 20px 36px;color:#9db8ad;font-size:13px;line-height:1.6;text-align:center">PestPass is a free study tool for pest control licensing exams.<br><a href="/privacy-policy/" style="color:#4ec9e1">Privacy Policy</a> · <a href="/terms/" style="color:#4ec9e1">Terms</a> · <a href="/about/" style="color:#4ec9e1">About</a> · <a href="/contact/" style="color:#4ec9e1">Contact</a><br>PestPass is an independent, unofficial study tool and is not affiliated with, endorsed by, or sponsored by any state agriculture department or licensing board.</footer>
+<footer style="max-width:880px;margin:0 auto;padding:16px 20px 36px;color:#9db8ad;font-size:13px;line-height:1.6;text-align:center">PestPass is a free study tool for pest control licensing exams.<br><a href="/privacy-policy" style="color:#4ec9e1">Privacy Policy</a> · <a href="/terms/" style="color:#4ec9e1">Terms</a> · <a href="/about/" style="color:#4ec9e1">About</a> · <a href="/contact/" style="color:#4ec9e1">Contact</a><br>PestPass is an independent, unofficial study tool and is not affiliated with, endorsed by, or sponsored by any state agriculture department or licensing board.</footer>
 </body>
 </html>
