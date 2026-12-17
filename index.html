@@ -2016,6 +2016,7 @@ body.menu-open #menu-drawer{transform:translateX(0);visibility:visible;}
 body.light-mode{ --bg:#faf1ec; --bg3:#f4e4da; }
 body.light-mode.state-fl{ --bg:#ecf7f3; --bg3:#ddefe8; }
 body.light-mode.state-nc{ --bg:#eef2f9; --bg3:#dfe8f4; }
+body.light-mode.state-tx{ --bg:#f3efe6; --bg3:#e9e1cf; }
 
 /* ── State banner (home screen, under the header) ── */
 .state-banner{
@@ -3862,7 +3863,7 @@ animation:arenaAmbientPulse 4.5s ease-in-out infinite alternate;
 <div style="max-width:640px;margin:0 auto;padding:24px 18px;font-family:Georgia,serif;line-height:1.65;color:#1c2a24;">
 <h1>PestPass — Pest Control Exam Prep</h1>
 <p>PestPass is a free online study app for pest control licensing exams in <strong>Georgia, Florida, Texas and North Carolina</strong>. It holds more than 4,700 practice questions with plain-English explanations, over 2,200 flashcards, 140 photo ID questions with true-to-size scale bars, timed mock exams graded at the real pass marks, and study guides for every category — built from the official state rules and study material. PestPass was built by a Georgia pest control technician studying for his own Certified Operator exam, and it is written for working technicians and operators preparing the same way: in the gaps of a working week, at real exam difficulty.</p>
-<p><strong>Georgia:</strong> Certified Operator (General Knowledge, HPC, WDO) at a 70% pass mark, Registered Technician, DNR nuisance wildlife at 80%, Lawn &amp; Ornamental Category 24, and mosquito control. <strong>Florida:</strong> Certified Operator under Chapter 482 (GHP, Termite/WDO, Lawn &amp; Ornamental, Fumigation Special ID) at 75% &mdash; a separate exam for each category &mdash; plus Limited Certification, ID Cardholder training, and Chapter 388 mosquito control. <strong>Texas:</strong> Certified Applicator and Technician (Pest Control, Termite/WDO, Lawn &amp; Ornamental, Weed Control, Fumigation) at 70%, and Agricultural Public Health, Category 12. <strong>North Carolina:</strong> Certified Applicator (Core plus the P, W and F phase exams) at 70%, Registered Technician training prep, and fumigation.</p> <p><strong>The sittings themselves differ by state.</strong> A Florida Certified Operator exam runs up to 200 questions in four hours for a single category, passed at 75%. Florida mosquito control under Chapter 388 is two 50-question exams, each passed at 70%. Georgia’s DNR nuisance wildlife exam is 50 questions, passed at 80%. The pass marks otherwise are 70% in Georgia, 70% in Texas and 70% in North Carolina &mdash; and PestPass grades every mock at the real line for the state and track you picked.</p>
+<p><strong>Georgia:</strong> Certified Operator (General Knowledge, HPC, WDO) at a 70% pass mark, Registered Employee, DNR nuisance wildlife at 80%, Lawn &amp; Ornamental Category 24, and mosquito control. <strong>Florida:</strong> Certified Operator under Chapter 482 (GHP, Termite/WDO, Lawn &amp; Ornamental, Fumigation Special ID) at 75% &mdash; a separate exam for each category &mdash; plus Limited Certification, ID Cardholder training, and Chapter 388 mosquito control. <strong>Texas:</strong> Certified Applicator and Technician (Pest Control, Termite/WDO, Lawn &amp; Ornamental, Weed Control, Fumigation) at 70%, and Agricultural Public Health, Category 12. <strong>North Carolina:</strong> Certified Applicator (Core plus the P, W and F phase exams) at 70%, Registered Technician training prep, and fumigation.</p> <p><strong>The sittings themselves differ by state.</strong> A Florida Certified Operator exam runs up to 200 questions in four hours for a single category, passed at 75%. Florida mosquito control under Chapter 388 is two 50-question exams, each passed at 70%. Georgia’s DNR nuisance wildlife exam is 50 questions, passed at 80%. The pass marks otherwise are 70% in Georgia, 70% in Texas and 70% in North Carolina &mdash; and PestPass grades every mock at the real line for the state and track you picked.</p>
 <p>Study the way the exams are built: pick your state and track, work a category hub — general knowledge, household pest control, wood-destroying organisms, fumigation, lawn and ornamental, weed control, mosquito control — then review every missed question with a plain-English explanation. Flashcards, true/false blitz rounds, label-math drills with worked steps, and photo ID drills reinforce the same material, and full timed mock exams are graded at the real pass marks, from Georgia’s 70% pass mark to Florida’s 75%. Written study guides and video lessons cover the same ground for operators and technicians who would rather read or watch first.</p> <p><strong>What is inside, category by category:</strong> General Knowledge is the foundation every track shares &mdash; pest identification and biology, pesticide labels and safety, application methods, and the rules underneath all of it. Household Pest Control covers the indoor accounts: cockroaches, ants, stored-product pests, flies, rodents and occasional invaders, and the inspections that find them. Wood-Destroying Organisms is termites, wood-boring beetles and wood-decaying fungi, plus the inspection reports and treatment standards that govern WDO work. Fumigation covers structural fumigation &mdash; the fumigants, the sealing, the safety procedures and the clearing of a tented structure. Lawn &amp; Ornamental works outside: turf and ornamental pests, plant injury and the products used on landscapes. Weed Control is herbicide work &mdash; weed identification, turf weeds and selective control. Mosquito Control covers larval and adult mosquito management, surveillance and public-health application. Each category carries its own question bank, flashcards and drills in the app, scoped to your state’s version of that exam.</p>
 <p><strong>How studying works:</strong> Start on your state's track and work one category at a time. Every practice question gives you the correct answer with a plain-English explanation, and anything you miss is saved to a Missed Questions set you can drill until it sticks. Flashcards and true/false rounds fit the short sessions &mdash; a few minutes between stops counts &mdash; and when a category feels solid, a full timed mock exam graded at your state's real pass mark shows whether you are ready or what to revisit. Progress, missed questions and scores are kept separate for each state, so studying toward a second license never tangles with the first. Your progress is saved on your device, so a session picks up where the last one left off.</p>
 <p>PestPass runs in your browser and needs JavaScript and an internet connection. Enable JavaScript to start studying, or read the free study resources first. PestPass is an independent, unofficial study tool — not affiliated with any state licensing agency — and studying is free.</p>
@@ -4382,7 +4383,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <!-- full hero (shown on first visit only) -->
       <div class="hero">
         <div class="hero-eye" id="hero-eye">Pest Control Exam Prep</div>
-        <div class="hero-title">Pass the <em id="hero-track-name">Certified Operator</em> Exam</div>
+        <div class="hero-title"><span id="hero-verb">Pass the</span> <em id="hero-track-name">Certified Operator</em> <span id="hero-noun">Exam</span></div>
       </div>
 
       <!-- ── STRONGEST / WEAKEST ── -->
@@ -6413,7 +6414,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       </div>
     </button>
     <div style="font-size:11px;line-height:1.6;color:var(--text3);padding:12px 0;">
-      PestPass is an independent, unofficial study tool and is not affiliated with, endorsed by, or sponsored by the Georgia Department of Agriculture, the Georgia Structural Pest Control Commission, the Georgia Department of Natural Resources, or the Florida Department of Agriculture and Consumer Services. Content is prepared for exam-preparation purposes and may not reflect the most current rules — always verify current requirements with the official issuing agency before relying on this app for licensure or compliance decisions.
+      PestPass is an independent, unofficial study tool and is not affiliated with, endorsed by, or sponsored by the Georgia Department of Agriculture, the Georgia Structural Pest Control Commission, the Georgia Department of Natural Resources, the Florida Department of Agriculture and Consumer Services, the Texas Department of Agriculture, or the North Carolina Department of Agriculture and Consumer Services. Content is prepared for exam-preparation purposes and may not reflect the most current rules — always verify current requirements with the official issuing agency before relying on this app for licensure or compliance decisions.
     </div>
   </div>
   <div style="padding:20px 18px;text-align:center;">
@@ -6432,7 +6433,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <div class="tutorial-step-icon">🎯</div>
       <div class="tutorial-step-body">
         <div class="tutorial-step-title">1. Pick your exam track</div>
-        <div class="tutorial-step-text">Certified Operator, Registered Employee, DNR Trapping, or Mosquito Control. Your questions, flashcards, and progress all follow your track.</div>
+        <div class="tutorial-step-text"><span id="tutorial-track-list">Certified Operator, Registered Employee, DNR Trapping, or Mosquito Control.</span> Your questions, flashcards, and progress all follow your track.</div>
         <button type="button" class="tutorial-step-link" onclick="tutorialGoTrack()">Choose your track →</button>
       </div>
     </div>
@@ -12431,7 +12432,15 @@ function applyExamState(){
     : 'GA rules, licensing, insurance & mock pesticide labels';
   var track = getExamTrack();
   var btnRTLabel = document.getElementById('track-btn-rt');
-  if(btnRTLabel) btnRTLabel.textContent = (st==='fl' && track==='rt') ? 'ID Cardholder' : (st==='tx' && track==='rt') ? 'Technician' : (st==='tx' && track==='co') ? 'Cert. Applicator' : (st==='nc' && track==='rt') ? 'Reg. Technician' : (st==='nc' && track==='co') ? 'Cert. Applicator' : 'Reg. Employee';
+  if(btnRTLabel) btnRTLabel.textContent = st==='fl' ? 'ID Cardholder' : st==='tx' ? 'Technician' : st==='nc' ? 'Reg. Technician' : 'Reg. Employee';
+  var btnCOLabel = document.getElementById('track-btn-co');
+  if(btnCOLabel) btnCOLabel.textContent = (st==='tx' || st==='nc') ? 'Cert. Applicator' : 'Cert. Operator';
+  var heroVerb = document.getElementById('hero-verb');
+  var heroNoun = document.getElementById('hero-noun');
+  if(heroVerb) heroVerb.textContent = (track==='rt' && (st==='fl' || st==='nc')) ? 'Train for the' : 'Pass the';
+  if(heroNoun) heroNoun.textContent = (track==='rt' && (st==='fl' || st==='nc')) ? 'Training' : 'Exam';
+  var tutTracks = document.getElementById('tutorial-track-list');
+  if(tutTracks) tutTracks.textContent = st==='fl' ? 'Certified Operator, ID Cardholder, or Mosquito Control.' : st==='tx' ? 'Certified Applicator, Technician, or Ag Public Health.' : st==='nc' ? 'Certified Applicator or Registered Technician.' : 'Certified Operator, Registered Employee, DNR Trapping, Mosquito Control, or Ornamental & Turf.';
   if(st==='fl' && track==='rt'){
     var heroName = document.getElementById('hero-track-name');
     if(heroName) heroName.textContent = 'ID Cardholder';
@@ -12463,7 +12472,7 @@ function applyExamState(){
   var coreName = document.getElementById('core-tile-name');
   if(coreName) coreName.textContent = st==='fl' ? 'Core (General Standards)' : 'General Standards';
   var coreSub = document.getElementById('core-tile-sub');
-  if(coreSub) coreSub.textContent = st==='fl' ? 'FL Core exam · Required with PHPC' : st==='tx' ? 'TX General Standards · Certified Applicator exam' : 'GA General Standards · Cat. 24 & 41';
+  if(coreSub) coreSub.textContent = st==='fl' ? 'FL Core exam · Required with PHPC' : st==='tx' ? 'TX General Standards · Certified Applicator exam' : st==='nc' ? 'NC Core · Certified Applicator exam' : 'GA General Standards · Cat. 24 & 41';
 }
 function categoryIsReachable(cat){
   if(!stateAllowsCat(cat)) return false;
@@ -12483,11 +12492,12 @@ function trackCategoryKeys(){
   if(t==='dnr') return ['DNRREG','DNRPROC'];
   if(t==='mosq' || t==='agph') return ['CORE','MOSBIO','LARV','ADULT','MOSLAW'];
   if(t==='lno') return ['CORE','LNO'];
+  var st = getExamState();
+  if(t==='rt' && (st==='fl' || st==='nc')) return ['GEN','HPC'];
   var keys = ['GEN','HPC','WDO'];
-  if(getExamState()==='fl'){
-    if(t==='rt') return ['GEN','HPC'];
-    keys.push('FUM'); keys.push('LNO'); keys.push('LIM');
-  }
+  if(st==='fl'){ keys.push('FUM'); keys.push('LNO'); keys.push('LIM'); }
+  else if(st==='tx'){ keys.push('FUM'); keys.push('LNO'); keys.push('WEED'); }
+  else if(st==='nc'){ keys.push('FUM'); }
   return keys;
 }
 // Pass threshold differs by track: DNR's real exam requires 80%, vs 70% for
@@ -12657,6 +12667,8 @@ const CAT_FULL_NAME = {                   // short key → display name
   FUM:'Fumigation',
   LNO:'Lawn & Ornamental',
   LIM:'Limited Certification',
+  CORE:'General Standards',
+  WEED:'Weed Control',
   DNRREG:'Regulations & Permits',
   DNRPROC:'Procedures & Damage ID',
   MOSBIO:'Mosquito Biology',
@@ -13259,7 +13271,7 @@ function openCatHub(cat){
 
   // Inspection Drill — WDO hub only (technician inspection scenarios)
   var inspectBtn = document.getElementById('cathub-btn-inspect');
-  if(inspectBtn) inspectBtn.style.display = (cat === 'WDO' && getExamState()==='ga') ? 'flex' : 'none';
+  if(inspectBtn) inspectBtn.style.display = (cat === 'WDO' && (getExamState()==='ga' || getExamState()==='nc')) ? 'flex' : 'none';
   var txInspectBtn = document.getElementById('cathub-btn-txinspect');
   if(txInspectBtn) txInspectBtn.style.display = (cat === 'WDO' && getExamState()==='tx') ? 'flex' : 'none';
 
@@ -13469,7 +13481,7 @@ function cathubGoInsectID(){
 function cathubGoGARegs(){
   if(!_catHubCurrent) return;
   window._bonusReturnHub = _catHubCurrent;
-  startQuiz(getExamState()==='fl' ? 'Florida Regulations' : 'Georgia Regulations', 20);
+  startQuiz(stateRegsCat(), 20);
 }
 
 function cathubGoHPCDrill(){
@@ -17890,7 +17902,7 @@ var MD_TEMPLATES = [
 var MD_GA_TEMPLATES = [0,4,5,6,7,8,9,10,13,14,15,17,18,19];
 function mdTemplateWeight(ti){
   var type = MD_CALC_TYPES[ti];
-  if(getExamState()==='fl' && MD_GA_TEMPLATES.indexOf(ti)!==-1) return 0;
+  if(getExamState()!=='ga' && MD_GA_TEMPLATES.indexOf(ti)!==-1) return 0;
   var base = MD_BASE_WEIGHT[type] || 1;
   var stat = mdCalcTypeStats[type];
   if(!stat || stat.total < 3) return base;
@@ -19929,7 +19941,7 @@ function showResults(){
     const th=passThreshold();
     document.getElementById('res-title').textContent=pass?'Mock Exam Passed':'Mock Exam Failed';
     v.textContent=pass?('✓ MOCK EXAM PASSED — '+th+'%+ required'):('✗ MOCK EXAM FAILED — '+th+'%+ required');
-    if(mockNote) mockNote.style.display='block';
+    if(mockNote){ var _msn={ga:'Georgia',fl:'Florida',tx:'Texas',nc:'North Carolina'}[getExamState()]||'Georgia'; mockNote.textContent='Practice simulation \u2014 not the official '+_msn+' exam format. The issuing agency publishes the passing score, but exact official question counts and time limits were not confirmed.'; mockNote.style.display='block'; }
     try{
       var mb=parseInt(safeLS.getItem(trackKey('mockexam_best'))||'0',10)||0;
       if(pct>mb) safeLS.setItem(trackKey('mockexam_best'), String(pct));
@@ -20298,7 +20310,7 @@ function exitQuiz(){
   // instead, where the same drill is one tap away, rather than stranding
   // the person on a screen that can't get them back to it.
   if(selectedQCat === 'Insect ID' || selectedQCat === 'Georgia Regulations' || selectedQCat === 'Florida Regulations' || selectedQCat === 'Texas Regulations' ||
-     selectedQCat === 'Inspection Procedures' || selectedQCat === 'Texas WDO Inspection' || selectedQCat === 'Visual ID'){
+     selectedQCat === 'North Carolina Regulations' || selectedQCat === 'Inspection Procedures' || selectedQCat === 'Texas WDO Inspection' || selectedQCat === 'Visual ID'){
     openCatHub(window._bonusReturnHub || 'HPC');
     return;
   }
@@ -23738,7 +23750,7 @@ function updateSWCards(){
   if(scores.length < 2){ swRow.style.display='none'; return; }
   scores.sort(function(a,b){ return a.v-b.v; });
   var weak = scores[0], best = scores[scores.length-1];
-  var abbr = {GEN:'GEN',HPC:'HPC',WDO:'WDO',FUM:'FUM',LNO:'L&O', LIM:'LTD',DNRREG:'REGS',DNRPROC:'PROC',MOSBIO:'BIO',LARV:'LARV',ADULT:'ADULT',MOSLAW:'LAW'};
+  var abbr = {GEN:'GEN',HPC:'HPC',WDO:'WDO',FUM:'FUM',LNO:'L&O',WEED:'WEED',CORE:'CORE', LIM:'LTD',DNRREG:'REGS',DNRPROC:'PROC',MOSBIO:'BIO',LARV:'LARV',ADULT:'ADULT',MOSLAW:'LAW'};
   document.getElementById('sw-best-cat').textContent = abbr[best.k];
   document.getElementById('sw-best-score').textContent = best.v+'%';
   document.getElementById('sw-weak-cat').textContent = abbr[weak.k];
@@ -23968,13 +23980,13 @@ function categoryTrend(key){
 
 function renderMasteryCards(){
   var track = getExamTrack();
-  var CAT_ORDER = track==='dnr' ? ['DNRREG','DNRPROC'] : (track==='mosq' || track==='agph') ? ['CORE','MOSBIO','LARV','ADULT','MOSLAW'] : track==='lno' ? ['CORE','LNO'] : (getExamState()==='fl' ? (track==='rt' ? ['GEN','HPC'] : ['GEN','HPC','WDO','FUM','LNO','LIM']) : (getExamState()==='tx' ? ['GEN','HPC','WDO','FUM','LNO','WEED'] : ['GEN','HPC','WDO']));
+  var CAT_ORDER = track==='dnr' ? ['DNRREG','DNRPROC'] : (track==='mosq' || track==='agph') ? ['CORE','MOSBIO','LARV','ADULT','MOSLAW'] : track==='lno' ? ['CORE','LNO'] : (getExamState()==='fl' ? (track==='rt' ? ['GEN','HPC'] : ['GEN','HPC','WDO','FUM','LNO','LIM']) : (getExamState()==='tx' ? ['GEN','HPC','WDO','FUM','LNO','WEED'] : getExamState()==='nc' ? (track==='rt' ? ['GEN','HPC'] : ['GEN','HPC','WDO','FUM']) : ['GEN','HPC','WDO']));
   var COL = track==='dnr' ? {
     DNRREG:'#5ec98c', DNRPROC:'#e0b23e'
   } : track==='mosq' ? {
     CORE:'#38b2ac', MOSBIO:'#7fe0a8', LARV:'#5eb8e8', ADULT:'#e88f5e', MOSLAW:'#c9a0f0'
   } : {
-    CORE:'#38b2ac', GEN:'#4ec9e1', HPC:'#a98eff', WDO:'#f5a040', FUM:'#f472a8', LNO:'#7cb342', LIM:'#7e57c2'
+    CORE:'#38b2ac', GEN:'#4ec9e1', HPC:'#a98eff', WDO:'#f5a040', FUM:'#f472a8', LNO:'#7cb342', WEED:'#4caf7d', LIM:'#7e57c2'
   };
 
   CAT_ORDER.forEach(function(key){
@@ -24563,7 +24575,7 @@ function renderHistoryElsewhere(){
   var hint = document.getElementById('history-elsewhere');
   if(!hint) return;
   var cur = trackKey('quizHistory');
-  var tracks = [['co','Certified Operator'],['rt',''],['dnr','DNR Trapping'],['mosq','Mosquito']];
+  var tracks = [['co',''],['rt',''],['dnr','DNR Trapping'],['mosq','Mosquito'],['lno','Ornamental & Turf'],['agph','Ag Public Health']];
   var states = [['ga','Georgia'],['fl','Florida'],['tx','Texas'],['nc','North Carolina']];
   var best = null;
   tracks.forEach(function(tp){
@@ -24575,7 +24587,7 @@ function renderHistoryElsewhere(){
       if(h && h.length){
         var ts = (h[0] && h[0].ts) ? h[0].ts : 0;
         if(!best || ts > best.ts){
-          var tl = tp[0]==='rt' ? (sp[0]==='fl' ? 'ID Cardholder' : sp[0]==='tx' ? 'Technician' : sp[0]==='nc' ? 'Registered Technician' : 'Registered Employee') : tp[1];
+          var tl = tp[0]==='rt' ? (sp[0]==='fl' ? 'ID Cardholder' : sp[0]==='tx' ? 'Technician' : sp[0]==='nc' ? 'Registered Technician' : 'Registered Employee') : tp[0]==='co' ? ((sp[0]==='tx'||sp[0]==='nc') ? 'Certified Applicator' : 'Certified Operator') : tp[1];
           best = { track: tp[0], state: sp[0], ts: ts, label: tl + ' · ' + sp[1] };
         }
       }
@@ -27291,7 +27303,7 @@ document.addEventListener('DOMContentLoaded', function(){
   function trunc(s, n){ s = String(s==null?'':s).replace(/\s+/g,' ').trim(); return s.length>n ? s.slice(0,n-1)+'…' : s; }
   function mk(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
   function curTrack(){ try{ return (typeof getExamTrack==='function') ? getExamTrack() : '?'; }catch(e){ return '?'; } }
-  function trackName(t){ return ({co:'Certified Operator',rt:'Registered Employee',dnr:'DNR Trapping',mosq:'Mosquito Control',lno:'Ornamental & Turf'})[t] || t; }
+  function trackName(t){ var st='ga'; try{ st=(typeof getExamState==='function')?getExamState():'ga'; }catch(e){} if(t==='rt') return st==='fl'?'ID Cardholder':st==='tx'?'Technician':st==='nc'?'Registered Technician':'Registered Employee'; if(t==='co') return (st==='tx'||st==='nc')?'Certified Applicator':'Certified Operator'; return ({dnr:'DNR Trapping',mosq:'Mosquito Control',lno:'Ornamental & Turf',agph:'Ag Public Health'})[t] || t; }
 
   // Footer version label
   try{
