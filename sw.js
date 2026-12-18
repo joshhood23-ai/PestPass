@@ -39,7 +39,7 @@ if (MIGRATING) {
 // offline. On activation it deletes every cache left by the old
 // offline-first worker (the app shell and the ~19 MB of photo packs), so
 // installed copies stop working offline as soon as they take this update.
-const CACHE='ga-pest-e5f31e04b9';          // rewritten by stamp-version.js on every build; holds ONLY offline.html
+const CACHE='ga-pest-546df05d1d';          // rewritten by stamp-version.js on every build; holds ONLY offline.html
 const OFFLINE_URL = './offline.html';
 
 self.addEventListener('install', e => {
@@ -83,11 +83,13 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin) return;
   // API endpoints are always live data: never intercept, never cache.
   if (url.pathname.startsWith('/api/')) return;
-  // Page loads: network only. If the network is unreachable, show the
+  // Page loads: network only, revalidated (no-cache = ETag check; a 304
+  // when unchanged avoids re-downloading the 6.4 MB app every launch,
+  // while a changed build is always fetched fresh — still online-only). If the network is unreachable, show the
   // cached connection-required page instead of the browser's error.
   if (e.request.mode === 'navigate') {
     e.respondWith(
-      fetch(e.request, { cache: 'no-store' }).catch(() =>
+      fetch(e.request, { cache: 'no-cache' }).catch(() =>
         caches.open(CACHE).then(c => c.match(OFFLINE_URL)).then(hit =>
           hit || new Response('PestPass needs an internet connection.', { status: 503, headers: { 'Content-Type': 'text/plain' } })
         )

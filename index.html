@@ -4549,7 +4549,29 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
         document.head.appendChild(s);
       });
     }
-    function load(name){
+    // Per-image chunk index (UX speed 2026-12-17): a Visual ID question
+    // downloads ONLY the chunk holding its photo (0.13-2.25 MB), never all
+    // 18 chunks (14.78 MB). Chunks merge into PP_PACKS.photos as they load.
+    var PHOTO_INDEX = {"img-024c23e88997":1,"img-03e07d369764":1,"img-05d45bfbc58d":1,"img-09ae1f0c6fac":1,"img-0ad785bc2fbc":1,"img-0caed388892c":1,"img-15dff75b6fb7":1,"img-188c120e966e":1,"img-1a92220fa579":1,"img-1da89c756c9b":1,"img-1da929971130":1,"img-1e5ea180a8fe":1,"img-200caaa58360":1,"img-21fa59023c75":1,"img-22d73aba2112":1,"img-2d613831b408":1,"img-2fe507a6da92":1,"img-34698bae5671":1,"img-3558c349dc86":1,"img-3951fba9418b":1,"img-396b2ed6240d":1,"img-3c7f476312cc":1,"img-40c412d6ace0":2,"img-41d81cb2daec":2,"img-425488f99d08":2,"img-43a840e288da":2,"img-487376c3d151":2,"img-4c9134199fee":2,"img-4e4c47e0ab0a":2,"img-523886d57314":2,"img-525b2c07aa3b":2,"img-54fbbf9b6fc6":2,"img-55ed2d6e4d5f":2,"img-566ad3742915":2,"img-5b702b3bc100":2,"img-5c26e52266c2":2,"img-5c53e7bc7b33":2,"img-5c9a720af2e9":2,"img-5e58ca458e7f":2,"img-5fef8020464e":2,"img-661f3cb0965a":2,"img-66837f2bf4fa":2,"img-66aa43275ae1":2,"img-68b9b91526b7":3,"img-6c06c8896600":3,"img-6d3684035446":3,"img-713f37a52972":3,"img-714d598d0f4e":3,"img-71ae8a3947f3":3,"img-735bf844307e":3,"img-75a52a6fcc15":3,"img-78c1414e79ad":3,"img-78d028f66573":3,"img-7da4c68cdc4b":3,"img-7e485f4a2331":3,"img-7f3cfaaa124a":3,"img-867b88750aeb":3,"img-8d00c1d45ece":3,"img-90a12337fd89":3,"img-91cdc8af0468":3,"img-92142364dc3d":3,"img-929cd2b91bb7":3,"img-93f689fb1db8":3,"img-96d9ad320ffd":3,"img-9d33464edda1":4,"img-9dd6be0d8ae8":4,"img-9ed82ebf3ccc":4,"img-a452043bb80d":4,"img-a60ac057b10f":4,"img-a67c4b030508":4,"img-a70963a77fcd":4,"img-ac2febe95f06":4,"img-add09afcad72":4,"img-afe383d4b5cf":4,"img-b31f5cb3ab7d":4,"img-b3d04d98c083":4,"img-b5fcdebb89c4":4,"img-b628c609a1bb":4,"img-b6607041ff6e":4,"img-b760aee9a88b":4,"img-b799b3ef7465":4,"img-ba6572a808df":4,"img-ba86d1188c20":4,"img-bbfd461e80a7":4,"img-bedd457996ff":5,"img-bf72823a2074":5,"img-c934e98c0148":5,"img-cb06da76dda2":5,"img-cdae5cdfb332":5,"img-cde56c9bfe23":5,"img-d1669752c160":5,"img-d2f5c9cc2cdd":5,"img-d32c386ba851":5,"img-d37c2735dce4":5,"img-d3b329f42404":5,"img-d49950bf9b52":5,"img-d63fdb085a19":5,"img-dcfc0a6cb900":5,"img-dedbaac3d7cb":5,"img-df1dcd61ec55":5,"img-e0f2fc8b4914":5,"img-e13bf31eac5f":5,"img-e2f8d8d442ca":5,"img-e3a85e518899":6,"img-e468f24acfcd":6,"img-e4d88170aae4":6,"img-ea56052cba1b":6,"img-f18fdfbeba33":6,"img-f34e9c56579e":6,"img-f9ed4d6c0cfc":6,"spp-confused-flour-beetle":7,"spp-red-flour-beetle":7,"spp-drugstore-beetle":8,"spp-grain-weevil":9,"spp-rice-weevil":9,"spp-indianmeal-moth":10,"spp-angoumois-grain-moth":10,"spp-warehouse-moth":11,"spp-lesser-grain-borer":12,"spp-flour-mite":13,"spp-grain-mite":13,"spp-sawtoothed-grain-beetle":13,"wbb-true-powderpost":14,"wbb-old-house-borer":14,"wbb-false-powderpost":15,"img-4178a0b40458":15,"wbb-deathwatch":16,"exit-1":16,"exit-2":16,"exit-3":17,"exit-4":17,"exit-5":17,"exit-6":17,"damage-1":17,"damage-2":17,"damage-3":18,"damage-4":18,"damage-5":18,"damage-7":18,"damage-8":18,"damage-9":18,"damage-10":18,"img-4ff29e1d4a":18};
+    var loadedChunks = {};
+    function loadPhotoChunk(p){
+      var key = p.slice(4).replace(/\.webp$/,'');
+      var n = PHOTO_INDEX[key];
+      if(!n) return Promise.resolve(window.PP_PACKS.photos || {});
+      if(loadedChunks[n]) return loadedChunks[n];
+      loadedChunks[n] = loadScript(PHOTO_CHUNKS[n-1]).then(function(){
+        return window.PP_PACKS.photos || {};
+      }).catch(function(e){ delete loadedChunks[n]; throw e; });
+      return loadedChunks[n];
+    }
+    window.ppPrefetchPhoto = function(p){
+      if(p && p.indexOf('img/')===0 && p.indexOf('img/boss-')!==0){
+        var pk = window.PP_PACKS.photos;
+        if(!(pk && pk[p])) loadPhotoChunk(p).catch(function(){});
+      }
+    };
+    function load(name, p){
+      if(name === 'photos' && p) return loadPhotoChunk(p);
       if(window.PP_PACKS[name]) return Promise.resolve(window.PP_PACKS[name]);
       if(loading[name]) return loading[name];
       if(name === 'photos'){
@@ -4573,7 +4595,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       var pk = window.PP_PACKS[packFor(p)];
       if(pk && pk[p]){ el.src = pk[p]; return; }
       el.removeAttribute('src');
-      load(packFor(p)).then(function(pk){
+      load(packFor(p), p).then(function(pk){
         if(el.getAttribute('data-want') !== p) return;          // user already moved on
         if(pk && pk[p]) el.src = pk[p]; else if(onFail) onFail();
       }).catch(function(){ if(el.getAttribute('data-want') === p && onFail) onFail(); });
@@ -4631,6 +4653,9 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <div class="hsub" id="header-sub">Exam Prep</div>
     </div>
     <div class="top-actions">
+      <button class="icon-btn" id="pp-search-btn" onclick="ppSearchOpen()" title="Search" aria-label="Search questions, flashcards and topics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      </button>
       <button class="icon-btn" id="landing-back-btn" onclick="ppLandingOpen()" title="Back to PestPass home" aria-label="Back to PestPass home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
       </button>
@@ -4718,6 +4743,8 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
           <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
       </button>
+
+      <div id="resume-list" style="display:none;"></div>
 
       <!-- ── DAILY FLASHCARD (round2-streamD) ── -->
       <div id="daily-fc-section" style="display:none;margin-top:10px;">
@@ -6522,6 +6549,8 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
             <div class="md-recap-review-title">Review This Set</div>
             <div id="quiz-review-list"></div>
           </div>
+          <button class="res-btn rb-primary" id="pp-share-btn" onclick="ppShareResults()" style="width:100%;margin-bottom:10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg> Share your results</button>
+          <div id="pp-share-status" style="display:none;text-align:center;font-size:13px;color:var(--text2);margin-bottom:10px;"></div>
           <div class="res-btns">
             <button class="res-btn rb-secondary" onclick="showScreen('home')">Home</button>
             <button class="res-btn rb-primary" onclick="exitQuiz()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> New Quiz</button>
@@ -6674,6 +6703,16 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
         <div class="sg-book-header" id="sg-book-header"></div>
         <div id="sg-topic-list"></div>
       </div>
+    </div>
+
+    <!-- SEARCH SCREEN (UX top-3, 2026-12-17) -->
+    <div id="screen-search" class="screen">
+      <div style="font-family:var(--head);font-size:20px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px;">Search <em style="color:#ffd166;">PestPass</em></div>
+      <div id="pp-search-scope" style="font-size:13px;color:var(--text2);margin-bottom:12px;"></div>
+      <div class="sg-search-wrap" style="margin-bottom:12px;">
+        <input id="pp-search-input" type="search" inputmode="search" autocomplete="off" placeholder="Search questions, flashcards, topics…" aria-label="Search questions, flashcards and study topics" oninput="ppSearchRun(this.value)" style="width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);box-sizing:border-box;">
+      </div>
+      <div id="pp-search-results"></div>
     </div>
 
     <!-- BOOKMARKS SCREEN -->
@@ -13689,7 +13728,6 @@ function loadActivity(){
 // meaningfully paused/resumed across a closed app.
 var QUIZ_PROGRESS_KEY = 'quizProgress';
 function saveQuizProgress(overrideIdx){
-  if(window._quizIsTimed) return;
   if(!qPool || !qPool.length) return;
   var idx = (typeof overrideIdx==='number') ? overrideIdx : qIdx;
   if(idx >= qPool.length) return; // nothing left to resume
@@ -13706,6 +13744,10 @@ function saveQuizProgress(overrideIdx){
       // and pre-resume review rows simply render without thumbnails).
       sessionRecords: qSessionRecords.map(function(r){ var c={}; for(var k in r) c[k]=r[k]; c.img=null; return c; }),
       isDrillMode: !!isDrillMode,
+      isTimed: !!window._quizIsTimed, isMock: !!window._quizIsMock,
+      minutes: window._examClockMinutes||null, secsLeft: (typeof examSecondsLeft!=='undefined'?examSecondsLeft:null),
+      bonusReturnHub: window._bonusReturnHub||null,
+      label: window._quizIsMock ? 'Mock exam' : (window._quizIsTimed ? 'Timed exam' : (selectedQCat&&selectedQCat!=='all'?selectedQCat+' quiz':'Quiz')),
       ts: Date.now()
     };
     safeLS.setItem(trackKey(QUIZ_PROGRESS_KEY), JSON.stringify(snapshot));
@@ -13729,7 +13771,9 @@ function resumeQuizProgress(qp){
   if(idx >= pool.length) return false; // already finished
   if(typeof examTimerInterval!=='undefined' && examTimerInterval){ clearInterval(examTimerInterval); examTimerInterval=null; }
   var etw = document.getElementById('exam-timer-wrap'); if(etw) etw.style.display='none';
-  window._quizIsTimed = false;
+  window._quizIsTimed = !!qp.isTimed;
+  window._quizIsMock = !!qp.isMock;
+  window._bonusReturnHub = qp.bonusReturnHub || null;
   selectedQCat = qp.catParam;
   isDrillMode = !!qp.isDrillMode;
   wrongAnswers = qp.wrongAnswers || [];
@@ -13744,6 +13788,12 @@ function resumeQuizProgress(qp){
   if(typeof studyTimerStart==='function') studyTimerStart();
   window._dailyStreakTouched=false;
   renderQ();
+  if(qp.isTimed && qp.secsLeft>0 && typeof startExamClock==='function'){
+    startExamClock(Math.max(1, Math.ceil(qp.secsLeft/60)));
+    examSecondsLeft = qp.secsLeft;
+    if(typeof updateTimerDisplay==='function') updateTimerDisplay();
+    var etw2=document.getElementById('exam-timer-wrap'); if(etw2) etw2.style.display='';
+  }
   return true;
 }
 
@@ -13918,7 +13968,7 @@ function showScreen(name) {
   document.getElementById('screen-'+name).classList.add('active');
   if(name==='studyguide'){ showEntrySplash('sg-entry-splash', 950); }
   // cathub, tfblitz, survival, boss, mathdrill, sr, frenzy, clock are sub-screens of home — keep home nav active
-  const navName = ['cathub','tfblitz','survival','boss','mathdrill','hpcmath','sr','frenzy','clock'].includes(name) ? 'home' : (name === 'fc-home' ? 'flashcards' : name);
+  const navName = ['cathub','tfblitz','survival','boss','mathdrill','hpcmath','sr','frenzy','clock','search'].includes(name) ? 'home' : (name === 'fc-home' ? 'flashcards' : name);
   if(name === 'fc-home') { if(typeof renderFCHome === 'function') renderFCHome(); }
   
   const idx=['home','flashcards','quiz','studyguide','bookmarks'].indexOf(navName);
@@ -21454,7 +21504,7 @@ let examSecondsLeft=0;
 function startTimedExam(category,count,minutes,poolOverride){
   startQuiz(category,count,poolOverride);
   window._quizIsTimed=true;
-  clearQuizProgress(); // timed exams aren't resumable — don't leave a stale save behind
+  saveQuizProgress(); // timed/mock resumable (UX 2026-12-17)
   startExamClock(minutes);
 }
 // Shared exam countdown starter — used by startTimedExam and by retryQuiz
@@ -21628,6 +21678,7 @@ function startMockExam(category,count,minutes){
   showEntrySplash('mock-entry-splash', 1100);
 }
 function updateTimerDisplay(){
+  if(window._quizIsTimed && examSecondsLeft%5===0 && typeof saveQuizProgress==='function') saveQuizProgress();
   const el=document.getElementById('exam-timer');
   if(!el) return;
   const m=Math.floor(examSecondsLeft/60);
@@ -23504,6 +23555,15 @@ window.tfbInit = function(cat){
   document.getElementById('tfb-results-view').style.display = 'none';
 };
 
+window.tfbResume = function(d){
+  if(!d || !d.pool || !d.pool.length) return false;
+  tfbCat=d.cat; tfbPool=d.pool; tfbIdx=d.idx||0; tfbScore=d.score||0; tfbStreak=d.streak||0;
+  tfbBestStreak=d.bestStreak||0; tfbCorrect=d.correct||0; tfbWrong=d.wrong||0; tfbRecords=d.records||[]; tfbActive=true;
+  document.getElementById('tfb-intro-view').style.display='none';
+  document.getElementById('tfb-game-view').style.display='block';
+  document.getElementById('tfb-results-view').style.display='none';
+  showScreen('tfblitz'); tfbShowCard(); return true;
+};
 window.tfbStart = function(){
   if(typeof window.ppNewStudySession==='function') window.ppNewStudySession('blitz');
   if(tfbCat && tfbCat!=='all' && typeof categoryIsReachable==='function' && !categoryIsReachable(tfbCat)){ if(typeof showScreen==='function') showScreen('home'); return; }
@@ -23521,6 +23581,7 @@ window.tfbStart = function(){
 
 function tfbShowCard(){
   if(tfbIdx >= tfbPool.length){ tfbEndGame(); return; }
+  if(window.ppResumeSet) ppResumeSet('blitz',{label:'True/False Blitz',cat:tfbCat,pool:tfbPool,idx:tfbIdx,score:tfbScore,streak:tfbStreak,bestStreak:tfbBestStreak,correct:tfbCorrect,wrong:tfbWrong,records:tfbRecords,total:tfbPool.length});
   var item = tfbPool[tfbIdx];
   tfbAnswered = false;
   tfbSecsLeft = TFB_TIME;
@@ -23703,6 +23764,7 @@ function tfbTimeout(){
 }
 
 function tfbEndGame(){
+  if(window.ppResumeClear) ppResumeClear('blitz');
   tfbActive = false;
   tfbStopTimer();
 
@@ -24403,6 +24465,17 @@ function renderFCHome() {
     fill.classList.toggle('low', frzSecsLeft<=3);
   }
 
+  window.frzResume = function(d){
+    if(!d || !d.ids) return false;
+    var pool=d.ids.map(function(id){return QS.find(function(q){return q&&q.id===id;});}).filter(Boolean);
+    if(!pool.length) return false;
+    window._frzCat=d.cat; frzPool=pool; frzIdx=Math.min(d.idx||0,pool.length-1); frzScore=d.score||0;
+    frzStreak=d.streak||0; frzCorrect=d.correct||0; frzRecords=d.records||[]; frzAnswered=false; frzActive=true;
+    document.getElementById('frz-intro-view').style.display='none';
+    document.getElementById('frz-done-view').style.display='none';
+    document.getElementById('frz-game-view').style.display='block';
+    showScreen('frenzy'); frzShowCard(); return true;
+  };
   window.frzStart = function(){
     if(getExamTrack()!=='co'){ if(typeof showScreen==='function') showScreen('home'); return; }
     // HPC hub only (photo bank is household pests, not WDO): exclude WDO visual IDs.
@@ -24423,6 +24496,7 @@ function renderFCHome() {
   function frzShowCard(){
     if(!frzActive) return;
     if(frzIdx >= frzPool.length){ frzEnd(); return; }
+    if(window.ppResumeSet) ppResumeSet('frenzy',{label:'Photo Frenzy',cat:window._frzCat,ids:frzPool.map(function(q){return q.id;}),idx:frzIdx,score:frzScore,streak:frzStreak,correct:frzCorrect,records:frzRecords,total:frzPool.length});
     var q = frzPool[frzIdx];
     frzAnswered = false;
     var card = document.getElementById('frz-photo-card');
@@ -24506,6 +24580,7 @@ function renderFCHome() {
   function frzNext(){ frzIdx++; frzShowCard(); }
 
   function frzEnd(){
+    if(window.ppResumeClear) ppResumeClear('frenzy');
     frzActive=false; frzStopTimer();
     var total = frzPool.length;
     var bests = loadBest();
@@ -24574,6 +24649,18 @@ function renderFCHome() {
     t.classList.toggle('urgent', clkSecsLeft<=30);
   }
 
+  window.clkResume = function(d){
+    if(!d || !d.ids || !(d.secsLeft>0)) return false;
+    var pool=d.ids.map(function(id){return QS.find(function(q){return q&&q.id===id;});}).filter(Boolean);
+    if(!pool.length) return false;
+    _catHubCurrent=d.cat; clkPool=pool; clkIdx=Math.min(d.idx||0,pool.length-1); clkScore=d.score||0;
+    clkStreak=d.streak||0; clkCorrect=d.correct||0; clkAnswered=d.answered||0; clkRecords=d.records||[];
+    clkSecsLeft=d.secsLeft; clkActive=true;
+    document.getElementById('clk-intro-view').style.display='none';
+    document.getElementById('clk-done-view').style.display='none';
+    document.getElementById('clk-game-view').style.display='block';
+    showScreen('clock'); clkStartTimer(); clkShowQ(); return true;
+  };
   window.clkStart = function(){
     if(typeof categoryIsReachable==='function' && !categoryIsReachable(_catHubCurrent)){ if(typeof showScreen==='function') showScreen('home'); return; }
     var pool = QS.filter(function(q){ return q && q.cat===_catHubCurrent && stateAllowsQ(q); });
@@ -24594,6 +24681,7 @@ function renderFCHome() {
 
   function clkShowQ(){
     if(!clkActive) return;
+    if(window.ppResumeSet && clkSecsLeft>0) ppResumeSet('clock',{label:'Beat the Clock',cat:_catHubCurrent,ids:clkPool.map(function(q){return q.id;}),idx:clkIdx,score:clkScore,streak:clkStreak,correct:clkCorrect,answered:clkAnswered,secsLeft:clkSecsLeft,records:clkRecords,total:clkPool.length});
     if(clkIdx >= clkPool.length){ clkPool = (typeof ppOrder==='function') ? ppOrder(clkPool) : shuffleInPlace(clkPool); clkIdx=0; }
     var q = clkPool[clkIdx];
     clkAnsweredQ = false;
@@ -24667,6 +24755,7 @@ function renderFCHome() {
   function clkNext(){ clkIdx++; clkShowQ(); }
 
   function clkEnd(){
+    if(window.ppResumeClear) ppResumeClear('clock');
     if(!clkActive) return;
     clkActive=false; clkStopTimer();
     var bests=loadBest();
@@ -24762,6 +24851,21 @@ function renderFCHome() {
     return pool;
   }
 
+  window.survResume = function(d){
+    if(!d || !d.ids) return false;
+    var pool=d.ids.map(function(id){return QS.find(function(q){return q&&q.id===id;});}).filter(Boolean);
+    if(!pool.length) return false;
+    window._survCat=d.cat; survPool=pool; survIdx=Math.min(d.idx||0,pool.length-1);
+    survStreak=d.streak||0; survScore=d.score||0; survRevive=d.revive!==false;
+    survCatStreaks=d.catStreaks||survCatStreaks; survRecords=d.records||[]; survAnswered=false;
+    window._survEpoch=(typeof ppSessionEpoch==='function')?ppSessionEpoch():0;
+    document.getElementById('surv-intro').style.display='none';
+    document.getElementById('surv-dead').style.display='none';
+    document.getElementById('surv-game').style.display='block';
+    var sn=document.getElementById('surv-streak-n'); if(sn) sn.textContent=survStreak;
+    if(typeof survSyncScoreHud==='function') survSyncScoreHud();
+    showScreen('survival'); survRenderQ(); return true;
+  };
   window.survStart = function(){
     var cat = window._survCat || null;
     survPool = buildPool(cat);
@@ -24798,6 +24902,7 @@ function renderFCHome() {
   };
 
   function survRenderQ(){
+    if(window.ppResumeSet && survPool.length) ppResumeSet('survival',{label:'Survival',cat:window._survCat,ids:survPool.map(function(q){return q.id;}),idx:survIdx,streak:survStreak,score:survScore,revive:survRevive,catStreaks:survCatStreaks,records:survRecords,total:survPool.length});
     if(survIdx >= survPool.length){
       // Ran out of questions — reshuffle
       survPool = buildPool(window._survCat||null);
@@ -24953,6 +25058,7 @@ function renderFCHome() {
   };
 
   function survDie(){
+    if(window.ppResumeClear) ppResumeClear('survival');
     document.getElementById('surv-game').style.display='none';
     document.getElementById('surv-dead').style.display='block';
     document.getElementById('surv-dead-streak').textContent=survStreak;
@@ -25274,6 +25380,24 @@ function renderFCHome() {
     }
   }
 
+  window.bossResume = function(d){
+    if(!d || !d.ids || !(d.lives>0)) return false;
+    var pool=d.ids.map(function(id){return QS.find(function(q){return q&&q.id===id;});}).filter(Boolean);
+    if(!pool.length) return false;
+    window._bossCat=d.cat; bossLevel=d.level||bossLevelFor(d.cat); bossPool=pool;
+    bossIdx=Math.min(d.idx||0,pool.length-1); bossLives=d.lives; bossMaxLives=d.maxLives||3;
+    bossCorrect=d.correct||0; bossAnsweredCount=d.answeredCount||0; bossStreak=d.streak||0;
+    bossRecords=d.records||[]; bossAnswered=false; bossLeveledUp=false; bossWasDemoted=false;
+    window._bossEpoch=(typeof ppSessionEpoch==='function')?ppSessionEpoch():0;
+    document.getElementById('boss-intro').style.display='none';
+    document.getElementById('boss-result').style.display='none';
+    document.getElementById('boss-game').style.display='block';
+    if(typeof bossSetTheme==='function') bossSetTheme(d.cat,bossLevel);
+    if(typeof bossUpdateLives==='function') bossUpdateLives();
+    if(typeof bossUpdateHUD==='function') bossUpdateHUD();
+    if(typeof bossUpdateHP==='function') bossUpdateHP();
+    showScreen('boss'); bossRenderQ(); return true;
+  };
   window.bossStart = function(){
     var cat = window._bossCat || null;
     bossLevel = bossLevelFor(cat);
@@ -25378,6 +25502,7 @@ function renderFCHome() {
   }
 
   function bossRenderQ(){
+    if(window.ppResumeSet && bossPool.length && bossLives>0) ppResumeSet('boss',{label:'Boss Battle',cat:window._bossCat,level:bossLevel,ids:bossPool.map(function(q){return q.id;}),idx:bossIdx,lives:bossLives,maxLives:bossMaxLives,correct:bossCorrect,answeredCount:bossAnsweredCount,streak:bossStreak,records:bossRecords,total:bossPool.length});
     if(!bossPool.length){
       // A 0-question pool is not a win (F-1, audit 2026-12-09) — bail
       // back to the hub instead of falling into bossWin().
@@ -25563,6 +25688,7 @@ function renderFCHome() {
   }
 
   function bossShowResult(won, beaten){
+    if(window.ppResumeClear) ppResumeClear('boss');
     document.getElementById('boss-game').style.display='none';
     document.getElementById('boss-result').style.display='block';
     var arenaEl = document.getElementById('boss-arena');
@@ -29900,6 +30026,347 @@ document.addEventListener('DOMContentLoaded', function(){
     wrapSpecial('cathubGoInsectID', 'insect-id');
     wrapSpecial('startMockExam', 'mock-exam');
   } catch (e) { /* the counter must never break the app */ }
+})();
+</script>
+
+<script>
+/* ── UX top-3 (2026-12-17): in-app search + resume everywhere ── */
+(function(){
+  function escT(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function inScope(r){ return r && typeof categoryIsReachable==='function' && categoryIsReachable(r.cat) && stateAllowsQ(r); }
+  var lastHits = { q:[], fc:[], sg:[] };
+  window.ppSearchOpen = function(){
+    showScreen('search');
+    var sc = document.getElementById('pp-search-scope');
+    if(sc) sc.textContent = 'Scoped to your ' + String(getExamState()).toUpperCase() + ' exam track — questions, flashcards & study topics.';
+    var inp = document.getElementById('pp-search-input');
+    if(inp){ setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 60); if(inp.value) ppSearchRun(inp.value); }
+  };
+  function score(hay, title, terms){
+    var sc = 0;
+    for(var i=0;i<terms.length;i++){
+      if(hay.indexOf(terms[i]) === -1) return -1;
+      if(title.indexOf(terms[i]) !== -1) sc += 3; else sc += 1;
+    }
+    return sc;
+  }
+  window.ppSearchRun = function(query){
+    var box = document.getElementById('pp-search-results'); if(!box) return;
+    var terms = String(query||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if(!terms.length || terms.join('').length < 2){ box.innerHTML = '<div style="color:var(--text2);font-size:14px;padding:8px 2px;">Type at least 2 characters — try a pest, a rule, or a number.</div>'; lastHits={q:[],fc:[],sg:[]}; return; }
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var qh=[], fch=[], sgh=[];
+    QS.forEach(function(q){
+      if(!inScope(q)) return;
+      var hay = (q.q+' '+(q.opts||[]).join(' ')+' '+q.cat+' '+(q.label||'')).toLowerCase();
+      var sc = score(hay, q.q.toLowerCase(), terms);
+      if(sc>=0) qh.push({r:q, sc:sc});
+    });
+    FC.forEach(function(c){
+      if(!inScope(c)) return;
+      var hay = (c.q+' '+c.cat).toLowerCase();
+      var sc = score(hay, c.q.toLowerCase(), terms);
+      if(sc>=0) fch.push({r:c, sc:sc});
+    });
+    if(typeof STUDY_GUIDE_BOOKS!=='undefined' && typeof sgBookAllowed==='function'){
+      STUDY_GUIDE_BOOKS.filter(sgBookAllowed).forEach(function(book){
+        sgTopicsForTrack(book).forEach(function(topic, ti){
+          var hay = (topic.title+' '+(topic.quick||'')).toLowerCase();
+          var sc = score(hay, topic.title.toLowerCase(), terms);
+          if(sc>=0) sgh.push({book:book, ti:ti, topic:topic, sc:sc});
+        });
+      });
+    }
+    [qh,fch,sgh].forEach(function(a){ a.sort(function(x,y){ return y.sc-x.sc; }); });
+    lastHits = { q:qh.slice(0,12), fc:fch.slice(0,8), sg:sgh.slice(0,8) };
+    var ms = Math.round(((window.performance && performance.now) ? performance.now() : Date.now()) - t0);
+    function card(kind, i, badge, title, sub){
+      return '<button type="button" class="sg-result-card" style="display:block;width:100%;text-align:left;margin-bottom:8px;" onclick="ppSearchOpenHit(\''+kind+'\','+i+')">'
+        + '<div class="sg-result-badge">'+escT(badge)+'</div>'
+        + '<div class="sg-result-title">'+escT(title)+'</div>'
+        + (sub ? '<div class="sg-result-snippet">'+escT(sub)+'</div>' : '') + '</button>';
+    }
+    var html = '<div class="sg-search-count">'+(qh.length+fch.length+sgh.length)+' results · '+ms+' ms</div>';
+    if(lastHits.q.length){ html += '<h3 style="margin:14px 0 8px;">Practice questions</h3>' + lastHits.q.map(function(h,i){ return card('q',i,h.r.cat,h.r.q,'Tap to answer this question'); }).join(''); }
+    if(lastHits.fc.length){ html += '<h3 style="margin:14px 0 8px;">Flashcards</h3>' + lastHits.fc.map(function(h,i){ return card('fc',i,h.r.cat,h.r.q,'Tap to open this card'); }).join(''); }
+    if(lastHits.sg.length){ html += '<h3 style="margin:14px 0 8px;">Study topics</h3>' + lastHits.sg.map(function(h,i){ return card('sg',i,h.book.short||h.book.title,h.topic.title,h.topic.quick||''); }).join(''); }
+    if(!qh.length && !fch.length && !sgh.length) html += '<div class="sg-search-empty">No matches in your state/track. Try a shorter keyword.</div>';
+    box.innerHTML = html;
+  };
+  window.ppSearchOpenHit = function(kind, i){
+    var h = lastHits[kind] && lastHits[kind][i]; if(!h) return;
+    if(kind==='q'){
+      if(!inScope(h.r)) return;
+      startQuiz(h.r.cat, 1, [h.r]);
+    } else if(kind==='fc'){
+      if(!inScope(h.r)) return;
+      filterFC(h.r.cat);
+      cards = [h.r].concat(cards.filter(function(c){ return c !== h.r; }));
+      cardIdx = 0; flipped = false;
+      showScreen('flashcards'); renderCard();
+    } else if(kind==='sg'){
+      showScreen('studyguide');
+      setTimeout(function(){ if(typeof sgJumpToTopic==='function') sgJumpToTopic(h.book.id, h.ti); }, 80);
+    }
+  };
+})();
+</script>
+<script>
+/* ── Resume everywhere (UX top-3, 2026-12-17) ── */
+(function(){
+  function escT(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function slotsKey(){ return trackKey('resumeSlots'); }
+  function loadSlots(){ try{ return JSON.parse(safeLS.getItem(slotsKey())||'{}')||{}; }catch(e){ return {}; } }
+  function saveSlots(o){ try{ safeLS.setItem(slotsKey(), JSON.stringify(o)); }catch(e){} }
+  window.ppResumeSet = function(mode, data){
+    if(!data) return;
+    data.mode=mode; data.ts=Date.now(); data.state=getExamState(); data.track=getExamTrack();
+    if(data.records) data.records=data.records.map(function(r){ var c={}; for(var k in r)c[k]=r[k]; c.img=null; return c; });
+    var o=loadSlots(); o[mode]=data; saveSlots(o);
+  };
+  window.ppResumeClear = function(mode){ var o=loadSlots(); if(o[mode]){ delete o[mode]; saveSlots(o); } };
+  window.ppResumeDiscard = function(mode, ev){
+    if(ev){ ev.stopPropagation(); }
+    if(mode==='quiz'){ if(typeof clearQuizProgress==='function') clearQuizProgress(); }
+    else ppResumeClear(mode);
+    renderResumeList();
+  };
+  function age(ts){
+    var m=Math.max(0,Math.round((Date.now()-ts)/60000));
+    if(m<2) return 'just now'; if(m<60) return m+' min ago';
+    var h=Math.round(m/60); if(h<24) return h+' hr ago';
+    return Math.round(h/24)+' days ago';
+  }
+  function progress(d){
+    var parts=[];
+    if(typeof d.idx==='number' && d.total) parts.push('Question '+(d.idx+1)+' of '+d.total);
+    if(typeof d.score==='number') parts.push('Score '+d.score);
+    if(typeof d.streak==='number' && d.streak>0) parts.push(d.streak+' streak');
+    if(typeof d.lives==='number') parts.push(d.lives+' lives');
+    if(d.secsLeft>0) parts.push(Math.floor(d.secsLeft/60)+':'+('0'+(d.secsLeft%60)).slice(-2)+' left');
+    if(d.cat) parts.push(d.cat);
+    parts.push(age(d.ts));
+    return parts.join(' · ');
+  }
+  window.renderResumeList = function(){
+    var box=document.getElementById('resume-list'); if(!box) return;
+    var items=[];
+    var qp=(typeof loadQuizProgress==='function')?loadQuizProgress():null;
+    if(qp && qp.ids && qp.qIdx<qp.ids.length){
+      items.push({mode:'quiz', label:qp.label||'Quiz', sub:'Question '+((qp.qIdx||0)+1)+' of '+qp.ids.length+(qp.secsLeft>0?' · '+Math.floor(qp.secsLeft/60)+' min left':'')+' · '+age(qp.ts), ts:qp.ts||0});
+    }
+    var o=loadSlots();
+    Object.keys(o).forEach(function(mode){
+      var d=o[mode];
+      if(!d || d.state!==getExamState() || d.track!==getExamTrack()) return;
+      items.push({mode:mode, label:d.label||mode, sub:progress(d), ts:d.ts||0});
+    });
+    items.sort(function(a,b){ return b.ts-a.ts; });
+    if(!items.length){ box.innerHTML=''; box.style.display='none'; return; }
+    box.style.display='block';
+    box.innerHTML='<div style="font-family:var(--head);font-weight:800;margin:14px 0 8px;">Resume</div>'+items.map(function(it){
+      return '<div style="display:flex;gap:8px;margin-bottom:8px;">'
+        +'<button type="button" class="home-cta" style="flex:1;text-align:left;" onclick="ppResumeOpen(\''+it.mode+'\')">'
+        +'<div class="home-cta-body"><div class="home-cta-label">Resume</div>'
+        +'<div class="home-cta-title">'+escT(it.label)+'</div>'
+        +'<div class="home-cta-sub">'+escT(it.sub)+'</div></div>'
+        +'<div class="home-cta-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></button>'
+        +'<button type="button" aria-label="Discard '+escT(it.label)+' resume" title="Discard" onclick="ppResumeDiscard(\''+it.mode+'\',event)" style="width:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:18px;cursor:pointer;">×</button></div>';
+    }).join('');
+  };
+  window.ppResumeOpen = function(mode){
+    if(mode==='quiz'){ var qp=loadQuizProgress(); if(qp && resumeQuizProgress(qp)) return; renderResumeList(); return; }
+    var d=loadSlots()[mode]; if(!d){ renderResumeList(); return; }
+    var ok=false;
+    try{
+      if(mode==='blitz' && window.tfbResume) ok=window.tfbResume(d);
+      else if(mode==='frenzy' && window.frzResume) ok=window.frzResume(d);
+      else if(mode==='clock' && window.clkResume) ok=window.clkResume(d);
+      else if(mode==='survival' && window.survResume) ok=window.survResume(d);
+      else if(mode==='boss' && window.bossResume) ok=window.bossResume(d);
+      else if(mode==='flashcard') ok=ppResumeFlashcard(d);
+      else if(mode==='math') ok=ppResumeMath(d,false);
+      else if(mode==='hpcmath') ok=ppResumeMath(d,true);
+    }catch(e){ ok=false; }
+    if(!ok){ ppResumeClear(mode); renderResumeList(); }
+  };
+  /* Flashcards: exact deck order by rid */
+  function ppResumeFlashcard(d){
+    if(!d.rids) return false;
+    var byRid={}; FC.forEach(function(c){ if(c) byRid[c.rid]=c; });
+    var deck=d.rids.map(function(r){ return byRid[r]; }).filter(function(c){ return c && categoryIsReachable(c.cat) && stateAllowsQ(c); });
+    if(!deck.length) return false;
+    cards=deck; cardIdx=Math.min(d.cardIdx||0, deck.length-1); flipped=!!d.flipped;
+    window._fcCurrentCat=d.cat||deck[cardIdx].cat; window._fcCurrentBlock=d.block||null;
+    showScreen('flashcards'); renderCard();
+    return true;
+  }
+  /* Math drills */
+  function mathRender(prefix, cur, selectFn, fmtFn, shuffleFn){
+    var vals=[fmtFn(cur.ans,cur.decimals)];
+    (cur.distractors||[]).forEach(function(x){ var f=fmtFn(x,cur.decimals); if(vals.indexOf(f)===-1) vals.push(f); });
+    vals=vals.slice(0,4); shuffleFn(vals);
+    document.getElementById(prefix+'-q-text').textContent=cur.q;
+    var wrap=document.getElementById(prefix+'-opts-list'); wrap.innerHTML='';
+    var letters=['A','B','C','D'];
+    vals.forEach(function(v,i){
+      var el=document.createElement('button'); el.type='button'; el.className='opt';
+      el.innerHTML='<span class="opt-letter">'+letters[i]+'</span><span>'+escT(v)+escT(cur.unit)+'</span>';
+      el.onclick=function(){ selectFn(el,v); };
+      wrap.appendChild(el);
+    });
+    var exp=document.getElementById(prefix+'-exp-box'); if(exp){ exp.classList.add('hidden'); exp.innerHTML=''; }
+    var nb=document.getElementById(prefix+'-next-btn'); if(nb) nb.classList.add('hidden');
+  }
+  function ppResumeMath(d, hpc){
+    if(!d.current) return false;
+    if(hpc){
+      hmdSessionRecords=d.records||[]; hmdSessionCorrect=d.correct||0; hmdSessionIncorrect=d.incorrect||0;
+      hmdSessionXp=d.xp||0; hmdCurrentStreak=d.streak||0; hmdFocusType=d.focusType||null;
+      hmdCurrent=d.current; hmdAnswered=false;
+      window._hmdEpoch=(typeof ppSessionEpoch==='function')?ppSessionEpoch():0;
+      showScreen('hpcmath');
+      var r=document.getElementById('hmd-session-recap'); if(r) r.classList.add('hidden');
+      var a=document.getElementById('hmd-session-active'); if(a) a.classList.remove('hidden');
+      if(typeof hmdUpdateTracker==='function') hmdUpdateTracker();
+      mathRender('hmd',hmdCurrent,hmdSelectAnswer,hmdFmt,hmdShuffle);
+      var qn=document.getElementById('hmd-tracker-qnum'); if(qn) qn.textContent='Question '+(hmdSessionRecords.length+1)+' of '+hmdSessionLen;
+    } else {
+      mdSessionRecords=d.records||[]; mdSessionCorrect=d.correct||0; mdSessionIncorrect=d.incorrect||0;
+      mdSessionXp=d.xp||0; mdCurrentStreak=d.streak||0; mdFocusType=d.focusType||null;
+      mdCurrent=d.current; mdAnswered=false;
+      window._mdEpoch=(typeof ppSessionEpoch==='function')?ppSessionEpoch():0;
+      showScreen('mathdrill');
+      var r2=document.getElementById('md-session-recap'); if(r2) r2.classList.add('hidden');
+      var a2=document.getElementById('md-session-active'); if(a2) a2.classList.remove('hidden');
+      if(typeof mdUpdateTracker==='function') mdUpdateTracker();
+      mathRender('md',mdCurrent,mdSelectAnswer,mdFmt,mdShuffle);
+      var qn2=document.getElementById('md-tracker-qnum'); if(qn2) qn2.textContent='Question '+(mdSessionRecords.length+1)+' of '+mdSessionLen;
+    }
+    return true;
+  }
+  /* Save hooks (wrap globals; internal calls resolve the wrapped binding) */
+  if(typeof renderCard==='function'){
+    var _renderCard=renderCard;
+    renderCard=function(){
+      var r=_renderCard.apply(this,arguments);
+      try{
+        var scr=document.getElementById('screen-flashcards');
+        if(scr && scr.classList.contains('active') && cards && cards.length && cardIdx<cards.length){
+          ppResumeSet('flashcard',{label:'Flashcards',cat:window._fcCurrentCat||cards[cardIdx].cat,block:window._fcCurrentBlock||null,
+            rids:cards.map(function(c){return c.rid;}),cardIdx:cardIdx,idx:cardIdx,total:cards.length,flipped:!!flipped});
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+  if(typeof mdNextProblem==='function'){
+    var _mdNext=mdNextProblem;
+    mdNextProblem=function(){ var r=_mdNext.apply(this,arguments);
+      try{ ppResumeSet('math',{label:'Termite Math Drill',focusType:mdFocusType,records:mdSessionRecords,correct:mdSessionCorrect,incorrect:mdSessionIncorrect,xp:mdSessionXp,streak:mdCurrentStreak,current:mdCurrent,idx:mdSessionRecords.length,total:mdSessionLen}); }catch(e){}
+      return r; };
+  }
+  if(typeof hmdNextProblem==='function'){
+    var _hmdNext=hmdNextProblem;
+    hmdNextProblem=function(){ var r=_hmdNext.apply(this,arguments);
+      try{ ppResumeSet('hpcmath',{label:'HPC Math Drill',focusType:hmdFocusType,records:hmdSessionRecords,correct:hmdSessionCorrect,incorrect:hmdSessionIncorrect,xp:hmdSessionXp,streak:hmdCurrentStreak,current:hmdCurrent,idx:hmdSessionRecords.length,total:hmdSessionLen}); }catch(e){}
+      return r; };
+  }
+  if(typeof mdShowRecap==='function'){ var _mdRecap=mdShowRecap; mdShowRecap=function(){ ppResumeClear('math'); return _mdRecap.apply(this,arguments); }; }
+  if(typeof hmdShowRecap==='function'){ var _hmdRecap=hmdShowRecap; hmdShowRecap=function(){ ppResumeClear('hpcmath'); return _hmdRecap.apply(this,arguments); }; }
+  if(typeof showScreen==='function'){
+    var _showScreen=showScreen;
+    showScreen=function(name){ var r=_showScreen.apply(this,arguments); if(name==='home') renderResumeList(); return r; };
+  }
+  document.addEventListener('DOMContentLoaded',function(){ setTimeout(renderResumeList,300); });
+})();
+</script>
+
+<script>
+/* ── Share your results (UX, 2026-12-17) ── */
+(function(){
+  var STATE_NAMES={ga:'Georgia',fl:'Florida',tx:'Texas',nc:'North Carolina'};
+  var TRACK_NAMES={co:'Certified Operator',rt:'Technician',dnr:'DNR Trapping',mosq:'Mosquito Control',lno:'Lawn & Ornamental',agph:'Agricultural Pest Control',spid:'Special ID'};
+  function resultData(){
+    var pct=(typeof qTotal!=='undefined'&&qTotal>0)?Math.round((qScore/qTotal)*100):0;
+    var pass=pct>=(typeof passThreshold==='function'?passThreshold():70);
+    return {pct:pct,score:qScore,total:qTotal,pass:pass,
+      state:STATE_NAMES[getExamState()]||'',track:TRACK_NAMES[getExamTrack()]||'',
+      kind:window._quizIsMock?'Mock Exam':(window._quizIsTimed?'Timed Exam':'Practice Quiz'),
+      cat:(typeof selectedQCat!=='undefined'&&selectedQCat&&selectedQCat!=='all')?selectedQCat:''};
+  }
+  function shareText(d){
+    return 'I scored '+d.pct+'% ('+d.score+'/'+d.total+') on a '+d.state+' '+d.track+' '+d.kind.toLowerCase()+' in PestPass — free pest control exam prep at www.pestpass.app';
+  }
+  function drawCard(d){
+    var c=document.createElement('canvas'); c.width=1080; c.height=1080;
+    var x=c.getContext('2d');
+    var g=x.createLinearGradient(0,0,1080,1080);
+    g.addColorStop(0,'#0b3b4d'); g.addColorStop(1,'#0e7490');
+    x.fillStyle=g; x.fillRect(0,0,1080,1080);
+    // PP tile
+    x.fillStyle='#0b0e13';
+    x.beginPath();
+    if(x.roundRect) x.roundRect(80,80,150,150,36); else x.rect(80,80,150,150);
+    x.fill();
+    x.fillStyle='#4ec9e1'; x.font='800 84px system-ui,sans-serif';
+    x.textAlign='center'; x.fillText('PP',155,182);
+    x.textAlign='left'; x.fillStyle='#ffffff';
+    x.font='800 72px system-ui,sans-serif'; x.fillText('PestPass',260,160);
+    x.font='600 34px system-ui,sans-serif'; x.fillStyle='#a5f3fc';
+    x.fillText('PEST CONTROL EXAM PREP',262,208);
+    x.textAlign='center';
+    x.fillStyle='#ffd166'; x.font='800 44px system-ui,sans-serif';
+    x.fillText((d.pass?'✓ PASSING SCORE':'MY SCORE'),540,380);
+    x.fillStyle='#ffffff'; x.font='800 300px system-ui,sans-serif';
+    x.fillText(d.pct+'%',540,660);
+    x.font='700 52px system-ui,sans-serif';
+    x.fillText(d.score+' of '+d.total+' correct',540,750);
+    x.font='600 44px system-ui,sans-serif'; x.fillStyle='#cffafe';
+    x.fillText(d.state+' · '+d.track,540,830);
+    x.fillText(d.kind+(d.cat?' · '+d.cat:''),540,890);
+    x.fillStyle='#ffd166'; x.font='800 64px system-ui,sans-serif';
+    x.fillText('www.pestpass.app',540,1000);
+    return c;
+  }
+  window.ppShareResults = function(){
+    var d=resultData(); var text=shareText(d);
+    var canvas;
+    try{ canvas=drawCard(d); }catch(e){ canvas=null; }
+    function fallbackCopy(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ shareDone('Result copied — paste it anywhere.'); },
+          function(){ shareDone(text); });
+      } else shareDone(text);
+    }
+    function download(blob){
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob); a.download='pestpass-result.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+      shareDone('Share card downloaded.');
+    }
+    if(!canvas || !canvas.toBlob){ fallbackCopy(); return; }
+    canvas.toBlob(function(blob){
+      if(!blob){ fallbackCopy(); return; }
+      var file=null;
+      try{ file=new File([blob],'pestpass-result.png',{type:'image/png'}); }catch(e){}
+      if(file && navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+        navigator.share({files:[file],title:'My PestPass result',text:text})
+          .then(function(){ shareDone('Shared.'); })
+          .catch(function(err){ if(!err || err.name!=='AbortError') download(blob); });
+      } else if(navigator.share){
+        navigator.share({title:'My PestPass result',text:text,url:'https://www.pestpass.app'})
+          .then(function(){ shareDone('Shared.'); })
+          .catch(function(err){ if(!err || err.name!=='AbortError') download(blob); });
+      } else download(blob);
+    },'image/png');
+  };
+  function shareDone(msg){
+    var el=document.getElementById('pp-share-status');
+    if(el){ el.textContent=msg; el.style.display='block'; }
+  }
+  window.ppShareCardDataUrl = function(){ return drawCard(resultData()).toDataURL('image/png'); };
 })();
 </script>
 
