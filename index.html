@@ -6411,7 +6411,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <div class="fc-progress"><div class="fc-bar-fill" id="fc-bar"></div></div>
       <div class="fc-count" id="fc-count" style="font-size:12px;margin-bottom:6px;">Card 1 of 1</div>
       <div id="fc-empty-state" style="display:none;text-align:center;padding:60px 20px;color:var(--text2);">
-        <div style="font-size:13px;line-height:1.6;">Flashcards for this track are coming soon.<br>Quiz mode is fully available in the meantime.</div>
+        <div id="fc-empty-msg" style="font-size:13px;line-height:1.6;"></div>
         <button type="button" role="button" tabindex="0" class="track-switch-btn" style="all:unset;display:inline-block;margin-top:16px;padding:10px 18px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:12px;font-weight:700;" onclick="showScreen('quiz')">Go to Quiz →</button>
       </div>
       <div role="button" tabindex="0" class="card-scene" onclick="flipCard()" id="card-scene">
@@ -6690,7 +6690,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
         <div id="sg-search-results" style="display:none;"></div>
         <div id="sg-book-list"></div>
         <div id="sg-empty-state" style="display:none;text-align:center;padding:60px 20px;color:var(--text2);">
-          <div style="font-size:13px;line-height:1.6;">No study guide topics are available for this track yet.<br>Quiz mode has questions for this track in the meantime.</div>
+          <div id="sg-empty-msg" style="font-size:13px;line-height:1.6;"></div>
           <button type="button" role="button" tabindex="0" style="all:unset;display:inline-block;margin-top:16px;padding:10px 18px;border-radius:10px;background:var(--bg2);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:12px;font-weight:700;" onclick="showScreen('quiz')">Go to Quiz →</button>
         </div>
       </div>
@@ -14428,8 +14428,8 @@ function openCatHub(cat){
   if(flashBtn){
     // Pool-sized like the Blitz button above (A3, 2026-12-10): on a stale
     // hub (track switched with the hub open) a category can serve zero FC
-    // on the new track — the button hides then, so the "coming soon"
-    // empty state is unreachable from the hub.
+    // on the new track — the button hides then, so the empty-state
+    // message is unreachable from the hub.
     var fcPoolN = categoryIsReachable(cat) ? FC.filter(function(c){ return c.cat === cat && stateAllowsQ(c); }).length : 0;
     flashBtn.style.display = fcPoolN ? 'flex' : 'none';
   }
@@ -18463,7 +18463,7 @@ function renderStudyGuide(){
   var track = getExamTrack();
   var booksForTrack = STUDY_GUIDE_BOOKS.filter(function(b){ return sgBookAllowed(b) && sgTopicsForTrack(b).length > 0; });
   var noBooks = booksForTrack.length === 0;
-  if(emptyState) emptyState.style.display = noBooks ? 'block' : 'none';
+  if(emptyState){ emptyState.style.display = noBooks ? 'block' : 'none'; if(noBooks){ var sgMsg=document.getElementById('sg-empty-msg'); if(sgMsg && !sgMsg.innerHTML) sgMsg.innerHTML='No study guide topics are available for this track '+'yet.<br>Quiz mode has questions for this track in the meantime.'; } }
   if(searchInput) searchInput.closest('div').style.display = noBooks ? 'none' : '';
   if(noBooks){
     // Defensive fallback only \u2014 every track currently has at least one
@@ -20832,7 +20832,7 @@ function renderCard(){
     document.querySelectorAll('.chip').forEach(function(c){ var on = c.textContent.trim() === 'All'; c.classList.toggle('active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
   if(!cards.length){
-    if(emptyState) emptyState.style.display = 'block';
+    if(emptyState){ emptyState.style.display = 'block'; var fcMsg=document.getElementById('fc-empty-msg'); if(fcMsg && !fcMsg.innerHTML) fcMsg.innerHTML='Flashcards for this track are '+'coming '+'soon.<br>Quiz mode is fully available in the meantime.'; }
     if(cardScene) cardScene.style.display = 'none';
     if(btnsRow) btnsRow.style.display = 'none';
     var countEl = document.getElementById('fc-count');
