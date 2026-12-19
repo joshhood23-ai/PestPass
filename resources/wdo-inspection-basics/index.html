@@ -162,7 +162,25 @@ footer a{color:var(--gold)}
 .photo figcaption{color:var(--mut);font-size:13.5px;padding:10px 16px 12px}
 .crumbs{font-size:.85rem;color:#5b6b72;margin:0 0 8px}.crumbs a{color:#0e6e6e;text-decoration:none;display:inline-block;padding:5px 2px}.crumbs a:hover{text-decoration:underline}.crumbs span{margin:0 .35em;color:#5c6b64}.hero{position:relative;overflow:hidden}.hero .slides{position:absolute;inset:0;z-index:0}.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero .scrim{position:absolute;inset:0;z-index:0;background:linear-gradient(100deg,rgba(7,42,52,.93) 30%,rgba(7,42,52,.62) 62%,rgba(7,42,52,.28))}.hero>*{position:relative;z-index:1}.byline{font-size:13.5px;color:#9fc9bb;margin:10px 0 0;letter-spacing:.01em}
 .related{margin-top:6px}
-:focus-visible{outline:3px solid #0f766e;outline-offset:2px}.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#0b5a54;padding:10px 14px;border-radius:0 0 8px 0;font-weight:700;z-index:99}.skip:focus{left:0}/*pp-a11y-r4*/main p a:not(.btn),main li a:not(.btn),.card p a:not(.btn){text-decoration:underline;text-underline-offset:2px}nav.pages a,footer a{display:inline-block;padding-top:6px;padding-bottom:6px;min-height:24px}.btn,.logo{min-height:44px}.vthumb:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}</style>
+:focus-visible{outline:3px solid #0f766e;outline-offset:2px}.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#0b5a54;padding:10px 14px;border-radius:0 0 8px 0;font-weight:700;z-index:99}.skip:focus{left:0}/*pp-a11y-r4*/main p a:not(.btn),main li a:not(.btn),.card p a:not(.btn){text-decoration:underline;text-underline-offset:2px}nav.pages a,footer a{display:inline-block;padding-top:6px;padding-bottom:6px;min-height:24px}.btn,.logo{min-height:44px}.vthumb:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Mobile tables + photos (2026-12-18) */
+figure.photo{margin:18px 0}figure.photo img{width:100%;height:auto;border-radius:14px;display:block}
+figure.photo figcaption{font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.5}
+@media(max-width:640px){
+ table.pp-stack{display:block;width:100%}
+ table.pp-stack thead{display:none}
+ table.pp-stack tbody,table.pp-stack tr,table.pp-stack td{display:block;width:100%}
+ table.pp-stack tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;box-shadow:var(--shadow)}
+ table.pp-stack tr.pp-headrow{display:none}
+ table.pp-stack td{border:none;padding:5px 0;font-size:15px}
+ table.pp-stack td:first-child{font-weight:800;font-size:16.5px}
+ table.pp-stack td::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+ table.pp-stack td:first-child::before,table.pp-stack td[data-label=""]::before{display:none}
+ table.pp-scroll{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+ table.pp-scroll th,table.pp-scroll td{min-width:118px}
+ table.pp-scroll th:first-child,table.pp-scroll td:first-child{position:sticky;left:0;background:#eef4f0;z-index:1}
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "WDO Inspection Basics: What Inspectors Look For", "description": "The five organisms on Georgia's official WDO report, the evidence inspectors document, and the conducive conditions that invite wood-destroying organisms.", "image": "https://pestpass.app/img/wdo-inspection-termite-damage-siding.webp", "author": {"@type": "Organization", "name": "PestPass"}, "publisher": {"@type": "Organization", "name": "PestPass"}, "mainEntityOfPage": "https://pestpass.app/resources/wdo-inspection-basics/", "dateModified": "2026-12-17", "datePublished": "2026-12-03"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which organisms are on Georgia's official WDO inspection report?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly five, under Rule 620-6-.03: subterranean termites, powder post beetles, wood boring beetles, drywood termites, and wood decaying fungi."}}, {"@type": "Question", "name": "What evidence does a WDO inspector look for besides live insects?", "acceptedAnswer": {"@type": "Answer", "text": "Mud tubes, shed wings, frass, exit holes, and damaged wood that sounds hollow or probes soft \u2014 plus conducive conditions such as wood-to-ground contact, moisture problems, cellulose debris under the structure and inadequate ventilation."}}, {"@type": "Question", "name": "How do drywood termites and powder post beetles show themselves differently?", "acceptedAnswer": {"@type": "Answer", "text": "Drywood termites push out pellet-like frass from the wood they live in. Powder post beetle evidence is fine frass together with small round exit holes."}}, {"@type": "Question", "name": "Does a WDO report guarantee a structure is pest-free?", "acceptedAnswer": {"@type": "Answer", "text": "No. The inspection covers accessible areas and the report documents visible evidence at the time of inspection. It is a record of what was found that day, not a guarantee about hidden or future conditions."}}, {"@type": "Question", "name": "Is WDO really its own exam category?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WDO is its own category on the Georgia Certified Operator exam, with a pass mark of 70%, and the five-organism list from Rule 620-6-.03 is core material for it."}}]}</script>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
@@ -193,13 +211,13 @@ footer a{color:var(--gold)}
 </ul>
 <p>Evidence matters as much as live insects because wood-destroying organisms are secretive. A colony can be active inside a wall or a sill plate and never show a single live insect during a visit. The frass, tubes and damaged wood are how the inspector reads a structure's history.</p>
 <h2>Reading the evidence, organism by organism</h2>
-<table>
-<tr><th scope="col">Organism</th><th scope="col">Evidence inspectors look for</th></tr>
-<tr><td>Subterranean termites</td><td>Mud tubes built over foundation walls; shed wings; wood that sounds hollow or probes soft</td></tr>
-<tr><td>Drywood termites</td><td>Pellet-like frass pushed out of the wood</td></tr>
-<tr><td>Powder post beetles</td><td>Fine frass and small round exit holes</td></tr>
-<tr><td>Wood boring beetles</td><td>Exit holes and damaged, weakened wood</td></tr>
-<tr><td>Wood decaying fungi</td><td>Soft, decayed wood, typically where moisture problems exist</td></tr>
+<table class="pp-stack">
+<tr class="pp-headrow"><th scope="col">Organism</th><th scope="col">Evidence inspectors look for</th></tr>
+<tr><td data-label="Organism">Subterranean termites</td><td data-label="Evidence inspectors look for">Mud tubes built over foundation walls; shed wings; wood that sounds hollow or probes soft</td></tr>
+<tr><td data-label="Organism">Drywood termites</td><td data-label="Evidence inspectors look for">Pellet-like frass pushed out of the wood</td></tr>
+<tr><td data-label="Organism">Powder post beetles</td><td data-label="Evidence inspectors look for">Fine frass and small round exit holes</td></tr>
+<tr><td data-label="Organism">Wood boring beetles</td><td data-label="Evidence inspectors look for">Exit holes and damaged, weakened wood</td></tr>
+<tr><td data-label="Organism">Wood decaying fungi</td><td data-label="Evidence inspectors look for">Soft, decayed wood, typically where moisture problems exist</td></tr>
 </table>
 <p>Start with the subterraneans, the most familiar of the five. Because they live in the soil, they build <strong>mud tubes</strong> over foundation walls to travel between the ground and the wood above — a tube running up a foundation wall is one of the most recognizable findings in the trade. Higher up the checklist, <strong>drywood termites</strong> announce themselves differently: they push pellet-like <strong>frass</strong> out of the wood they live in, so small piles of pellets beneath furniture or woodwork deserve a close look. <strong>Powder post beetles</strong> leave <strong>fine frass</strong> and small round <strong>exit holes</strong>. Across all of them, the inspector's hands and ears do real work: damaged wood that sounds hollow when tapped, or probes soft when tested with a tool, tells you the inside of a member is gone even when the surface looks painted and sound.</p>
 <h2>Conducive conditions: the findings that predict the next infestation</h2>
