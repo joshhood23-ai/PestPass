@@ -173,6 +173,24 @@ td.num,th.num{text-align:right}
 .letternav a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
 .labelbox{background:#fffdf4;border:2px dashed #c9a227;border-radius:14px;padding:18px 20px;margin:16px 0}
 .labelbox h3{margin-top:0}
+
+/* Mobile tables + photos (2026-12-18) */
+figure.photo{margin:18px 0}figure.photo img{width:100%;height:auto;border-radius:14px;display:block}
+figure.photo figcaption{font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.5}
+@media(max-width:640px){
+ table.pp-stack{display:block;width:100%}
+ table.pp-stack thead{display:none}
+ table.pp-stack tbody,table.pp-stack tr,table.pp-stack td{display:block;width:100%}
+ table.pp-stack tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;box-shadow:var(--shadow)}
+ table.pp-stack tr.pp-headrow{display:none}
+ table.pp-stack td{border:none;padding:5px 0;font-size:15px}
+ table.pp-stack td:first-child{font-weight:800;font-size:16.5px}
+ table.pp-stack td::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+ table.pp-stack td:first-child::before,table.pp-stack td[data-label=""]::before{display:none}
+ table.pp-scroll{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+ table.pp-scroll th,table.pp-scroll td{min-width:118px}
+ table.pp-scroll th:first-child,table.pp-scroll td:first-child{position:sticky;left:0;background:#eef4f0;z-index:1}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pesticide Label Practice Exercises: Read the Label, Answer the Inspector", "description": "Read a fictional pesticide label \u2014 signal word, EPA Reg. No., PPE, REI vs PHI, storage and disposal \u2014 and answer 12 inspector-style questions with worked answers.", "image": "https://pestpass.app/img/pesticide-label-inspector-drum.webp", "author": {"@type": "Organization", "name": "PestPass"}, "publisher": {"@type": "Organization", "name": "PestPass"}, "mainEntityOfPage": "https://pestpass.app/resources/pesticide-label-practice-exercises/", "dateModified": "2026-12-17", "datePublished": "2026-12-17"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is ExampleShield EC a real product?", "acceptedAnswer": {"@type": "Answer", "text": "No. ExampleShield EC and its label excerpts were written for this exercise so answers must come from reading the text. On a real job, only the label on the container in your hand counts."}}, {"@type": "Question", "name": "What are the three pesticide signal words?", "acceptedAnswer": {"@type": "Answer", "text": "DANGER for the highest acute toxicity, WARNING for moderate, and CAUTION for the lowest of the three. The most sensitive toxicity route sets the word."}}, {"@type": "Question", "name": "What is the difference between an REI and a PHI?", "acceptedAnswer": {"@type": "Answer", "text": "A restricted-entry interval controls when people may re-enter a treated area. A pre-harvest interval controls when a treated food crop may be harvested. A label can carry both, on different clocks."}}, {"@type": "Question", "name": "What is the difference between EPA Reg. No. and EPA Est. No.?", "acceptedAnswer": {"@type": "Answer", "text": "The registration number identifies the registered product and registrant. The establishment number identifies the facility where that batch was produced."}}]}</script>
@@ -204,10 +222,10 @@ td.num,th.num{text-align:right}
 <p><b>Storage and disposal:</b> Store in original container in a cool, dry, locked place out of reach of children. Do not store near food or feed. Do not transfer to unlabeled containers. Triple-rinse empty container, add rinsate to spray tank, and offer for recycling or dispose of as directed. Do not reuse container.</p>
 </div>
 <h2>The signal words, in order</h2>
-<div class="tblwrap"><table><thead><tr><th scope="col">Signal word</th><th scope="col">Relative acute toxicity</th><th scope="col">What it signals on the panel</th></tr></thead><tbody>
-<tr><td><b>DANGER</b></td><td>Highest</td><td>Severe hazard statements; the word POISON and skull-and-crossbones appear on the most acutely toxic products</td></tr>
-<tr><td><b>WARNING</b></td><td>Moderate</td><td>Moderate hazard statements, as on the fictional label above</td></tr>
-<tr><td><b>CAUTION</b></td><td>Lowest of the three</td><td>Lower acute toxicity — still a pesticide, still label-bound</td></tr>
+<div class="tblwrap"><table class="pp-stack"><thead><tr><th scope="col">Signal word</th><th scope="col">Relative acute toxicity</th><th scope="col">What it signals on the panel</th></tr></thead><tbody>
+<tr><td data-label="Signal word"><b>DANGER</b></td><td data-label="Relative acute toxicity">Highest</td><td data-label="What it signals on the panel">Severe hazard statements; the word POISON and skull-and-crossbones appear on the most acutely toxic products</td></tr>
+<tr><td data-label="Signal word"><b>WARNING</b></td><td data-label="Relative acute toxicity">Moderate</td><td data-label="What it signals on the panel">Moderate hazard statements, as on the fictional label above</td></tr>
+<tr><td data-label="Signal word"><b>CAUTION</b></td><td data-label="Relative acute toxicity">Lowest of the three</td><td data-label="What it signals on the panel">Lower acute toxicity — still a pesticide, still label-bound</td></tr>
 </tbody></table></div>
 <p>The signal word is chosen from the product's acute toxicity testing — oral, dermal and inhalation routes, plus eye and skin effects — and the most sensitive route sets the word. That is why two products with the same active ingredient can carry different signal words at different concentrations or formulations, and why memorizing a brand's signal word instead of reading the container is a habit exams punish.</p>
 <h2>Twelve questions an inspector could ask</h2>

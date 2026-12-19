@@ -173,6 +173,24 @@ td.num,th.num{text-align:right}
 .letternav a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
 .labelbox{background:#fffdf4;border:2px dashed #c9a227;border-radius:14px;padding:18px 20px;margin:16px 0}
 .labelbox h3{margin-top:0}
+
+/* Mobile tables + photos (2026-12-18) */
+figure.photo{margin:18px 0}figure.photo img{width:100%;height:auto;border-radius:14px;display:block}
+figure.photo figcaption{font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.5}
+@media(max-width:640px){
+ table.pp-stack{display:block;width:100%}
+ table.pp-stack thead{display:none}
+ table.pp-stack tbody,table.pp-stack tr,table.pp-stack td{display:block;width:100%}
+ table.pp-stack tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;box-shadow:var(--shadow)}
+ table.pp-stack tr.pp-headrow{display:none}
+ table.pp-stack td{border:none;padding:5px 0;font-size:15px}
+ table.pp-stack td:first-child{font-weight:800;font-size:16.5px}
+ table.pp-stack td::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+ table.pp-stack td:first-child::before,table.pp-stack td[data-label=""]::before{display:none}
+ table.pp-scroll{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+ table.pp-scroll th,table.pp-scroll td{min-width:118px}
+ table.pp-scroll th:first-child,table.pp-scroll td:first-child{position:sticky;left:0;background:#eef4f0;z-index:1}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pest Control Glossary: 65 Terms in Plain English", "description": "65 pest control and IPM terms \u2014 REI, PHI, signal word, harborage, threshold, formulation and more \u2014 defined in plain English, alphabetized with anchors.", "image": "https://pestpass.app/img/pest-control-technician-spraying.webp", "author": {"@type": "Organization", "name": "PestPass"}, "publisher": {"@type": "Organization", "name": "PestPass"}, "mainEntityOfPage": "https://pestpass.app/resources/pest-control-glossary/", "dateModified": "2026-12-17", "datePublished": "2026-12-17"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many terms does this glossary define?", "acceptedAnswer": {"@type": "Answer", "text": "65 terms covering IPM, pesticide labels, formulations and licensing, each defined in plain English and alphabetized with letter anchors."}}, {"@type": "Question", "name": "Are these definitions copied from a textbook?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every definition was written for this page in plain English. Where a term has legal weight, the label and state rule remain the authority."}}, {"@type": "Question", "name": "What is the difference between REI and PHI?", "acceptedAnswer": {"@type": "Answer", "text": "A restricted-entry interval limits when people may re-enter a treated area. A pre-harvest interval limits when a treated food crop may be harvested."}}, {"@type": "Question", "name": "How should I study the glossary?", "acceptedAnswer": {"@type": "Answer", "text": "In clusters: label terms, IPM terms, then formulation terms, drilling the matching app category after each cluster."}}]}</script>

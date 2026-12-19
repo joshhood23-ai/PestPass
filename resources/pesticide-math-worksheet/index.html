@@ -173,6 +173,24 @@ td.num,th.num{text-align:right}
 .letternav a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:700}
 .labelbox{background:#fffdf4;border:2px dashed #c9a227;border-radius:14px;padding:18px 20px;margin:16px 0}
 .labelbox h3{margin-top:0}
+
+/* Mobile tables + photos (2026-12-18) */
+figure.photo{margin:18px 0}figure.photo img{width:100%;height:auto;border-radius:14px;display:block}
+figure.photo figcaption{font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.5}
+@media(max-width:640px){
+ table.pp-stack{display:block;width:100%}
+ table.pp-stack thead{display:none}
+ table.pp-stack tbody,table.pp-stack tr,table.pp-stack td{display:block;width:100%}
+ table.pp-stack tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;box-shadow:var(--shadow)}
+ table.pp-stack tr.pp-headrow{display:none}
+ table.pp-stack td{border:none;padding:5px 0;font-size:15px}
+ table.pp-stack td:first-child{font-weight:800;font-size:16.5px}
+ table.pp-stack td::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+ table.pp-stack td:first-child::before,table.pp-stack td[data-label=""]::before{display:none}
+ table.pp-scroll{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+ table.pp-scroll th,table.pp-scroll td{min-width:118px}
+ table.pp-scroll th:first-child,table.pp-scroll td:first-child{position:sticky;left:0;background:#eef4f0;z-index:1}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pesticide Math Worksheet: 16 Problems, Worked Answers", "description": "Sixteen original pesticide math problems \u2014 dilution, area, percent active ingredient, tank mix and calibration \u2014 each with a worked answer you reveal after solving.", "image": "https://pestpass.app/img/pesticide-math-knapsack-sprayer.webp", "author": {"@type": "Organization", "name": "PestPass"}, "publisher": {"@type": "Organization", "name": "PestPass"}, "mainEntityOfPage": "https://pestpass.app/resources/pesticide-math-worksheet/", "dateModified": "2026-12-17", "datePublished": "2026-12-17"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is this worksheet different from the pesticide math practice guide?", "acceptedAnswer": {"@type": "Answer", "text": "The guide teaches the ratio-first method with five worked examples. This worksheet is the self-test: sixteen original problems with answers hidden until you open them, covering dilution, area, percent active ingredient, tank mix and calibration."}}, {"@type": "Question", "name": "Can I use a calculator on the real exam?", "acceptedAnswer": {"@type": "Answer", "text": "Policies vary by state and testing provider, so confirm with your regulator. In PestPass, a calculator is available on math questions so you practice the method the same way."}}, {"@type": "Question", "name": "What is the most common pesticide math mistake?", "acceptedAnswer": {"@type": "Answer", "text": "Unit errors: applying a per-1,000-square-foot rate to a raw square-foot area, or measuring concentrate against water added instead of finished spray volume. Convert to the label units first."}}, {"@type": "Question", "name": "How do I check my answers?", "acceptedAnswer": {"@type": "Answer", "text": "Open each worked answer after solving, or verify mechanically with the free PestPass dilution and spray coverage calculators, which show the same steps."}}]}</script>
@@ -194,11 +212,11 @@ td.num,th.num{text-align:right}
 <p>This page is the practice set that sits next to our <a href="/resources/pesticide-math-practice/">worked-example math guide</a>. The guide teaches the method; this worksheet makes you use it. Sixteen original problems cover the four families that show up on the Georgia, Florida, Texas and North Carolina exams — dilution, area, percent active ingredient and tank mixes — plus one calibration problem, because calibration is where the other four meet the real sprayer. Work each problem on paper before opening the answer. If you peek first, you are reading, not practicing, and the exam will know the difference.</p>
 <p>Every problem here was written for this page with round, checkable numbers. Real labels are less tidy, but the moves are identical: reduce to one unit, convert the job into the label's units, scale, then check the answer against the label maximum and against common sense. A finished-spray answer bigger than your tank, or a concentrate answer bigger than the finished volume, is wrong no matter how clean the arithmetic looked.</p>
 <h2>The four formulas behind every problem</h2>
-<div class="tblwrap"><table><thead><tr><th scope="col">Problem family</th><th scope="col">Formula</th><th scope="col">Watch out for</th></tr></thead><tbody>
-<tr><td>Dilution</td><td>Concentrate = rate per gallon × gallons to make</td><td>Rates stated per 2 gallons, per quart or per tank — reduce to per gallon first</td></tr>
-<tr><td>Area</td><td>Amount = rate per 1,000 sq ft × (area ÷ 1,000)</td><td>Jobs given in acres, room dimensions or perimeter bands — convert area first</td></tr>
-<tr><td>Percent active ingredient</td><td>Product = active ingredient wanted ÷ percent as a decimal</td><td>Multiplying instead of dividing, which under-applies badly</td></tr>
-<tr><td>Tank mix</td><td>Each product = its per-gallon rate × tank gallons</td><td>Forgetting the second product, or ignoring the label mixing order</td></tr>
+<div class="tblwrap"><table class="pp-stack"><thead><tr><th scope="col">Problem family</th><th scope="col">Formula</th><th scope="col">Watch out for</th></tr></thead><tbody>
+<tr><td data-label="Problem family">Dilution</td><td data-label="Formula">Concentrate = rate per gallon × gallons to make</td><td data-label="Watch out for">Rates stated per 2 gallons, per quart or per tank — reduce to per gallon first</td></tr>
+<tr><td data-label="Problem family">Area</td><td data-label="Formula">Amount = rate per 1,000 sq ft × (area ÷ 1,000)</td><td data-label="Watch out for">Jobs given in acres, room dimensions or perimeter bands — convert area first</td></tr>
+<tr><td data-label="Problem family">Percent active ingredient</td><td data-label="Formula">Product = active ingredient wanted ÷ percent as a decimal</td><td data-label="Watch out for">Multiplying instead of dividing, which under-applies badly</td></tr>
+<tr><td data-label="Problem family">Tank mix</td><td data-label="Formula">Each product = its per-gallon rate × tank gallons</td><td data-label="Watch out for">Forgetting the second product, or ignoring the label mixing order</td></tr>
 </tbody></table></div>
 <p>Unit conversions worth memorizing cold: 1 gallon = 128 fl oz = 4 quarts = 8 pints; 1 acre = 43,560 sq ft; 1 tablespoon = 3 teaspoons = 0.5 fl oz; 1 lb = 16 oz. Most wrong answers on exam math are not arithmetic failures — they are conversion failures wearing arithmetic's clothes. Write the units next to every number and cancel them as you go; if the units left standing are not the units the question asked for, the answer is wrong before you check the digits.</p>
 <h2>The problems</h2>
