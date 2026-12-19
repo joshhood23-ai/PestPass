@@ -192,7 +192,25 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .method h3{margin:0 0 8px}
 .snapshot{background:linear-gradient(150deg,#ffffff,#f0f7f3);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
 .snapshot h2{margin:0 0 8px;font-size:22px}
-/*pp-a11y-r4*/main p a:not(.btn),main li a:not(.btn),.card p a:not(.btn){text-decoration:underline;text-underline-offset:2px}nav.pages a,footer a{display:inline-block;padding-top:6px;padding-bottom:6px;min-height:24px}.btn,.logo{min-height:44px}.vthumb:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}</style>
+/*pp-a11y-r4*/main p a:not(.btn),main li a:not(.btn),.card p a:not(.btn){text-decoration:underline;text-underline-offset:2px}nav.pages a,footer a{display:inline-block;padding-top:6px;padding-bottom:6px;min-height:24px}.btn,.logo{min-height:44px}.vthumb:focus-visible{outline:3px solid #0f766e;outline-offset:3px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Mobile tables + photos (2026-12-18) */
+figure.photo{margin:18px 0}figure.photo img{width:100%;height:auto;border-radius:14px;display:block}
+figure.photo figcaption{font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.5}
+@media(max-width:640px){
+ table.pp-stack{display:block;width:100%}
+ table.pp-stack thead{display:none}
+ table.pp-stack tbody,table.pp-stack tr,table.pp-stack td{display:block;width:100%}
+ table.pp-stack tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;box-shadow:var(--shadow)}
+ table.pp-stack tr.pp-headrow{display:none}
+ table.pp-stack td{border:none;padding:5px 0;font-size:15px}
+ table.pp-stack td:first-child{font-weight:800;font-size:16.5px}
+ table.pp-stack td::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+ table.pp-stack td:first-child::before,table.pp-stack td[data-label=""]::before{display:none}
+ table.pp-scroll{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+ table.pp-scroll th,table.pp-scroll td{min-width:118px}
+ table.pp-scroll th:first-child,table.pp-scroll td:first-child{position:sticky;left:0;background:#eef4f0;z-index:1}
+}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pesticide Signal Word Chart: Toxicity Categories I\u2013IV", "description": "EPA toxicity categories I-IV charted: oral and dermal LD50, inhalation LC50, eye and skin irritation, skull-and-crossbones rules, REIs and bank counts.", "image": "https://pestpass.app/img/pesticide-label-inspector-drum.webp", "author": {"@type": "Organization", "name": "PestPass"}, "publisher": {"@type": "Organization", "name": "PestPass"}, "mainEntityOfPage": "https://pestpass.app/resources/pesticide-signal-word-toxicity-chart/", "dateModified": "2026-12-18", "datePublished": "2026-12-18"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What oral LD50 puts a pesticide in Category I?", "acceptedAnswer": {"@type": "Answer", "text": "An acute oral LD50 at or under 50 mg/kg is Toxicity Category I and carries DANGER-POISON with the skull-and-crossbones symbol. Over 50 through 500 is Category II (WARNING), over 500 through 5,000 is Category III (CAUTION), and over 5,000 is Category IV."}}, {"@type": "Question", "name": "Why do some DANGER labels have no skull and crossbones?", "acceptedAnswer": {"@type": "Answer", "text": "The POISON wording and skull-and-crossbones are required when Category I comes from oral, dermal or inhalation toxicity. A product that is Category I only because it is corrosive to eyes or skin carries DANGER without them."}}, {"@type": "Question", "name": "Can a CAUTION product be Category IV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. CAUTION covers Category III, and Category IV products \u2014 lowest toxicity by every route \u2014 may also use CAUTION or carry no signal word at all. CAUTION is the only signal word spanning two categories."}}, {"@type": "Question", "name": "How does the signal word relate to the restricted-entry interval?", "acceptedAnswer": {"@type": "Answer", "text": "Under the Worker Protection Standard, REIs run 48 hours for Category I active ingredients, 24 for Category II and 12 for Categories III-IV, based on dermal, eye and skin toxicity. In structural work the product label's re-entry directions govern, and fumigation clearance is a measured concentration, not an REI clock."}}, {"@type": "Question", "name": "Why might my study manual show different inhalation numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Two tables circulate: the EPA Label Review Manual and core-manual table uses inhalation LC50 bands of 0.05, 0.5 and 2.0 mg/L, while 40 CFR 156.62 uses 0.2, 2 and 20 mg/L. Answer with the table your state manual teaches; the printed label signal word is the settled result."}}]}</script>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
@@ -217,7 +235,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 </div>
 <h2>The toxicity-category chart</h2>
 <p>This is the table as taught in the National Pesticide Applicator Certification Core Manual and reproduced by NPIC from the EPA Label Review Manual, Chapter 7. Lower LD50 or LC50 numbers mean <i>more</i> toxic — a smaller dose kills half the test animals.</p>
-<div class="tblwrap"><table><thead><tr><th>Measure</th><th>Category I — DANGER</th><th>Category II — WARNING</th><th>Category III — CAUTION</th><th>Category IV — CAUTION (optional)</th></tr></thead><tbody>
+<div class="tblwrap"><table class="pp-scroll"><thead><tr><th>Measure</th><th>Category I — DANGER</th><th>Category II — WARNING</th><th>Category III — CAUTION</th><th>Category IV — CAUTION (optional)</th></tr></thead><tbody>
 <tr><td><b>Oral LD50</b></td><td>≤ 50 mg/kg</td><td>&gt;50–500 mg/kg</td><td>&gt;500–5,000 mg/kg</td><td>&gt;5,000 mg/kg</td></tr>
 <tr><td><b>Dermal LD50</b></td><td>≤ 200 mg/kg</td><td>&gt;200–2,000 mg/kg</td><td>&gt;2,000–5,000 mg/kg</td><td>&gt;5,000 mg/kg</td></tr>
 <tr><td><b>Inhalation LC50</b></td><td>≤ 0.05 mg/L</td><td>&gt;0.05–0.5 mg/L</td><td>&gt;0.5–2.0 mg/L</td><td>&gt;2.0 mg/L</td></tr>
@@ -230,7 +248,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 <li><b>The signal word describes acute toxicity of the formulated product</b>, not chronic effects, not environmental hazard, and not how well the product works. A CAUTION product can still poison at a high enough dose.</li>
 </ul>
 <h2>Worked classifications</h2>
-<div class="tblwrap"><table><thead><tr><th>Product data</th><th>Category</th><th>Signal word</th><th>Why</th></tr></thead><tbody>
+<div class="tblwrap"><table class="pp-scroll"><thead><tr><th>Product data</th><th>Category</th><th>Signal word</th><th>Why</th></tr></thead><tbody>
 <tr><td>Oral LD50 30 mg/kg</td><td>I</td><td>DANGER–POISON + skull and crossbones</td><td>30 is at or under the 50 mg/kg oral ceiling, and the route is oral.</td></tr>
 <tr><td>Dermal LD50 1,000 mg/kg, all else lower</td><td>II</td><td>WARNING</td><td>1,000 sits in the &gt;200–2,000 dermal band. Penn State uses this exact example.</td></tr>
 <tr><td>Oral LD50 3,000 mg/kg but corrosive to eyes</td><td>I (eye)</td><td>DANGER, no POISON, no skull</td><td>Worst route wins; the skull-and-crossbones rule applies to oral, dermal and inhalation Category I, not corrosion.</td></tr>
