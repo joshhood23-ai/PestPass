@@ -25826,6 +25826,35 @@ function updateHomeCTA(){
   var title = document.getElementById('home-cta-title');
   var sub = document.getElementById('home-cta-sub');
   if(!label) return;
+  var ctaEl = document.getElementById('home-cta');
+  if(ctaEl) ctaEl.style.display = '';
+  // Unified home prompts (2026-12-19): the Resume list is the single
+  // place to pick up unfinished work. When it has anything (exact
+  // resume slots, an in-progress quiz, or a legacy last-flashcards
+  // position), the old Continue/Last Flashcards card above it is
+  // redundant — hide it. Warm-up (nothing started) and Due for
+  // Review (spaced cards due) are different prompts and stay.
+  var hasResume = !!(act && act.type === 'flashcard');
+  if(!hasResume){
+    try{
+      var qp0 = (typeof loadQuizProgress === 'function') ? loadQuizProgress() : null;
+      if(qp0 && qp0.ids && qp0.qIdx < qp0.ids.length) hasResume = true;
+    }catch(e){}
+  }
+  if(!hasResume){
+    try{
+      var slots0 = JSON.parse(safeLS.getItem(trackKey('resumeSlots')) || '{}') || {};
+      hasResume = Object.keys(slots0).some(function(m){
+        var d = slots0[m];
+        return d && d.state === getExamState() && d.track === getExamTrack();
+      });
+    }catch(e){}
+  }
+  if(typeof renderResumeList === 'function' && !window._ppSyncingResume){
+    window._ppSyncingResume = true;
+    try{ renderResumeList(); }catch(e){}
+    window._ppSyncingResume = false;
+  }
 
   var due = getSRDueCount();
 
@@ -25841,6 +25870,11 @@ function updateHomeCTA(){
     return;
   }
 
+  if(!act && hasResume){
+    if(ctaEl) ctaEl.style.display = 'none';
+    document.body.classList.add('has-activity');
+    return;
+  }
   if(!act){
     // First visit — straight to a first question. A 10-question
     // General Knowledge warm-up (core material on every track) beats
@@ -25874,7 +25908,14 @@ function updateHomeCTA(){
     return;
   }
 
-  // Resume last activity
+  if(hasResume){
+    if(ctaEl) ctaEl.style.display = 'none';
+    document.body.classList.add('has-activity');
+    return;
+  }
+
+  // Resume last activity (only when the Resume list is empty, so
+  // this card is the sole pick-up prompt and not a duplicate)
   var typeLabels = {quiz:'Last Quiz', flashcard:'Last Flashcards', sr:'Spaced Review', blitz:'True/False Blitz', survival:'Survival Mode', boss:'Boss Battle'};
   var typeIcons = {
     quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
@@ -30129,7 +30170,16 @@ document.addEventListener('DOMContentLoaded', function(){
     if(ev){ ev.stopPropagation(); }
     if(mode==='quiz'){ if(typeof clearQuizProgress==='function') clearQuizProgress(); }
     else ppResumeClear(mode);
+    if(mode==='flashcard' || mode==='flashcard-legacy'){
+      // Also drop the legacy last-activity position, or the
+      // Flashcards item would resurrect from it on next render.
+      try{
+        var act0 = (typeof loadActivity==='function') ? loadActivity() : null;
+        if(act0 && act0.type==='flashcard') safeLS.removeItem(trackKey(ACTIVITY_KEY));
+      }catch(e){}
+    }
     renderResumeList();
+    if(typeof updateHomeCTA==='function') updateHomeCTA();
   };
   function age(ts){
     var m=Math.max(0,Math.round((Date.now()-ts)/60000));
@@ -30137,14 +30187,15 @@ document.addEventListener('DOMContentLoaded', function(){
     var h=Math.round(m/60); if(h<24) return h+' hr ago';
     return Math.round(h/24)+' days ago';
   }
-  function progress(d){
+  function progress(d, mode){
     var parts=[];
-    if(typeof d.idx==='number' && d.total) parts.push('Question '+(d.idx+1)+' of '+d.total);
+    if(mode==='flashcard' && typeof d.idx==='number' && d.total) parts.push('Card '+(d.idx+1)+' of '+d.total);
+    else if(typeof d.idx==='number' && d.total) parts.push('Question '+(d.idx+1)+' of '+d.total);
     if(typeof d.score==='number') parts.push('Score '+d.score);
     if(typeof d.streak==='number' && d.streak>0) parts.push(d.streak+' streak');
     if(typeof d.lives==='number') parts.push(d.lives+' lives');
     if(d.secsLeft>0) parts.push(Math.floor(d.secsLeft/60)+':'+('0'+(d.secsLeft%60)).slice(-2)+' left');
-    if(d.cat) parts.push(d.cat);
+    if(d.cat && !(mode==='flashcard' && !d.block)) parts.push(d.cat);
     parts.push(age(d.ts));
     return parts.join(' · ');
   }
@@ -30159,15 +30210,39 @@ document.addEventListener('DOMContentLoaded', function(){
     Object.keys(o).forEach(function(mode){
       var d=o[mode];
       if(!d || d.state!==getExamState() || d.track!==getExamTrack()) return;
-      items.push({mode:mode, label:d.label||mode, sub:progress(d), ts:d.ts||0});
+      var lbl=d.label||mode;
+      if(mode==='flashcard' && lbl==='Flashcards') lbl='Flashcards · '+(d.block||d.cat||'All');
+      items.push({mode:mode, label:lbl, sub:progress(d,mode), ts:d.ts||0});
     });
+    // Legacy last-flashcards position (saved before exact resume
+    // slots, or slot since cleared): surface it here in the Resume
+    // list instead of the old Continue card above it.
+    if(!items.some(function(it){ return it.mode==='flashcard'; })){
+      try{
+        var act=(typeof loadActivity==='function')?loadActivity():null;
+        if(act && act.type==='flashcard' && (!act.cat || act.cat==='All' || (typeof categoryIsReachable==='function' && categoryIsReachable(act.cat)))){
+          var subParts=['Card '+(((typeof act.cardIdx==='number')?act.cardIdx:0)+1)];
+          if(act.block && act.cat) subParts.push(act.cat);
+          subParts.push(age(act.ts));
+          items.push({mode:'flashcard-legacy', label:'Flashcards · '+(act.block||act.cat||'All'), sub:subParts.join(' · '), ts:act.ts||0});
+        }
+      }catch(e){}
+    }
+    // Dedupe (2026-12-19, Josh: 'Now it's there twice'): one
+    // flashcards entry max — exact slot wins over legacy, and no
+    // mode ever lists twice even if storage holds both forms.
+    if(items.some(function(it){ return it.mode==='flashcard'; })){
+      items=items.filter(function(it){ return it.mode!=='flashcard-legacy'; });
+    }
+    var seenMode={};
+    items=items.filter(function(it){ if(seenMode[it.mode]) return false; seenMode[it.mode]=1; return true; });
     items.sort(function(a,b){ return b.ts-a.ts; });
     if(!items.length){ box.innerHTML=''; box.style.display='none'; return; }
     box.style.display='block';
     box.innerHTML='<div style="font-family:var(--head);font-weight:800;margin:14px 0 8px;">Resume</div>'+items.map(function(it){
       return '<div style="display:flex;gap:8px;margin-bottom:8px;">'
         +'<button type="button" class="home-cta" style="flex:1;text-align:left;" onclick="ppResumeOpen(\''+it.mode+'\')">'
-        +'<div class="home-cta-body"><div class="home-cta-label">Resume</div>'
+        +'<div class="home-cta-body">'
         +'<div class="home-cta-title">'+escT(it.label)+'</div>'
         +'<div class="home-cta-sub">'+escT(it.sub)+'</div></div>'
         +'<div class="home-cta-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></button>'
@@ -30176,6 +30251,15 @@ document.addEventListener('DOMContentLoaded', function(){
   };
   window.ppResumeOpen = function(mode){
     if(mode==='quiz'){ var qp=loadQuizProgress(); if(qp && resumeQuizProgress(qp)) return; renderResumeList(); return; }
+    if(mode==='flashcard-legacy'){
+      var act=(typeof loadActivity==='function')?loadActivity():null;
+      if(act && typeof resumeFlashcardPosition==='function' && resumeFlashcardPosition(act)){
+        if(typeof trackUsage==='function') trackUsage('flashcard');
+        return;
+      }
+      ppResumeDiscard('flashcard-legacy');
+      return;
+    }
     var d=loadSlots()[mode]; if(!d){ renderResumeList(); return; }
     var ok=false;
     try{
@@ -30188,7 +30272,17 @@ document.addEventListener('DOMContentLoaded', function(){
       else if(mode==='math') ok=ppResumeMath(d,false);
       else if(mode==='hpcmath') ok=ppResumeMath(d,true);
     }catch(e){ ok=false; }
-    if(!ok){ ppResumeClear(mode); renderResumeList(); }
+    if(!ok){
+      ppResumeClear(mode);
+      if(mode==='flashcard'){
+        try{
+          var act1=(typeof loadActivity==='function')?loadActivity():null;
+          if(act1 && act1.type==='flashcard') safeLS.removeItem(trackKey(ACTIVITY_KEY));
+        }catch(e){}
+      }
+      renderResumeList();
+      if(typeof updateHomeCTA==='function') updateHomeCTA();
+    }
   };
   /* Flashcards: exact deck order by rid */
   function ppResumeFlashcard(d){
@@ -30253,7 +30347,7 @@ document.addEventListener('DOMContentLoaded', function(){
       try{
         var scr=document.getElementById('screen-flashcards');
         if(scr && scr.classList.contains('active') && cards && cards.length && cardIdx<cards.length){
-          ppResumeSet('flashcard',{label:'Flashcards',cat:window._fcCurrentCat||cards[cardIdx].cat,block:window._fcCurrentBlock||null,
+          ppResumeSet('flashcard',{label:'Flashcards · '+(window._fcCurrentBlock||window._fcCurrentCat||cards[cardIdx].cat),cat:window._fcCurrentCat||cards[cardIdx].cat,block:window._fcCurrentBlock||null,
             rids:cards.map(function(c){return c.rid;}),cardIdx:cardIdx,idx:cardIdx,total:cards.length,flipped:!!flipped});
         }
       }catch(e){}
