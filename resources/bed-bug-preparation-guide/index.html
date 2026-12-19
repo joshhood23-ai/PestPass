@@ -100,9 +100,12 @@ a.rcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
 nav.pages{background:var(--surface);border-top:1px solid var(--line);padding:20px;margin-top:40px}
 nav.pages div{max-width:880px;margin:0 auto;line-height:2}
 nav.pages a{color:var(--teald);text-decoration:none;margin-right:16px;font-size:15px;white-space:nowrap;font-weight:600}
-nav.pages div{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center}
-nav.pages div b{flex:0 0 100%}
-nav.pages a{margin-right:0;white-space:normal}
+nav.pages div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch;line-height:1.35}
+nav.pages div b{grid-column:1/-1;margin-bottom:2px}
+nav.pages div br{display:none}
+nav.pages div a{margin-right:0;white-space:normal;display:flex;align-items:center;box-sizing:border-box;min-height:44px;padding:10px 12px;background:var(--bg,#f6f7f4);border:1px solid var(--line,#e4e9e2);border-radius:10px}
+footer a{white-space:nowrap}
+@media(min-width:760px){nav.pages div{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 nav.pages a:hover{text-decoration:underline}
 footer{max-width:880px;margin:0 auto;padding:16px 20px 36px;color:var(--mut);font-size:14px}
@@ -254,7 +257,7 @@ figure.photo figcaption{font-size:13.5px;color:var(--mut);margin-top:8px;line-he
 <div class="res"><a class="rcard" href="/resources/bat-control-guide/"><span class="k">Study guide</span><h3>Bat Control Guide: Protected Status, Maternity Season and One-Way Exclusion</h3><p>Bats in buildings: state protection, maternity-season blackout dates, one-way exclusion devices, 3/8-inch entry…</p></a></div>
 </section>
 </main>
-<nav class="pages" aria-label="More PestPass pages"><div><b>More free practice pages:</b><br><a href="/about/">About &amp; Contact</a><a href="/resources/">Study Resources</a><a href="/bug-id-guide/">Bug ID Guide</a><a href="/resources/lawn-and-ornamental-pest-control-guide/">Lawn and Ornamental Pest Control</a><a href="/resources/how-to-read-a-pesticide-label/">How to Read a Pesticide Label</a><a href="/resources/integrated-pest-management-guide/">Integrated Pest Management</a></div><a href="/georgia-certified-operator-practice-test/">Georgia Certified Operator</a><a href="/florida-certified-operator-exam-prep/">Florida Certified Operator</a><a href="/texas-certified-applicator-practice-test/">Texas Certified Applicator</a><a href="/north-carolina-certified-applicator-exam-prep/">North Carolina Certified Applicator</a></nav>
+<nav class="pages" aria-label="More PestPass pages"><div><b>More free practice pages:</b><br><a href="/about/">About &amp; Contact</a><a href="/resources/">Study Resources</a><a href="/bug-id-guide/">Bug ID Guide</a><a href="/resources/lawn-and-ornamental-pest-control-guide/">Lawn and Ornamental Pest Control</a><a href="/resources/how-to-read-a-pesticide-label/">How to Read a Pesticide Label</a><a href="/resources/integrated-pest-management-guide/">Integrated Pest Management</a><a href="/georgia-certified-operator-practice-test/">Georgia Certified Operator</a><a href="/florida-certified-operator-exam-prep/">Florida Certified Operator</a><a href="/texas-certified-applicator-practice-test/">Texas Certified Applicator</a><a href="/north-carolina-certified-applicator-exam-prep/">North Carolina Certified Applicator</a></div></nav>
 <footer>PestPass is a free study tool for pest control licensing exams. It is not affiliated with the North Carolina Department of Agriculture &amp; Consumer Services, the Georgia Department of Agriculture, the Georgia Structural Pest Control Commission, FDACS, the Texas Department of Agriculture, or any testing provider. Exam rules change — always confirm current requirements with your state regulator.<br><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/editorial-standards/">Editorial Standards</a> · <a href="/corrections/">Corrections</a><br>PestPass is an independent, unofficial study tool and is not affiliated with, endorsed by, or sponsored by any state agriculture department or licensing board.</footer>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PestPass", "item": "https://pestpass.app/"}, {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://pestpass.app/resources/"}, {"@type": "ListItem", "position": 3, "name": "Bed Bug Preparation Guide: Getting a Home Ready for Treatment", "item": "https://pestpass.app/resources/bed-bug-preparation-guide/"}]}</script>
 </body>
