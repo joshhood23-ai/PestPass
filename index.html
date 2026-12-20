@@ -4147,11 +4147,11 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <div class="pp-landing-card"><span class="pp-landing-check" aria-hidden="true">&#10003;</span><h3>An explanation for every answer</h3><p>Plain English, right or wrong &mdash; and your misses are saved to drill until they stick.</p></div>
       <div class="pp-landing-card"><span class="pp-landing-check" aria-hidden="true">&#10003;</span><h3>Flashcards for every category</h3><p>Spaced review that brings back the cards you miss, not the ones you already know.</p></div>
       <div class="pp-landing-card"><span class="pp-landing-check" aria-hidden="true">&#10003;</span><h3>Mock exams at the real pass mark</h3><p>Timed sittings graded at your state&rsquo;s real pass mark, so there are no surprises on exam day.</p></div>
-      <div class="pp-landing-card"><span class="pp-landing-check" aria-hidden="true">&#10003;</span><h3>Visual ID drills</h3><p>Real photos with true-to-size scale bars &mdash; size decides the lookalikes, just like in the field.</p></div>
+      <div class="pp-landing-card"><span class="pp-landing-check" aria-hidden="true">&#10003;</span><h3>Visual ID drills</h3><p>Photos with true-to-size scale bars &mdash; size decides the lookalikes, just like in the field.</p></div>
       <div class="pp-landing-card"><span class="pp-landing-check" aria-hidden="true">&#10003;</span><h3>Study guides for every category</h3><p>Built from the official state rules, category by category, in plain language.</p></div>
       <div class="pp-landing-card"><span class="pp-landing-check" aria-hidden="true">&#10003;</span><h3>Math drills with worked steps</h3><p>Dilution, ratios and label math, shown line by line until the method clicks.</p></div>
     </div>
-    <h2 class="pp-landing-sec">Real photos, true to size</h2>
+    <h2 class="pp-landing-sec">Photos, true to size</h2>
     <p class="pp-landing-secsub">Identification questions use real insect photographs with inch scale bars &mdash; the same field marks the exam tests.</p>
     <div class="pp-landing-strip">
       <figure><img src="/img/landing-bug-termite.webp" width="320" height="320" loading="lazy" alt="Eastern subterranean termite workers and soldiers"><figcaption>Subterranean termite</figcaption></figure>
@@ -4422,6 +4422,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
 
   
   
+<template id="tpl-lock">
   <!-- App Lock Screen -->
   <div id="screen-lock">
     <div class="lock-card">
@@ -4487,7 +4488,8 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
     </div>
   </div>
   <noscript><style>#screen-lock{display:none!important;}</style></noscript>
-
+</template><script>document.currentScript.before(document.getElementById("tpl-lock").content.cloneNode(true));</script>
+<template id="tpl-reset">
   <!-- Reset Progress Overlay -->
   <div id="reset-confirm-overlay">
     <div class="reset-card">
@@ -4498,6 +4500,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <button class="reset-cancel-btn" onclick="closeResetConfirm()">Cancel</button>
     </div>
   </div>
+</template><script>document.currentScript.before(document.getElementById("tpl-reset").content.cloneNode(true));</script>
 <!-- Offline Banner -->
   <div id="offline-banner">⚡ You're offline — PestPass needs an internet connection</div>
 <!-- Splash Screen -->
@@ -4617,6 +4620,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
 <div id="app">
   
 
+<template id="tpl-fc">
   <!-- Flashcard Complete Popup -->
   <div id="fc-complete-overlay">
     <div class="fc-complete-card">
@@ -4627,7 +4631,8 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <button class="fc-quiz-no-btn" onclick="fcDismissQuiz()">Maybe Later</button>
     </div>
   </div>
-
+</template><script>document.currentScript.before(document.getElementById("tpl-fc").content.cloneNode(true));</script>
+<template id="tpl-pause">
   <!-- Quiz Pause Overlay -->
   <div id="quiz-pause-overlay">
     <div class="pause-card">
@@ -4638,7 +4643,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
       <button class="pause-quit-btn" onclick="exitQuiz();closePause()">Quit & Save Progress</button>
     </div>
   </div>
-
+</template><script>document.currentScript.before(document.getElementById("tpl-pause").content.cloneNode(true));</script>
 <!-- PWA Install Banner -->
   <div class="header">
     <div class="hbadge">
@@ -4737,7 +4742,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
         <div class="home-cta-body">
           <div class="home-cta-label" id="home-cta-label">Continue Studying</div>
           <div class="home-cta-title" id="home-cta-title">Pick up where you left off</div>
-          <div class="home-cta-sub" id="home-cta-sub">Loading…</div>
+          <div class="home-cta-sub" id="home-cta-sub"></div>
         </div>
         <div class="home-cta-arrow">
           <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
@@ -5384,7 +5389,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
             <div class="q-cat-badge" id="surv-cat-badge">GEN</div>
             <button class="qz-calc-toggle hidden" id="surv-calc-toggle" onclick="qzToggleCalc()" title="Open calculator" aria-label="Open calculator">🧮 Calc</button>
           </div>
-          <div class="q-text" id="surv-q-text">Loading…</div>
+          <div class="q-text" id="surv-q-text"></div>
         </div>
         <div class="opt-list" id="surv-opts"></div>
         <div id="surv-exp-box" class="exp-box" style="display:none;"></div>
@@ -5521,7 +5526,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
             <div class="boss-cat-badge q-cat-badge" id="boss-cat-badge">GEN</div>
             <button class="qz-calc-toggle hidden" id="boss-calc-toggle" onclick="qzToggleCalc()" title="Open calculator" aria-label="Open calculator">🧮 Calc</button>
           </div>
-          <div class="q-text" id="boss-q-text">Loading…</div>
+          <div class="q-text" id="boss-q-text"></div>
         </div>
         <div class="opt-list" id="boss-opts"></div>
         <div id="boss-exp-box" class="exp-box" style="display:none;"></div>
@@ -5889,7 +5894,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
         <div class="tfb-card" id="tfb-card">
           <div class="tfb-feedback" id="tfb-feedback"></div>
           <div class="tfb-cat-badge" id="tfb-cat-badge">GEN</div>
-          <div class="tfb-statement" id="tfb-statement">Loading…</div>
+          <div class="tfb-statement" id="tfb-statement"></div>
         </div>
         <div class="tfb-btn-row">
           <button class="tfb-btn tfb-true" id="tfb-true-btn" onclick="tfbAnswer(true)">✓ True</button>
@@ -6053,7 +6058,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
             <div class="q-cat-badge" id="clk-cat-badge">GEN</div>
             <button class="qz-calc-toggle hidden" id="clk-calc-toggle" onclick="qzToggleCalc()" title="Open calculator" aria-label="Open calculator">🧮 Calc</button>
           </div>
-          <div class="q-text" id="clk-q-text">Loading…</div>
+          <div class="q-text" id="clk-q-text"></div>
         </div>
         <div class="opt-list" id="clk-opts"></div>
       </div>
@@ -6422,7 +6427,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
             <button class="fc-bm-btn" id="fc-bm-btn" onclick="toggleFCBookmark(event)" title="Bookmark this card" aria-label="Bookmark this card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
             <div class="card-face-inner">
               <div class="card-pill" id="fc-cat">Category</div>
-              <div class="card-q" id="fc-q">Loading…</div>
+              <div class="card-q" id="fc-q"></div>
               <div class="card-hint">TAP TO REVEAL</div>
             </div>
           </div>
@@ -6537,7 +6542,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
             </div>
           </div>
           <div class="results-title" id="res-title">Good effort!</div>
-          <div class="results-sub" id="res-sub">You answered X of Y correctly</div>
+          <div class="results-sub" id="res-sub"></div>
           <div class="verdict-badge" id="res-verdict">—</div>
           <div id="res-mock-note" style="display:none;font-size:11px;color:var(--text3);text-align:center;margin-top:8px;max-width:300px;margin-left:auto;margin-right:auto;">Practice simulation — not an official state exam.</div>
           <div id="cat-breakdown" class="cat-breakdown"></div>
@@ -6638,7 +6643,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
               <div class="sr-diff-badge sr-diff-new" id="sr-diff-badge">NEW</div>
               <div class="sr-cat-badge" id="sr-cat-badge">GEN</div>
             </div>
-            <div class="sr-q-text" id="sr-q-text">Loading...</div>
+            <div class="sr-q-text" id="sr-q-text"></div>
           </div>
           <button class="sr-show-btn" id="sr-show-btn" onclick="srReveal()">Reveal Answer</button>
           <div class="sr-answer-area" id="sr-answer-area">
@@ -6790,7 +6795,7 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
     </button>
     <div style="font-size:20px;font-weight:800;color:var(--text);margin:10px 0 4px;">Photo Credits</div>
     <div style="font-size:12.5px;color:var(--text2);line-height:1.6;margin-bottom:14px;">
-      Pest identification photos in PestPass are real photographs, shown with
+      Pest identification photos in PestPass are photographs, shown with
       true-to-size inch scale bars where size decides the lookalikes. They are used
       under commercial-safe licenses (public domain or Creative Commons) and are
       credited individually below.
