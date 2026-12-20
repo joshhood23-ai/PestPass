@@ -28,12 +28,12 @@
   <url><loc>https://pestpass.app/resources/pesticide-math-practice/</loc><image:image><image:loc>https://pestpass.app/img/pesticide-math-knapsack-sprayer.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/resources/termite-swarmers-vs-flying-ants/</loc><image:image><image:loc>https://pestpass.app/img/termite-swarmer-alate-wings.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/resources/wdo-inspection-basics/</loc><image:image><image:loc>https://pestpass.app/img/wdo-inspection-termite-damage-siding.webp</image:loc></image:image></url>
-  <url><loc>https://pestpass.app/resources/german-cockroach-control-guide/</loc><image:image><image:loc>https://pestpass.app/img/german-cockroach-pronotum-stripes.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/german-cockroach-control-guide/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://pestpass.app/img/german-cockroach-field.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/resources/fire-ant-control-guide/</loc><image:image><image:loc>https://pestpass.app/img/fire-ant-mounds-pasture.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/georgia-wdo-practice-questions/</loc><image:image><image:loc>https://pestpass.app/img/termite-damaged-wood-galleries.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/drywood-termite-workers.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/georgia-hpc-practice-questions/</loc><image:image><image:loc>https://pestpass.app/img/german-cockroach-close-up.webp</image:loc></image:image><image:image><image:loc>https://pestpass.app/img/bed-bug-feeding-on-skin.webp</image:loc></image:image></url>
-  <url><loc>https://pestpass.app/bug-id-guide/</loc></url>
-  <url><loc>https://pestpass.app/bug-id-guide/german-cockroach/</loc><image:image><image:loc>https://pestpass.app/img/bug-german-cockroach.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://pestpass.app/bug-id-guide/german-cockroach/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://pestpass.app/img/german-cockroach-field.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/american-cockroach/</loc><image:image><image:loc>https://pestpass.app/img/bug-american-cockroach.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/brown-banded-cockroach/</loc><image:image><image:loc>https://pestpass.app/img/bug-brown-banded-cockroach.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/oriental-cockroach/</loc><image:image><image:loc>https://pestpass.app/img/bug-oriental-cockroach.webp</image:loc></image:image></url>
@@ -49,7 +49,7 @@
   <url><loc>https://pestpass.app/bug-id-guide/true-powderpost-beetle/</loc><image:image><image:loc>https://pestpass.app/img/bug-true-powderpost-beetle.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/old-house-borer/</loc><image:image><image:loc>https://pestpass.app/img/bug-old-house-borer.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/carpenter-bee/</loc><image:image><image:loc>https://pestpass.app/img/bug-carpenter-bee.webp</image:loc></image:image></url>
-  <url><loc>https://pestpass.app/bug-id-guide/bed-bug/</loc><image:image><image:loc>https://pestpass.app/img/bug-bed-bug.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/bed-bug/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://pestpass.app/img/bug-bed-bug.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/black-widow/</loc><image:image><image:loc>https://pestpass.app/img/bug-black-widow.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/brown-recluse/</loc><image:image><image:loc>https://pestpass.app/img/bug-brown-recluse.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/black-legged-tick/</loc><image:image><image:loc>https://pestpass.app/img/bug-black-legged-tick.webp</image:loc></image:image></url>
@@ -86,7 +86,7 @@
 <url><loc>https://pestpass.app/bug-id-guide/norway-rat/</loc><image:image><image:loc>https://pestpass.app/img/bug-norway-rat.webp</image:loc></image:image></url>
 <url><loc>https://pestpass.app/bug-id-guide/roof-rat/</loc><image:image><image:loc>https://pestpass.app/img/bug-roof-rat.webp</image:loc></image:image></url>
 <url><loc>https://pestpass.app/bug-id-guide/brown-dog-tick/</loc><image:image><image:loc>https://pestpass.app/img/bug-brown-dog-tick.webp</image:loc></image:image></url>
-  <url><loc>https://pestpass.app/resources/bed-bug-inspection-and-control-guide/</loc><image:image><image:loc>https://pestpass.app/img/bed-bug-feeding-on-skin.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/resources/bed-bug-inspection-and-control-guide/</loc><lastmod>2026-12-20</lastmod><image:image><image:loc>https://pestpass.app/img/bed-bug-feeding-on-skin.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/resources/termite-treatment-standards-guide/</loc><image:image><image:loc>https://pestpass.app/img/eastern-subterranean-termites.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/resources/carpenter-ant-control-guide/</loc><image:image><image:loc>https://pestpass.app/img/bug-carpenter-ant.webp</image:loc></image:image></url>
   <url>
@@ -214,7 +214,7 @@
     
   </url>
   <url>
-    <loc>https://pestpass.app/resources/bed-bug-treatment-guide/</loc>
+    <loc>https://pestpass.app/resources/bed-bug-treatment-guide/</loc><lastmod>2026-12-20</lastmod>
     
   </url>
   <url>
@@ -367,7 +367,7 @@
 <url><loc>https://pestpass.app/bug-id-guide/sod-webworm/</loc></url>
 <url><loc>https://pestpass.app/bug-id-guide/whitefly/</loc></url>
 <url><loc>https://pestpass.app/resources/tick-control-guide/</loc></url>
-<url><loc>https://pestpass.app/resources/bed-bug-preparation-guide/</loc></url>
+<url><loc>https://pestpass.app/resources/bed-bug-preparation-guide/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://pestpass.app/resources/mosquito-larviciding-guide/</loc></url>
 <url><loc>https://pestpass.app/resources/cockroach-baiting-guide/</loc></url>
 <url><loc>https://pestpass.app/resources/fall-armyworm-vs-sod-webworm/</loc></url>
@@ -515,7 +515,7 @@
 <url><loc>https://pestpass.app/resources/ant-identification-chart/</loc></url>
 <url><loc>https://pestpass.app/resources/pesticide-signal-word-toxicity-chart/</loc></url>
 <url><loc>https://pestpass.app/resources/how-to-become-a-pest-control-technician/</loc></url>
-<url><loc>https://pestpass.app/resources/cockroach-identification-chart/</loc></url>
+<url><loc>https://pestpass.app/resources/cockroach-identification-chart/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://pestpass.app/resources/pest-control-cost-by-state/</loc></url>
 <url><loc>https://pestpass.app/resources/flea-and-tick-control-cost/</loc></url>
 <url><loc>https://pestpass.app/resources/mosquito-control-cost/</loc></url>
