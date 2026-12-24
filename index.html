@@ -18595,15 +18595,17 @@ var BOOK_SHOP = {
   txguide: { name: 'Texas Regulations Cram Sheet', url: 'https://pestpass.gumroad.com/l/texas-regulations-cram-sheet' },
   txfum: { name: 'Texas Fumigation Cram Sheet', url: 'https://pestpass.gumroad.com/l/texas-fumigation-cram-sheet' },
   txlno: { name: 'Texas L&O Cram Sheet', url: 'https://pestpass.gumroad.com/l/texas-lno-cram-sheet' },
-  txweed: { name: 'Texas Weed Control Cram Sheet', url: 'https://pestpass.gumroad.com/l/texas-weed-control-cram-sheet' }
+  txweed: { name: 'Texas Weed Control Cram Sheet', url: 'https://pestpass.gumroad.com/l/texas-weed-control-cram-sheet' },
+  ncguide: { name: 'Study Materials & Field Gear', url: 'https://pestpass.app/resources/study-materials-and-gear/', headline: "On the NC license-exam reading list: Truman's Scientific Guide — see study materials", blurb: 'Truman\'s and the NPMA Field Guide are license-exam references in North Carolina. The shelf page links the current edition.', disclosure: 'Disclosure: the shelf page contains affiliate links — as an Amazon Associate, PestPass earns from qualifying purchases.' },
+  truman: { name: "Truman's Scientific Guide, 7th edition", url: 'https://www.amazon.com/s?k=truman%27s+guide+to+pest+control+operations+7th+edition&tag=pestpass-20', headline: "Want the full textbook? Get Truman's Scientific Guide, 7th edition — check price on Amazon", blurb: 'The printed reference this study book is built on — pest biology, identification, pesticides, equipment and safety in full depth.', disclosure: 'Disclosure: affiliate link — as an Amazon Associate, PestPass earns from qualifying purchases.' }
 };
 function sgShopFooter(book){
   var s = BOOK_SHOP[book.id];
   if(!s) return '';
   return '<a href="'+s.url+'" target="_blank" rel="sponsored nofollow noopener" style="display:block;margin:14px 2px 4px;padding:14px 16px;border:1px solid '+book.bg.replace('0.12','0.35')+';border-radius:14px;background:'+book.bg+';color:inherit;text-decoration:none;">'
-    + '<div style="font-weight:700;font-size:15px;color:'+book.color+';">Prefer paper? Get the '+s.name+' — $5</div>'
-    + '<div style="font-size:13px;opacity:.75;margin-top:3px;">This book, boiled down into a printable PDF — instant download.</div>'
-    + '<div style="font-size:11.5px;opacity:.65;margin-top:6px;">Disclosure: this is a PestPass product, sold by PestPass on Gumroad — if you buy it, PestPass earns the sale.</div></a>';
+    + '<div style="font-weight:700;font-size:15px;color:'+book.color+';">'+(s.headline || ('Prefer paper? Get the '+s.name+' — $5'))+'</div>'
+    + '<div style="font-size:13px;opacity:.75;margin-top:3px;">'+(s.blurb || 'This book, boiled down into a printable PDF — instant download.')+'</div>'
+    + '<div style="font-size:11.5px;opacity:.65;margin-top:6px;">'+(s.disclosure || 'Disclosure: this is a PestPass product, sold by PestPass on Gumroad — if you buy it, PestPass earns the sale.')+'</div></a>';
 }
 
 function sgOpenBook(bookId){
@@ -21399,7 +21401,12 @@ function showResults(){
   document.querySelector('.results-ring').style.setProperty('--ring-glow', pass ? 'rgba(77,214,140,0.18)' : 'rgba(248,113,113,0.18)');
   document.getElementById('res-title').textContent=pass?'Excellent work!':(pct>=50?'Good progress — keep going!':'Every expert started here');
   document.getElementById('res-sub').textContent=`You answered ${qScore} of ${qTotal} correctly`;
+  // Modal celebrates pass/mock only, but history + best score record EVERY
+  // finished quiz — a failing run used to vanish from Recent Quizzes and
+  // Strongest/Weakest until the first pass (audit A, 2026-12-24). Drill
+  // mode keeps its old behavior exactly (no silent recording).
   if(typeof showQuizModal === 'function' && (pass || window._quizIsMock)) showQuizModal(pct, qScore, qTotal, selectedQCat);
+  else if(typeof showQuizModal === 'function' && !isDrillMode) showQuizModal(pct, qScore, qTotal, selectedQCat, true);
   const v=document.getElementById('res-verdict');
   v.textContent=training?('TRAINING SCORE — '+pct+'% · No exam pass mark for this credential'):(pass?('✓ PASSING SCORE — '+passThreshold()+'%+ Required'):('Getting closer — '+passThreshold()+'% is the pass mark. Drill your misses below.'));
   v.className='verdict-badge '+(training?(pct>=70?'vb-pass':'vb-study'):pass?'vb-pass':'vb-fail');
@@ -21779,7 +21786,7 @@ function dumpMockSpec(category){
 function startMockExam(category,count,minutes){
   // Mock exams run on the verified question bank (Josh, 2026-11-26).
   var spec = dumpMockSpec(category);
-  if(!spec) return;
+  if(!spec){ window._quizIsMock=false; window._quizIsTimed=false; return; }
   if(typeof ppSeenMark==='function') ppSeenMark(spec.pool.slice(0, spec.count));
   startTimedExam(category, spec.count, spec.minutes, spec.pool);
   window._quizIsMock=true;
@@ -26412,7 +26419,7 @@ window.closeQuizModal = function(){
 function fireConfetti(opts){ if(typeof window.launchConfetti==='function') window.launchConfetti(opts); }
 window.fireConfetti = fireConfetti;
 
-window.showQuizModal = function(pct, score, total, catKey){
+window.showQuizModal = function(pct, score, total, catKey, silent){
   const training = (typeof isTrainingTrack==='function' && isTrainingTrack() && !window._quizIsMock);
   const pass = training ? pct >= 70 : pct >= passThreshold();
   const modal = document.getElementById('quiz-modal');
@@ -26443,8 +26450,10 @@ window.showQuizModal = function(pct, score, total, catKey){
     el.style.animation = '';
   });
 
-  modal.style.display = 'flex';
-  if(pass && typeof fireConfetti==='function') setTimeout(fireConfetti, 150);
+  if(!silent){
+    modal.style.display = 'flex';
+    if(pass && typeof fireConfetti==='function') setTimeout(fireConfetti, 150);
+  }
 
   // Log every attempt to the home screen's recent-history panel (not just new bests —
   // see the best-score block below for that separate, best-only save). Weak-spot
@@ -30525,14 +30534,23 @@ document.addEventListener('DOMContentLoaded', function(){
 /* ── Share your results (UX, 2026-12-17) ── */
 (function(){
   var STATE_NAMES={ga:'Georgia',fl:'Florida',tx:'Texas',nc:'North Carolina'};
-  var TRACK_NAMES={co:'Certified Operator',rt:'Technician',dnr:'DNR Trapping',mosq:'Mosquito Control',lno:'Lawn & Ornamental',agph:'Agricultural Pest Control',spid:'Special ID'};
+  var TRACK_NAMES={dnr:'DNR Trapping',mosq:'Mosquito Control',lno:'Lawn & Ornamental',agph:'Agricultural Pest Control',spid:'Special ID'};
+  // Credential names are state-specific: GA Registered Employee, FL ID
+  // Cardholder, TX Technician, NC Registered Technician; TX/NC operator
+  // level is Certified Applicator, not Operator (audit A, 2026-12-24).
+  function trackName(){
+    var st=getExamState(), tr=getExamTrack();
+    if(tr==='rt') return st==='fl' ? 'ID Cardholder' : st==='nc' ? 'Registered Technician' : st==='tx' ? 'Technician' : 'Registered Employee';
+    if(tr==='co') return (st==='tx' || st==='nc') ? 'Certified Applicator' : 'Certified Operator';
+    return TRACK_NAMES[tr]||'';
+  }
   var customResult=null;
   // Every non-quiz results screen (math drills, games, SR) registers its
   // own score here when it appears; quiz/mock/timed clears it (null) so
   // the live quiz score below is used instead.
   window.ppSetShareResult=function(d){ customResult=d||null; };
   function resultData(){
-    var base={state:STATE_NAMES[getExamState()]||'',track:TRACK_NAMES[getExamTrack()]||''};
+    var base={state:STATE_NAMES[getExamState()]||'',track:trackName()};
     if(customResult){
       var d={pct:customResult.pct||0,score:customResult.score||0,total:customResult.total||0,
         kind:customResult.kind||'Practice',cat:customResult.cat||'',
