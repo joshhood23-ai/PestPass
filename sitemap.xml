@@ -45,7 +45,7 @@
   <url><loc>https://pestpass.app/bug-id-guide/pharaoh-ant/</loc><image:image><image:loc>https://pestpass.app/img/bug-pharaoh-ant.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/red-imported-fire-ant/</loc><image:image><image:loc>https://pestpass.app/img/bug-red-imported-fire-ant.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/eastern-subterranean-termite/</loc><image:image><image:loc>https://pestpass.app/img/bug-eastern-subterranean-termite.webp</image:loc></image:image></url>
-  <url><loc>https://pestpass.app/bug-id-guide/formosan-subterranean-termite/</loc><image:image><image:loc>https://pestpass.app/img/bug-formosan-subterranean-termite.webp</image:loc></image:image></url>
+  <url><loc>https://pestpass.app/bug-id-guide/formosan-subterranean-termite/</loc><lastmod>2026-12-24</lastmod><image:image><image:loc>https://pestpass.app/img/bug-formosan-subterranean-termite.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/true-powderpost-beetle/</loc><image:image><image:loc>https://pestpass.app/img/bug-true-powderpost-beetle.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/old-house-borer/</loc><image:image><image:loc>https://pestpass.app/img/bug-old-house-borer.webp</image:loc></image:image></url>
   <url><loc>https://pestpass.app/bug-id-guide/carpenter-bee/</loc><image:image><image:loc>https://pestpass.app/img/bug-carpenter-bee.webp</image:loc></image:image></url>
@@ -274,7 +274,7 @@
     
   </url>
   <url>
-    <loc>https://pestpass.app/bug-id-guide/acrobat-ant/</loc>
+    <loc>https://pestpass.app/bug-id-guide/acrobat-ant/</loc><lastmod>2026-12-24</lastmod>
     
   </url>
   <url>
@@ -322,7 +322,7 @@
     
   </url>
   <url>
-    <loc>https://pestpass.app/bug-id-guide/lone-star-tick/</loc>
+    <loc>https://pestpass.app/bug-id-guide/lone-star-tick/</loc><lastmod>2026-12-24</lastmod>
     
   </url>
   <url>
@@ -365,15 +365,15 @@
 <url><loc>https://pestpass.app/resources/honey-bee-vs-yellowjacket/</loc></url>
 <url><loc>https://pestpass.app/bug-id-guide/fall-armyworm/</loc></url>
 <url><loc>https://pestpass.app/bug-id-guide/sod-webworm/</loc></url>
-<url><loc>https://pestpass.app/bug-id-guide/whitefly/</loc></url>
+<url><loc>https://pestpass.app/bug-id-guide/whitefly/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://pestpass.app/resources/tick-control-guide/</loc></url>
 <url><loc>https://pestpass.app/resources/bed-bug-preparation-guide/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://pestpass.app/resources/mosquito-larviciding-guide/</loc></url>
 <url><loc>https://pestpass.app/resources/cockroach-baiting-guide/</loc></url>
 <url><loc>https://pestpass.app/resources/fall-armyworm-vs-sod-webworm/</loc></url>
 <url><loc>https://pestpass.app/resources/whitefly-vs-aphid/</loc></url>
-<url><loc>https://pestpass.app/bug-id-guide/white-grub/</loc></url>
-<url><loc>https://pestpass.app/bug-id-guide/scale-insect/</loc></url>
+<url><loc>https://pestpass.app/bug-id-guide/white-grub/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://pestpass.app/bug-id-guide/scale-insect/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://pestpass.app/bug-id-guide/booklice/</loc></url>
 <url><loc>https://pestpass.app/resources/wildlife-trapping-guide/</loc></url>
 <url><loc>https://pestpass.app/resources/bat-control-guide/</loc></url>
@@ -381,9 +381,9 @@
 <url><loc>https://pestpass.app/resources/pesticide-resistance-guide/</loc></url>
 <url><loc>https://pestpass.app/resources/pillbug-vs-sowbug/</loc></url>
 <url><loc>https://pestpass.app/resources/japanese-beetle-vs-june-beetle/</loc></url>
-<url><loc>https://pestpass.app/bug-id-guide/millipede/</loc></url>
-<url><loc>https://pestpass.app/bug-id-guide/asian-lady-beetle/</loc></url>
-<url><loc>https://pestpass.app/bug-id-guide/japanese-beetle/</loc></url>
+<url><loc>https://pestpass.app/bug-id-guide/millipede/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://pestpass.app/bug-id-guide/asian-lady-beetle/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://pestpass.app/bug-id-guide/japanese-beetle/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://pestpass.app/resources/ant-baiting-guide/</loc></url>
 <url><loc>https://pestpass.app/resources/mosquito-adulticiding-guide/</loc></url>
 <url><loc>https://pestpass.app/resources/termite-inspection-guide/</loc></url>
@@ -447,10 +447,10 @@
 <url><loc>https://pestpass.app/resources/summer-pest-control-guide/</loc></url>
 <url><loc>https://pestpass.app/resources/fall-pest-control-guide/</loc></url>
 <url><loc>https://pestpass.app/resources/winter-pest-control-guide/</loc></url>
-<url><loc>https://pestpass.app/resources/how-to-start-a-pest-control-business-in-georgia/</loc></url>
-<url><loc>https://pestpass.app/resources/how-to-start-a-pest-control-business-in-florida/</loc></url>
-<url><loc>https://pestpass.app/resources/how-to-start-a-pest-control-business-in-texas/</loc></url>
-<url><loc>https://pestpass.app/resources/how-to-start-a-pest-control-business-in-north-carolina/</loc></url>
+<url><loc>https://pestpass.app/resources/how-to-start-a-pest-control-business-in-georgia/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://pestpass.app/resources/how-to-start-a-pest-control-business-in-florida/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://pestpass.app/resources/how-to-start-a-pest-control-business-in-texas/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://pestpass.app/resources/how-to-start-a-pest-control-business-in-north-carolina/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://pestpass.app/resources/american-cockroach-vs-oriental-cockroach/</loc></url>
   <url><loc>https://pestpass.app/resources/norway-rat-vs-roof-rat/</loc></url>
   <url><loc>https://pestpass.app/resources/black-widow-vs-brown-recluse/</loc></url>
