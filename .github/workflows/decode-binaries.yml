@@ -1,0 +1,21 @@
+name: decode-binaries
+on:
+  push:
+    paths:
+      - '.bin-upload/GO'
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode payload
+        run: |
+          cat .bin-upload/part-* | base64 -d | tar -xzf -
+          rm -rf .bin-upload .github/workflows/decode-binaries.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add binaries + app (decoded payload)"
+          git push
