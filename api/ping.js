@@ -62,6 +62,18 @@ function deviceBucket(ua) {
   return 'Other';
 }
 
+// Origin guard (audit 2026-12-24): same rule as the Cloudflare port —
+// foreign Origin/Referer host drops silently (204); absent headers count.
+function foreignOrigin(req) {
+  const h = req.headers || {};
+  const raw = h.origin || h.referer;
+  if (!raw) return false;
+  try {
+    const host = new URL(raw).hostname;
+    return ['pestpass.app', 'www.pestpass.app', 'pest-pass.vercel.app'].indexOf(host) < 0;
+  } catch (e) { return true; }
+}
+
 function readBody(req) {
   const parsed = parseBodyValue(req.body);
   if (parsed) return Promise.resolve(parsed);
@@ -82,13 +94,14 @@ function readBody(req) {
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.status(405).json({ error: 'POST only' }); return; }
+  if (foreignOrigin(req)) { res.status(204).end(); return; }
   const cfg = redisConfig();
   if (!cfg) { res.status(503).json({ error: 'counter store not configured' }); return; }
 
   const body = await readBody(req);
   const id = body && typeof body.id === 'string' ? body.id : '';
   const v = body && typeof body.v === 'string' ? body.v : '?';
-  if (!/^[A-Za-z0-9-]{16,64}$/.test(id) || v.length > 12 || /[^\w.+-]/.test(v)) {
+  if (!/^[A-Za-z0-9-]{16,64}$/.test(id) || !(v === '?' || /^v?\d{1,3}\.\d{1,3}$/.test(v))) {
     res.status(400).json({ error: 'bad ping' }); return;
   }
 
@@ -126,8 +139,10 @@ module.exports = async (req, res) => {
       ['INCR', 'pp:feat:' + e + ':day:' + day],
       ...(evBucket === 'Bot / automated' ? [] : [['SADD', 'pp:feat:' + e + ':users', hash]])
     ];
-  } else {
+  } else if (body.t === undefined || body.t === 'resume') {
     // Open ping (no t) and resume ping (t: 'resume') both count as one visit.
+    // Any other t is rejected below — an unknown type used to fall into
+    // this branch and count as an open/session (audit5 A-3).
     // Bots still count as visits (opens + device bucket) but their IDs are kept
     // out of the user sets, so they never appear as users — new or returning.
     const bucket = deviceBucket(req.headers && req.headers['user-agent']);
@@ -160,7 +175,13 @@ module.exports = async (req, res) => {
         ['HINCRBY', 'pp:states:visits:day:' + day, st, 1]
       ] : [])
     ];
+  } else {
+    res.status(400).json({ error: 'bad type' }); return;
   }
+
+  // Day-scoped keys expire after 90 days (see Cloudflare port).
+  const dayKeys = [...new Set(pipeline.map(c => c[1]).filter(k => typeof k === 'string' && k.indexOf(':day:') >= 0))];
+  dayKeys.forEach(k => pipeline.push(['EXPIRE', k, 7776000]));
 
   try {
     const r = await fetch(cfg.url + '/pipeline', {

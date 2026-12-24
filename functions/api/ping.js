@@ -41,6 +41,18 @@ async function sha256Hex(text) {
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// Origin guard (audit 2026-12-24): if Origin/Referer is present and its host
+// is not ours, drop silently (204, so beacons never error). Absent headers
+// still count — some webviews strip them. Stops only lazy abuse.
+function foreignOrigin(request) {
+  const raw = request.headers.get('origin') || request.headers.get('referer');
+  if (!raw) return false;
+  try {
+    const host = new URL(raw).hostname;
+    return ['pestpass.app', 'www.pestpass.app', 'pest-pass.vercel.app'].indexOf(host) < 0;
+  } catch (e) { return true; }
+}
+
 function jsonError(status, message) {
   return new Response(JSON.stringify({ error: message }), {
     status, headers: { 'Content-Type': 'application/json' }
@@ -48,6 +60,7 @@ function jsonError(status, message) {
 }
 
 export async function onRequestPost({ request, env }) {
+  if (foreignOrigin(request)) return new Response(null, { status: 204 });
   const cfg = redisConfig(env);
   if (!cfg) return jsonError(503, 'counter store not configured');
 
@@ -55,7 +68,7 @@ export async function onRequestPost({ request, env }) {
   try { body = JSON.parse(await request.text()); } catch (e) { body = null; }
   const id = body && typeof body.id === 'string' ? body.id : '';
   const v = body && typeof body.v === 'string' ? body.v : '?';
-  if (!/^[A-Za-z0-9-]{16,64}$/.test(id) || v.length > 12 || /[^\w.+-]/.test(v)) {
+  if (!/^[A-Za-z0-9-]{16,64}$/.test(id) || !(v === '?' || /^v?\d{1,3}\.\d{1,3}$/.test(v))) {
     return jsonError(400, 'bad ping');
   }
 
@@ -94,8 +107,10 @@ export async function onRequestPost({ request, env }) {
       ['INCR', 'pp:feat:' + e + ':day:' + day],
       ...(evBucket === 'Bot / automated' ? [] : [['SADD', 'pp:feat:' + e + ':users', hash]])
     ];
-  } else {
+  } else if (body.t === undefined || body.t === 'resume') {
     // Open ping (no t) and resume ping (t: 'resume') both count as one visit.
+    // Any other t is rejected below — an unknown type used to fall into
+    // this branch and count as an open/session (audit5 A-3).
     // Bots still count as visits (opens + device bucket) but their IDs are kept
     // out of the user sets, so they never appear as users — new or returning.
     const bucket = deviceBucket(ua);
@@ -128,7 +143,15 @@ export async function onRequestPost({ request, env }) {
         ['HINCRBY', 'pp:states:visits:day:' + day, st, 1]
       ] : [])
     ];
+  } else {
+    return jsonError(400, 'bad type');
   }
+
+  // Day-scoped keys expire after 90 days (stats reads 30); without this
+  // every pp:*:day:<date> key lived in Redis forever. EXPIRE on each ping
+  // is fine — a day key is only written on its own day.
+  const dayKeys = [...new Set(pipeline.map(c => c[1]).filter(k => typeof k === 'string' && k.indexOf(':day:') >= 0))];
+  dayKeys.forEach(k => pipeline.push(['EXPIRE', k, 7776000]));
 
   try {
     const r = await fetch(cfg.url + '/pipeline', {

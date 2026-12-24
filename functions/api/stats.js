@@ -279,6 +279,13 @@ function bar30Html(daysDesc, mode) {
   return '<div class="chartflex">' + ax.yax + '<div class="plot"><div class="cols' + (mode === 'o' ? ' short' : '') + '">' + ax.gl + cols + '</div><div class="xrow">' + labels + '</div></div></div>';
 }
 
+// Redis hash fields (app version) are attacker-influenceable history —
+// pre-allowlist polluted fields persist in pp:versions forever, so every
+// such value is escaped before it reaches the dashboard HTML (audit5 A-10).
+const escHtml = v => String(v == null ? '' : v)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
 const kvRow = (k, v) => '<div class="kv"><span class="k">' + k + '</span><span class="v">' + v + '</span></div>';
 
 function renderHtml(data) {
@@ -301,7 +308,7 @@ function renderHtml(data) {
     const feats = (r.features || []).slice(0, 5).map(f => f.label + ' ' + f.opens).join(' · ');
     return '<div class="dday"><div class="dhead">' + (i === 0 ? 'Today' : prettyDay(r.day)) + '</div>' +
       kvRow('Opens', r.opens) + kvRow('Users', r.uniques) +
-      kvRow('New users', '<span class="newn">' + r.newUsers + '</span>') + kvRow('Returning users', r.returningUsers) +
+      kvRow('New in last 30 days', '<span class="newn">' + r.newUsers + '</span>') + kvRow('Returning users', r.returningUsers) +
       kvRow('Time in app', fmtTime(r.timeSeconds)) + kvRow('Avg per session', fmtTime(r.avgTimePerSession || 0)) +
       kvRow('Sessions reporting time', r.sessions) +
       '<div class="dline dim" style="margin-top:6px">Devices: ' + (devs || 'no visits recorded') + '</div>' +
@@ -309,7 +316,7 @@ function renderHtml(data) {
   }).join('\n');
 
   const versionRows = Object.keys(data.opensByVersion).sort().map(v =>
-    '<div class="verrow"><span>Version ' + v + '</span><strong>' + data.opensByVersion[v] + ' opens</strong></div>'
+    '<div class="verrow"><span>Version ' + escHtml(v) + '</span><strong>' + data.opensByVersion[v] + ' opens</strong></div>'
   ).join('\n') || '<div class="verrow"><span>No version data yet</span></div>';
 
   const featsOn = data.features.filter(f => f.opens > 0);
@@ -347,7 +354,7 @@ function renderHtml(data) {
     '<button class="rbtn on" data-n="30" onclick="setRange(30)">30 days</button></div>';
   const usersChart = bar30Html(days, 'u');
   const opensChart = bar30Html(days, 'o');
-  const legend = '<div class="chead"><span class="lg"><i class="sw" style="background:var(--gn)"></i>New users</span>' +
+  const legend = '<div class="chead"><span class="lg"><i class="sw" style="background:var(--gn)"></i>New in last 30 days</span>' +
     '<span class="lg"><i class="sw" style="background:var(--ac);opacity:.55"></i>Returning</span>' +
     '<span class="lgdim">oldest → today</span></div>';
 
@@ -355,7 +362,7 @@ function renderHtml(data) {
   const topToday = [...data.features].sort((a, b) => b.today - a.today).find(f => f.today > 0);
   const todayInner = '<div class="dhead">Today so far</div>' +
     kvRow('Opens', t0.opens) + kvRow('Users', t0.uniques) +
-    kvRow('New users', '<span class="newn">' + t0.newUsers + '</span>') + kvRow('Returning users', t0.returningUsers) +
+    kvRow('New in last 30 days', '<span class="newn">' + t0.newUsers + '</span>') + kvRow('Returning users', t0.returningUsers) +
     kvRow('Time in app', fmtTime(t0.timeSeconds)) + kvRow('Avg per session', fmtTime(t0.avgTimePerSession || 0)) +
     kvRow('Top feature today', topToday ? topToday.label + ' (' + topToday.today + ' opens)' : 'none yet');
   return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="UTF-8">' +
@@ -417,18 +424,18 @@ function renderHtml(data) {
     '<div class="dday" style="margin-bottom:2px"><div class="dhead">More totals</div>' +
     kvRow('Sessions that reported time', '<span id="st-sessions">' + data.totalSessions + '</span>') +
     kvRow('Opens — last 7 days', '<span id="st-opens7">' + opens7 + '</span>') +
-    kvRow('Brand-new users — last 7 days', '<span id="st-new7">' + new7 + '</span>') +
+    kvRow('New in last 30 days — last 7 days', '<span id="st-new7">' + new7 + '</span>') +
     kvRow('Avg opens per user', '<span id="st-avgopens">' + avg + '</span>') + '</div>' +
-    '<h2>Users per day — new vs returning</h2>' + rangeBar + '<div class="chart" id="chart-users">' + legend + usersChart + '</div>' +
+    '<h2>Users per day — new in last 30 days vs returning</h2>' + rangeBar + '<div class="chart" id="chart-users">' + legend + usersChart + '</div>' +
     '<h2>Opens per day</h2><div class="chart" id="chart-opens">' + opensChart + '</div>' +
     '<h2>Daily detail — last 7 days</h2><div id="daily-detail">' + detailHtml + '</div>' +
     '<h2>Feature use — what people open</h2><div id="feat-rows">' + featureRows + '</div>' +
-    '<h2>Last 30 days</h2><table><tr><th>Day</th><th>Opens</th><th>Users</th><th>New</th><th>Time</th></tr><tbody id="days-body">' + rows + '</tbody></table>' +
+    '<h2>Last 30 days</h2><table><tr><th>Day</th><th>Opens</th><th>Users</th><th>New in 30d</th><th>Time</th></tr><tbody id="days-body">' + rows + '</tbody></table>' +
     '<h2>Visits by device type</h2><div id="dev-rows">' + deviceRows + '</div>' +
     '<h2>States — what people pick</h2><div id="state-rows">' + stateRows + '</div>' +
     '<table><tr><th>Day</th><th>Georgia users</th><th>Florida users</th><th>Texas users</th><th>North Carolina users</th></tr><tbody id="state-days">' + stateDayRows + '</tbody></table>' +
     '<h2>Opens by app version</h2><div id="ver-rows">' + versionRows + '</div>' +
-    '<div class="foot">Days run midnight to midnight, Eastern time. The two charts show the same 30 days as the table — in the users chart, green is first-time users and blue is returning users, and the numbers on top of the bars are the new and returning counts for the biggest day and for today. A "user" is one random on-device ID — reinstalling or clearing the app counts as a new user. <strong>Users</strong> = different users who opened the app that day; <strong>New</strong> = how many of them were opening it for the very first time. The rest were returning users — for example, today\'s returning count is Users minus New. (New is figured from the last 30 days of records.) <strong>Bots are not counted as users</strong> — automated visits still show in Opens and in the device chart, but since Oct 24, 2026 their IDs are kept out of the user counts entirely; days before that can still include bot visits in their user numbers. <strong>Time</strong> = total time the app was open on screen that day, reported when the app is closed or switched away from — so today\'s time can lag behind today\'s opens. A <strong>visit</strong> (counted in Opens) is a fresh app open, or returning to the app after it spent 30+ minutes in the background. <strong>Device types</strong> are counted from the browser\'s standard user-agent on each visit (the user-agent itself is never stored) and are only counted since this feature was added on Oct 21, 2026, so their total runs behind total opens. <strong>Daily detail</strong> breaks the last 7 days down by timed sessions, device mix and top features; feature-by-day counting started Oct 22, 2026 and device-by-day on Oct 21, 2026, so earlier days show none. <strong>Avg time per session</strong> is reported time divided by the sessions that reported time — most visits never report time, so it is NOT an average over all visits. <strong>Feature use</strong> counts one ping each time a feature is opened — only the feature\'s name, never answers, scores or content — and is counted since Oct 22, 2026. <strong>States</strong> counts the exam state selected on the device when the app is opened — a person who studies in two states counts in both, percentages are of users with a state recorded, and state counting started Nov 27, 2026, so it covers only visits on the newest app version. Total opens in the last 30 days: ' + opens30 + '.</div>' +
+    '<div class="foot">Days run midnight to midnight, Eastern time. The two charts show the same 30 days as the table — in the users chart, green is users first seen in the last 30 days and blue is returning users, and the numbers on top of the bars are the new and returning counts for the biggest day and for today. A "user" is one random on-device ID — reinstalling or clearing the app counts as a new user. <strong>Users</strong> = different users who opened the app that day; <strong>New in last 30 days</strong> = how many of them were first seen within the last 30 days of records — someone returning after more than 30 days away counts as new again. The rest were returning users — for example, today\'s returning count is Users minus New. <strong>Bots are not counted as users</strong> — automated visits still show in Opens and in the device chart, but since Oct 24, 2026 their IDs are kept out of the user counts entirely; days before that can still include bot visits in their user numbers. <strong>Time</strong> = total time the app was open on screen that day, reported when the app is closed or switched away from — so today\'s time can lag behind today\'s opens. A <strong>visit</strong> (counted in Opens) is a fresh app open, or returning to the app after it spent 30+ minutes in the background. <strong>Device types</strong> are counted from the browser\'s standard user-agent on each visit (the user-agent itself is never stored) and are only counted since this feature was added on Oct 21, 2026, so their total runs behind total opens. <strong>Daily detail</strong> breaks the last 7 days down by timed sessions, device mix and top features; feature-by-day counting started Oct 22, 2026 and device-by-day on Oct 21, 2026, so earlier days show none. <strong>Avg time per session</strong> is reported time divided by the sessions that reported time — most visits never report time, so it is NOT an average over all visits. <strong>Feature use</strong> counts one ping each time a feature is opened — only the feature\'s name, never answers, scores or content — and is counted since Oct 22, 2026. <strong>States</strong> counts the exam state selected on the device when the app is opened — a person who studies in two states counts in both, percentages are of users with a state recorded, and state counting started Nov 27, 2026, so it covers only visits on the newest app version. Total opens in the last 30 days: ' + opens30 + '.</div>' +
     '</div>' +
     '<script>' +
     // The page refreshes its own numbers from the JSON endpoint. Every fetch
@@ -438,6 +445,7 @@ function renderHtml(data) {
     'function fd(sec) { sec = Math.round(sec || 0); if (sec < 60) return sec + "s"; var m = Math.floor(sec / 60); if (m < 60) return m + "m"; var h = Math.floor(m / 60); var rm = m % 60; return rm ? h + "h " + rm + "m" : h + "h"; }' +
     'function pd(iso) { return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }); }' +
     'function kv(k, v) { return "<div class=\\"kv\\"><span class=\\"k\\">" + k + "</span><span class=\\"v\\">" + v + "</span></div>"; }' +
+    'function escH(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/\'/g, "&#39;"); }' +
     'function sh(v, mx) { return v <= 0 ? 0 : Math.max(4, Math.round(v / mx * 100)); }' +
     'function yaxh(mx, mode) { var colbarH = mode === "o" ? 144 : 208; var gl = ""; [0.25, 0.5, 0.75].forEach(function (f) { gl += "<div class=\\"gl\\" style=\\"bottom:" + Math.round(f * colbarH) + "px\\"></div>"; }); var yax = "<div class=\\"yax\\"><div class=\\"yax-sp\\"></div><div class=\\"yax-labs\\"><span class=\\"yt\\" style=\\"top:0\\">" + mx + "</span><span class=\\"yt ym\\" style=\\"top:50%\\">" + Math.round(mx / 2) + "</span><span class=\\"yt yb\\" style=\\"bottom:0\\">0</span></div></div>"; return { gl: gl, yax: yax }; }' +
     'function b30(days, mode) {' +
@@ -450,7 +458,7 @@ function renderHtml(data) {
     ' var ax = yaxh(mx, mode); return "<div class=\\"chartflex\\">" + ax.yax + "<div class=\\"plot\\"><div class=\\"cols" + (mode === "o" ? " short" : "") + "\\">" + ax.gl + cols + "</div><div class=\\"xrow\\">" + labels + "</div></div></div>"; }' +
     'var RANGE = 30;' +
     'function setRange(n) { RANGE = n; var bs = document.querySelectorAll(".rbtn"); for (var i = 0; i < bs.length; i++) { bs[i].className = "rbtn" + (parseInt(bs[i].getAttribute("data-n"), 10) === n ? " on" : ""); } poll(); }' +
-    'var LEGEND = "<div class=\\"chead\\"><span class=\\"lg\\"><i class=\\"sw\\" style=\\"background:var(--gn)\\"></i>New users</span><span class=\\"lg\\"><i class=\\"sw\\" style=\\"background:var(--ac);opacity:.55\\"></i>Returning</span><span class=\\"lgdim\\">oldest → today</span></div>";' +
+    'var LEGEND = "<div class=\\"chead\\"><span class=\\"lg\\"><i class=\\"sw\\" style=\\"background:var(--gn)\\"></i>New in last 30 days</span><span class=\\"lg\\"><i class=\\"sw\\" style=\\"background:var(--ac);opacity:.55\\"></i>Returning</span><span class=\\"lgdim\\">oldest → today</span></div>";' +
     'function poll() { fetch(location.pathname + "?key=" + encodeURIComponent(KEY) + "&cb=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {' +
     ' var days = d.last30Days; var sum = function (arr, k) { return arr.reduce(function (a, x) { return a + x[k]; }, 0); };' +
     ' document.getElementById("st-users").textContent = d.totalUniqueUsers;' +
@@ -463,16 +471,16 @@ function renderHtml(data) {
     ' document.getElementById("st-sessions").textContent = d.totalSessions;' +
     ' document.getElementById("chart-users").innerHTML = LEGEND + b30(days.slice(0, RANGE), "u");' +
     ' document.getElementById("chart-opens").innerHTML = b30(days.slice(0, RANGE), "o");' +
-    ' var tt = days[0]; var tf = (d.features || []).slice().sort(function (a, b) { return b.today - a.today; }).filter(function (f) { return f.today > 0; })[0]; document.getElementById("today-box").innerHTML = "<div class=\\"dhead\\">Today so far</div>" + kv("Opens", tt.opens) + kv("Users", tt.uniques) + kv("New users", "<span class=\\"newn\\">" + tt.newUsers + "</span>") + kv("Returning users", tt.returningUsers) + kv("Time in app", fd(tt.timeSeconds)) + kv("Avg per session", fd(tt.avgTimePerSession || 0)) + kv("Top feature today", tf ? tf.label + " (" + tf.today + " opens)" : "none yet");' +
+    ' var tt = days[0]; var tf = (d.features || []).slice().sort(function (a, b) { return b.today - a.today; }).filter(function (f) { return f.today > 0; })[0]; document.getElementById("today-box").innerHTML = "<div class=\\"dhead\\">Today so far</div>" + kv("Opens", tt.opens) + kv("Users", tt.uniques) + kv("New in last 30 days", "<span class=\\"newn\\">" + tt.newUsers + "</span>") + kv("Returning users", tt.returningUsers) + kv("Time in app", fd(tt.timeSeconds)) + kv("Avg per session", fd(tt.avgTimePerSession || 0)) + kv("Top feature today", tf ? tf.label + " (" + tf.today + " opens)" : "none yet");' +
     ' var order = ["Android", "iPhone / iPad", "Desktop", "Bot / automated", "Other"]; var dt = 0; order.forEach(function (k) { dt += (d.devices.totals[k] || 0); });' +
     ' document.getElementById("dev-rows").innerHTML = order.map(function (k) { var n = d.devices.totals[k] || 0; var t = d.devices.today[k] || 0; var pct = dt ? Math.round(n / dt * 100) : 0; return "<div class=\\"verrow\\"><span>" + k + " — " + pct + "%</span><strong>" + n + " visits (" + t + " today)</strong></div>"; }).join("");' +
     ' document.getElementById("days-body").innerHTML = days.map(function (x, i) { return "<tr" + (i === 0 ? " class=\\"today\\"" : "") + "><td>" + (i === 0 ? "Today" : pd(x.day)) + "</td><td class=\\"num\\">" + x.opens + "</td><td class=\\"num\\">" + x.uniques + "</td><td class=\\"num newn\\">" + x.newUsers + "</td><td class=\\"num\\">" + fd(x.timeSeconds) + "</td></tr>"; }).join("");' +
-    ' var dord = ["Android", "iPhone / iPad", "Desktop", "Bot / automated", "Other"]; document.getElementById("daily-detail").innerHTML = days.slice(0, 7).map(function (x, i) { var devs = dord.filter(function (k) { return (x.devices || {})[k]; }).map(function (k) { return k + " " + x.devices[k]; }).join(" · "); var feats = (x.features || []).slice(0, 5).map(function (f) { return f.label + " " + f.opens; }).join(" · "); return "<div class=\\"dday\\"><div class=\\"dhead\\">" + (i === 0 ? "Today" : pd(x.day)) + "</div>" + kv("Opens", x.opens) + kv("Users", x.uniques) + kv("New users", "<span class=\\"newn\\">" + x.newUsers + "</span>") + kv("Returning users", x.returningUsers) + kv("Time in app", fd(x.timeSeconds)) + kv("Avg per session", fd(x.avgTimePerSession || 0)) + kv("Sessions reporting time", x.sessions) + "<div class=\\"dline dim\\" style=\\"margin-top:6px\\">Devices: " + (devs || "no visits recorded") + "</div><div class=\\"dline dim\\">Top features: " + (feats || "none opened") + "</div></div>"; }).join("");' +
+    ' var dord = ["Android", "iPhone / iPad", "Desktop", "Bot / automated", "Other"]; document.getElementById("daily-detail").innerHTML = days.slice(0, 7).map(function (x, i) { var devs = dord.filter(function (k) { return (x.devices || {})[k]; }).map(function (k) { return k + " " + x.devices[k]; }).join(" · "); var feats = (x.features || []).slice(0, 5).map(function (f) { return f.label + " " + f.opens; }).join(" · "); return "<div class=\\"dday\\"><div class=\\"dhead\\">" + (i === 0 ? "Today" : pd(x.day)) + "</div>" + kv("Opens", x.opens) + kv("Users", x.uniques) + kv("New in last 30 days", "<span class=\\"newn\\">" + x.newUsers + "</span>") + kv("Returning users", x.returningUsers) + kv("Time in app", fd(x.timeSeconds)) + kv("Avg per session", fd(x.avgTimePerSession || 0)) + kv("Sessions reporting time", x.sessions) + "<div class=\\"dline dim\\" style=\\"margin-top:6px\\">Devices: " + (devs || "no visits recorded") + "</div><div class=\\"dline dim\\">Top features: " + (feats || "none opened") + "</div></div>"; }).join("");' +
     ' var fr = (d.features || []).filter(function (f) { return f.opens > 0; }); var mf = 1; fr.forEach(function (f) { if (f.opens > mf) mf = f.opens; }); document.getElementById("feat-rows").innerHTML = fr.length ? fr.map(function (f) { return "<div class=\\"frow\\"><div class=\\"frow-top\\"><span>" + f.label + "</span><strong>" + f.opens + " opens · " + f.users + " users (" + f.today + " today)</strong></div><div class=\\"ftrack\\"><div class=\\"ffill\\" style=\\"width:" + Math.max(2, Math.round(f.opens / mf * 100)) + "%\\"></div></div></div>"; }).join("") : "<div class=\\"verrow\\"><span>No feature data yet — counting starts with the current app version</span></div>";' +
     ' var so = ["ga", "fl", "tx", "nc"]; var stu = 0; so.forEach(function (s) { stu += ((d.states.totals[s] || {}).users || 0); });' +
     ' document.getElementById("state-rows").innerHTML = so.map(function (s) { var t = d.states.totals[s]; var td = d.states.today[s]; var pct = stu ? Math.round(t.users / stu * 100) : 0; return "<div class=\\"frow\\"><div class=\\"frow-top\\"><span>" + t.label + " — " + pct + "% of users</span><strong>" + t.users + " users · " + t.visits + " visits (" + td.users + " users, " + td.visits + " visits today)</strong></div><div class=\\"ftrack\\"><div class=\\"ffill\\" style=\\"width:" + Math.max(2, stu ? Math.round(t.users / stu * 100) : 0) + "%\\"></div></div></div>"; }).join("");' +
     ' document.getElementById("state-days").innerHTML = d.states.last7Days.map(function (x, i) { return "<tr" + (i === 0 ? " class=\\"today\\"" : "") + "><td>" + (i === 0 ? "Today" : pd(x.day)) + "</td><td class=\\"num\\">" + x.ga + "</td><td class=\\"num\\">" + x.fl + "</td><td class=\\"num\\">" + x.tx + "</td><td class=\\"num\\">" + x.nc + "</td></tr>"; }).join("");' +
-    ' var vk = Object.keys(d.opensByVersion).sort(); document.getElementById("ver-rows").innerHTML = vk.length ? vk.map(function (v) { return "<div class=\\"verrow\\"><span>Version " + v + "</span><strong>" + d.opensByVersion[v] + " opens</strong></div>"; }).join("") : "<div class=\\"verrow\\"><span>No version data yet</span></div>";' +
+    ' var vk = Object.keys(d.opensByVersion).sort(); document.getElementById("ver-rows").innerHTML = vk.length ? vk.map(function (v) { return "<div class=\\"verrow\\"><span>Version " + escH(v) + "</span><strong>" + d.opensByVersion[v] + " opens</strong></div>"; }).join("") : "<div class=\\"verrow\\"><span>No version data yet</span></div>";' +
     ' document.getElementById("upd-t").textContent = new Date().toLocaleTimeString();' +
     '}).catch(function () {}); }' +
     'document.getElementById("upd-t").textContent = new Date().toLocaleTimeString();' +
