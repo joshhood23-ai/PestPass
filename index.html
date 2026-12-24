@@ -4060,7 +4060,8 @@ animation:arenaAmbientPulse 4.5s ease-in-out infinite alternate;
 .answer-popup-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,0.3);}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4774675618324115" crossorigin="anonymous"></script>
-<style>/*pp-hero-links*/.pp-landing-hero a:not(.btn),.pp-landing-hero a:not(.btn):visited{color:#99f6e4;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}.pp-landing-hero a:not(.btn):hover,.pp-landing-hero a:not(.btn):focus-visible{color:#fff}</style></head>
+<style>/*pp-hero-links*/.pp-landing-hero a:not(.btn),.pp-landing-hero a:not(.btn):visited{color:#99f6e4;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}.pp-landing-hero a:not(.btn):hover,.pp-landing-hero a:not(.btn):focus-visible{color:#fff}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PestPass", "url": "https://pestpass.app/", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free pest control licensing exam prep for Georgia, Florida, Texas and North Carolina."}</script>
+</head>
 <body>
 <noscript>
 <div style="max-width:640px;margin:0 auto;padding:24px 18px;font-family:Georgia,serif;line-height:1.65;color:#1c2a24;">
@@ -4075,7 +4076,7 @@ animation:arenaAmbientPulse 4.5s ease-in-out infinite alternate;
 <p><strong>Is PestPass official?</strong> No. PestPass is an independent, unofficial study tool, not affiliated with any state licensing agency or testing provider. Its questions are original study questions written from the same rules the real exams are built on &mdash; not the states' actual test items.</p>
 <p><strong>Does PestPass work offline?</strong> No &mdash; PestPass is an online web app. It runs in your browser and needs an internet connection while you study.</p>
 <ul>
-<li><a href="https://pestpass.app/exam-prep/">About the exams and how PestPass works</a></li>
+<li><a href="https://pestpass.app/exam-prep/">Choose your state exam track — fees, pass marks and formats</a></li>
 <li><a href="https://pestpass.app/resources/">Study guides and resources</a></li>
 <li><a href="https://pestpass.app/bug-id-guide/">Bug ID Guide — identify pests by size and field marks</a></li>
 <li><a href="https://pestpass.app/pest-control-license-exam-practice-questions/">Practice questions for every state and track</a></li>
@@ -30490,8 +30491,8 @@ document.addEventListener('DOMContentLoaded', function(){
       cat:(typeof selectedQCat!=='undefined'&&selectedQCat&&selectedQCat!=='all')?selectedQCat:''};
   }
   function shareText(d){
-    if(d.text) return d.text;
-    return 'I scored '+d.pct+'% ('+d.score+'/'+d.total+') on '+(d.state?('a '+d.state+' '+d.track+' '):'')+d.kind+' in PestPass — free pest control exam prep at www.pestpass.app';
+    if(d.text) return d.text+(d.state&&d.text.indexOf(d.state)<0?(' ('+d.state+' '+d.track+')'):'');
+    return 'Scored '+d.pct+'% ('+d.score+'/'+d.total+') on the '+(d.state?(d.state+' '+d.track+' '):'')+d.kind+' — free practice questions at pestpass.app';
   }
   function drawCard(d){
     var c=document.createElement('canvas'); c.width=1080; c.height=1080;
