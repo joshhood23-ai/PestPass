@@ -2704,13 +2704,19 @@ body:not(.light-mode) .pp-landing-nav a:hover{color:#5fd3c4;}
 .pp-landing-openapp{background:var(--lp-teal,#0f766e);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:44px;}
 .pp-landing-openapp:hover{background:var(--lp-teald,#0b5a54);}
 .pp-landing-openapp:focus-visible{outline:3px solid #0f766e;outline-offset:2px;}
-@media(max-width:760px){.pp-landing-topin{flex-wrap:wrap;padding:10px 14px;row-gap:6px}.pp-landing-nav{flex-basis:100%;justify-content:flex-start;gap:2px 16px}.pp-landing-nav a{font-size:14px;padding:6px 2px}.pp-landing-openapp{margin-left:auto;padding:9px 14px;font-size:14.5px;min-height:40px}}
+@media(max-width:760px){.pp-landing-topin{flex-wrap:wrap;padding:10px 14px 8px;row-gap:8px}.pp-landing-brand{order:1}.pp-landing-nav{order:3;flex-basis:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;justify-content:stretch}.pp-landing-nav a{font-size:13.5px;padding:7px 2px;text-align:center;white-space:nowrap}.pp-landing-openapp{order:2;margin-left:auto;padding:9px 14px;font-size:14.5px;min-height:40px}}
 .pp-landing-back{display:none;align-items:center;gap:7px;min-height:44px;margin:0 0 22px;padding:10px 16px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;}
 .pp-landing-back:hover{border-color:#fff;}
 .pp-landing-back:active{transform:scale(.98);}
 #pp-landing.pp-landing-reopened .pp-landing-back{display:inline-flex;}
 /* Hero band — mirrors .hero on the content pages */
-.pp-landing-hero{background:radial-gradient(720px 340px at 88% -60px,rgba(242,181,68,.20),transparent 60%),radial-gradient(120% 160% at 85% -20%,#14655a 0%,transparent 55%),linear-gradient(160deg,var(--lp-deep) 0%,var(--lp-deep2) 100%);color:#eafaf5;}
+.pp-landing-hero{position:relative;overflow:hidden;background:#072a34;color:#eafaf5;}
+.pp-landing-hero .pp-hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:ppHeroFade 24s infinite;}
+.pp-landing-hero .pp-hero-slides img:nth-child(2){animation-delay:6s}.pp-landing-hero .pp-hero-slides img:nth-child(3){animation-delay:12s}.pp-landing-hero .pp-hero-slides img:nth-child(4){animation-delay:18s}
+@keyframes ppHeroFade{0%{opacity:0}5%{opacity:1}25%{opacity:1}30%{opacity:0}100%{opacity:0}}
+.pp-landing-hero .pp-hero-scrim{position:absolute;inset:0;background:linear-gradient(100deg,rgba(7,42,52,.94) 28%,rgba(7,42,52,.78) 58%,rgba(7,42,52,.45)),radial-gradient(720px 340px at 88% -60px,rgba(242,181,68,.18),transparent 60%);}
+.pp-landing-heroin{position:relative;z-index:2;}
+@media(prefers-reduced-motion:reduce){.pp-landing-hero .pp-hero-slides img{animation:none}.pp-landing-hero .pp-hero-slides img:first-child{opacity:1}}
 .pp-landing-heroin{max-width:1120px;margin:0 auto;padding:52px 20px 56px;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:48px;align-items:center;}
 .pp-landing-eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lp-gold);background:rgba(242,181,68,.12);border:1px solid rgba(242,181,68,.35);padding:5px 12px;border-radius:999px;margin-bottom:16px;}
 .pp-landing-h1{font-size:clamp(34px,5vw,50px);font-weight:800;line-height:1.12;letter-spacing:-.025em;color:#fff;margin:0 0 14px;}
@@ -2791,7 +2797,8 @@ body:not(.light-mode) .pp-landing-readgrid .go{color:#5fd3c4;}
   .pp-landing-nav{gap:2px 14px;}
   .pp-landing-nav a{font-size:14px;padding:8px 0;}
   .pp-landing-states{grid-template-columns:1fr 1fr;}
-  .pp-landing-stat{padding-right:18px;margin-right:18px;}
+  .pp-landing-eyebrow{font-size:11px;letter-spacing:.09em;white-space:nowrap;padding:5px 10px;}
+  .pp-landing-stat{padding-right:14px;margin-right:14px;}
   .pp-landing-stat b{font-size:22px;}
   .pp-landing-cards,.pp-landing-readgrid{grid-template-columns:1fr;}
   .pp-landing-species{grid-template-columns:1fr 1fr;}
@@ -4062,7 +4069,7 @@ animation:arenaAmbientPulse 4.5s ease-in-out infinite alternate;
 <p><strong>Georgia:</strong> Certified Operator (General Knowledge, HPC, WDO) at a 70% pass mark, Registered Employee, DNR nuisance wildlife at 80%, Lawn &amp; Ornamental Category 24, and mosquito control. <strong>Florida:</strong> Certified Operator under Chapter 482 (GHP, Termite/WDO, Lawn &amp; Ornamental, Fumigation Special ID) at 75% &mdash; a separate exam for each category &mdash; plus Limited Certification, ID Cardholder training, and Chapter 388 mosquito control. <strong>Texas:</strong> Certified Applicator and Technician (Pest Control, Termite/WDO, Lawn &amp; Ornamental, Weed Control, Fumigation) at 70%, and Agricultural Public Health, Category 12. <strong>North Carolina:</strong> Certified Applicator (Core plus the P, W and F phase exams) at 70%, Registered Technician training prep, and fumigation.</p> <p><strong>The sittings themselves differ by state.</strong> A Florida Certified Operator exam runs up to 200 questions in four hours for a single category, passed at 75%. Florida mosquito control under Chapter 388 is two 50-question exams, each passed at 70%. Georgia’s DNR nuisance wildlife exam is 50 questions, passed at 80%. The pass marks otherwise are 70% in Georgia, 70% in Texas and 70% in North Carolina &mdash; and PestPass grades every mock at the real line for the state and track you picked.</p>
 <p>Study the way the exams are built: pick your state and track, work a category hub — general knowledge, household pest control, wood-destroying organisms, fumigation, lawn and ornamental, weed control, mosquito control — then review every missed question with a plain-English explanation. Flashcards, true/false blitz rounds, label-math drills with worked steps, and photo ID drills reinforce the same material, and full timed mock exams are graded at the real pass marks, from Georgia’s 70% pass mark to Florida’s 75%. Written study guides and video lessons cover the same ground for operators and technicians who would rather read or watch first.</p> <p><strong>What is inside, category by category:</strong> General Knowledge is the foundation every track shares &mdash; pest identification and biology, pesticide labels and safety, application methods, and the rules underneath all of it. Household Pest Control covers the indoor accounts: cockroaches, ants, stored-product pests, flies, rodents and occasional invaders, and the inspections that find them. Wood-Destroying Organisms is termites, wood-boring beetles and wood-decaying fungi, plus the inspection reports and treatment standards that govern WDO work. Fumigation covers structural fumigation &mdash; the fumigants, the sealing, the safety procedures and the clearing of a tented structure. Lawn &amp; Ornamental works outside: turf and ornamental pests, plant injury and the products used on landscapes. Weed Control is herbicide work &mdash; weed identification, turf weeds and selective control. Mosquito Control covers larval and adult mosquito management, surveillance and public-health application. Each category carries its own question bank, flashcards and drills in the app, scoped to your state’s version of that exam.</p>
 <p><strong>How studying works:</strong> Start on your state's track and work one category at a time. Every practice question gives you the correct answer with a plain-English explanation, and anything you miss is saved to a Missed Questions set you can drill until it sticks. Flashcards and true/false rounds fit the short sessions &mdash; a few minutes between stops counts &mdash; and when a category feels solid, a full timed mock exam graded at your state's real pass mark shows whether you are ready or what to revisit. Progress, missed questions and scores are kept separate for each state, so studying toward a second license never tangles with the first. Your progress is saved on your device, so a session picks up where the last one left off.</p>
-<p>PestPass runs in your browser and needs JavaScript and an internet connection. Enable JavaScript to start studying, or read the free study resources first. PestPass is an independent, unofficial study tool — not affiliated with any state licensing agency — and studying is free.</p>
+<p data-nosnippet>PestPass runs in your browser and needs JavaScript and an internet connection. Enable JavaScript to start studying, or read the free study resources first. PestPass is an independent, unofficial study tool — not affiliated with any state licensing agency — and studying is free.</p>
 <p><strong>Is PestPass free?</strong> Yes &mdash; the full question bank, flashcards, drills, mock exams and study guides are free, with no account and no sign-up.</p>
 <p><strong>Which states does PestPass cover?</strong> Georgia, Florida, Texas and North Carolina &mdash; operator, applicator and technician tracks, including fumigation, lawn and ornamental, weed control, mosquito control and nuisance wildlife where each state offers them. Each state's material uses only that state's rules, fees and pass marks.</p>
 <p><strong>Is PestPass official?</strong> No. PestPass is an independent, unofficial study tool, not affiliated with any state licensing agency or testing provider. Its questions are original study questions written from the same rules the real exams are built on &mdash; not the states' actual test items.</p>
@@ -4110,11 +4117,12 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
         <a href="/resources/">Resources</a>
         <a href="/exam-prep/">Exam Prep</a>
         <a href="/videos/">Videos</a>
-        <button type="button" class="pp-landing-openapp" onclick="ppLandingEnter()">Open the free app</button>
       </nav>
+      <button type="button" class="pp-landing-openapp" onclick="ppLandingEnter()">Open the free app</button>
     </div>
   </header>
   <section class="pp-landing-hero">
+    <div class="pp-hero-slides" aria-hidden="true"><img src="/resources/img/card-termite.webp" alt="" width="900" height="629" fetchpriority="high" decoding="async"><img src="/resources/img/card-german-cockroach.webp" alt="" width="800" height="603" loading="lazy" decoding="async"><img src="/resources/img/card-fire-ant.webp" alt="" width="800" height="608" loading="lazy" decoding="async"><img src="/resources/img/card-american-cockroach.webp" alt="" width="900" height="652" loading="lazy" decoding="async"></div><div class="pp-hero-scrim" aria-hidden="true"></div>
     <div class="pp-landing-heroin">
       <div>
         <button type="button" class="pp-landing-back" onclick="ppLandingEnter()"><span aria-hidden="true">&larr;</span> Back to the app</button>
@@ -6929,10 +6937,6 @@ try{ if(safeLS.getItem('lightMode')!=='0'){ document.body.classList.add('light-m
     <div style="font-size:11px;line-height:1.6;color:var(--text3);padding:12px 0;">
       PestPass is an independent, unofficial study tool and is not affiliated with, endorsed by, or sponsored by the Georgia Department of Agriculture, the Georgia Structural Pest Control Commission, the Georgia Department of Natural Resources, the Florida Department of Agriculture and Consumer Services, the Texas Department of Agriculture, or the North Carolina Department of Agriculture and Consumer Services. Content is prepared for exam-preparation purposes and may not reflect the most current rules — always verify current requirements with the official issuing agency before relying on this app for licensure or compliance decisions.
     </div>
-  </div>
-  <div style="padding:20px 18px;text-align:center;">
-    <div style="font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:1px;" data-pp-ver>PestPass · v4.22</div>
-    <div style="font-family:var(--mono);font-size:9px;color:var(--text3);margin-top:3px;" id="menu-footer-stats">4,700+ questions · 2,200+ flashcards · free</div>
   </div>
   </div>
 <!-- ── FIRST-RUN TUTORIAL ── -->
@@ -26989,12 +26993,6 @@ window.addEventListener('load', function(){
   updateSWCards();
   updateHomeCTA();
   renderRecentlyEffective();
-  // Keep the menu footer's stat line accurate automatically, since it's
-  // easy for a hardcoded count to silently go stale as content grows.
-  var footerStats = document.getElementById('menu-footer-stats');
-  if(footerStats && typeof QS !== 'undefined' && typeof FC !== 'undefined'){
-    footerStats.textContent = QS.filter(Boolean).length + ' questions · ' + FC.filter(Boolean).length + ' flashcards · free';
-  }
   maybeShowTutorial();
 });
 
@@ -29704,11 +29702,6 @@ document.addEventListener('DOMContentLoaded', function(){
   function curTrack(){ try{ return (typeof getExamTrack==='function') ? getExamTrack() : '?'; }catch(e){ return '?'; } }
   function trackName(t){ var st='ga'; try{ st=(typeof getExamState==='function')?getExamState():'ga'; }catch(e){} if(t==='rt') return st==='fl'?'ID Cardholder':st==='tx'?'Technician':st==='nc'?'Registered Technician':'Registered Employee'; if(t==='co') return (st==='tx'||st==='nc')?'Certified Applicator':'Certified Operator'; return ({dnr:'DNR Trapping',mosq:'Mosquito Control',lno:'Ornamental & Turf',agph:'Ag Public Health',spid:'Fumigation Special ID'})[t] || t; }
 
-  // Footer version label
-  try{
-    var fv = document.querySelector('#menu-drawer [data-pp-ver]');
-    if(fv) fv.textContent = 'PestPass · v'+V.app+' · content '+V.content;
-  }catch(e){}
 
   // ── Stable item ids ──────────────────────────────────
   // Quiz questions carry ids; flashcards don't, so derive a stable short id
