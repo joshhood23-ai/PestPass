@@ -40,7 +40,7 @@ if (MIGRATING) {
 // offline-first worker (the app shell and the ~19 MB of photo packs), so
 // installed copies stop working offline as soon as they take this update.
 if (!MIGRATING) {
-const CACHE='ga-pest-19a1c2c3c4';          // rewritten by stamp-version.js on every build; holds ONLY offline.html
+const CACHE='ga-pest-caf16a2505';          // rewritten by stamp-version.js on every build; holds ONLY offline.html
 const OFFLINE_URL = './offline.html';
 
 self.addEventListener('install', e => {
